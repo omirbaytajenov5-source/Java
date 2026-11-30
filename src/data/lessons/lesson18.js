@@ -1,0 +1,378 @@
+const lesson18 = {
+  id: 18,
+  module_index: 5,
+  module_title: '5-modul: Qidirish, Saralash va Big O',
+  title: 'Aralash ma’lumotlar tuzilmasi. Algoritm samaradorligi (Big O)',
+  duration: '45 daqiqa',
+  type: 'Nazariy + amaliy',
+  tools: 'Kompyuter, IDE',
+  labId: 'big-o-calc',
+  labTitle: '8-laboratoriya: Big O Samaradorlik Kalkulyatori',
+  goals: [
+    'bir nechta ma’lumotlar tuzilmasini birgalikda qo‘llash g‘oyasini o‘rganish;',
+    'algoritm samaradorligini baholash zarurligini tushunish;',
+    'Big O (katta O) yozuvi bilan tanishish: O(1), O(log n), O(n), O(n log n), O(n²);',
+    'sikllar soniga qarab Big O ni topish va Space Complexity (xotira murakkabligi) ni tushunish.',
+  ],
+  timeDistribution: [
+    { label: 'Tashkiliy qism, kirish', duration: '5 daq' },
+    { label: 'Aralash tuzilmalar', duration: '10 daq' },
+    { label: 'Algoritm samaradorligi, Big O', duration: '20 daq' },
+    { label: 'Amaliy misollar', duration: '5 daq' },
+    { label: 'Mustahkamlash va yakun', duration: '5 daq' },
+  ],
+  intro: {
+    hookTitle: 'Toshkentdan Samarqandga piyoda borish vs Poyezdda borish',
+    story:
+      'Toshkentdan Samarqandga piyoda ham, Afrosiyob poyezdida ham yetib borish mumkin — ikkalasi ham «to‘g‘ri natija» beradi. Lekin vaqt farqi juda katta! Dasturlashda ham ikkita dastur bir xil natija chiqarishi mumkin, ammo biri 1 millionta ma’lumotni 0.001 soniyada, ikkinchisi esa 3 soatda bajaradi. Algoritmning tezligini o‘lchaydigan universal o‘lchov birligi — <b>Big O</b> dir.',
+    whyNeeded:
+      'Katta IT kompaniyalar (Google, Uzum, Yandex) dasturchilardan faqat ishlaydigan kod emas, balki **samarali** kod yozishni talab qiladi. Big O sizga kodingiz katta ma’lumotlarda qotib qolmasligini oldindan bashorat qilishga yordam beradi.',
+  },
+  theory: [
+    {
+      sn: '§1',
+      title: 'Aralash ma’lumotlar tuzilmasi',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Amaliyotda ko‘pincha bitta masalani yechish uchun bir nechta tuzilma **birgalikda** ishlatiladi. Masalan, massivdan boshlang‘ich vazifalarni olib, bajarish tartibini teskari eslab qolish uchun `Stack` ga joylash mumkin.',
+        },
+      ],
+    },
+    {
+      sn: '§2',
+      title: 'Big O yozuvi va Asosiy murakkablik darajalari',
+      blocks: [
+        {
+          type: 'box',
+          variant: 'def',
+          title: '📘 Ta’rif',
+          text: '<b>Big O yozuvi (Katta O)</b> — algoritmning ma’lumotlar hajmi (`n`) ortishi bilan ishlash vaqti (amallar soni) qanday o‘sishini ko‘rsatuvchi matematik yozuv.',
+        },
+        {
+          type: 'table',
+          headers: ['Yozuv', 'Nomi', 'Misol algoritm', 'n = 1000 da taxminiy amallar'],
+          rows: [
+            ['`O(1)`', 'Doimiy vaqt (eng tez)', 'Massiv elementiga indeks orqali murojaat (`m[3]`)', '1 qadam'],
+            ['`O(log n)`', 'Logarifmik', 'Ikkilik qidiruv (Binary Search)', '~10 qadam'],
+            ['`O(n)`', 'Chiziqli', 'Chiziqli qidiruv, bitta `for` sikli', '1 000 qadam'],
+            ['`O(n log n)`', 'Chiziqli-logarifmik', '`Arrays.sort()` (MergeSort / TimSort)', '~10 000 qadam'],
+            ['`O(n²)`', 'Kvadratik (sekin)', 'Bubble Sort, Insertion Sort, ichma-ich 2 ta sikl', '1 000 000 qadam'],
+          ],
+        },
+        {
+          type: 'svg',
+          caption: 'Big O murakkablik darajalarining n ortishi bilan o‘sish grafigi',
+          svg: `<svg viewBox="0 0 560 230" class="w-full max-w-xl mx-auto" role="img" aria-label="Big O o'sish grafigi">
+            <line x1="50" y1="190" x2="520" y2="190" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="50" y1="190" x2="50" y2="20" stroke="currentColor" stroke-width="1.5"/>
+            <text x="510" y="208" font-size="11" fill="currentColor">n (hajm)</text>
+            <text x="15" y="28" font-size="11" fill="currentColor">Vaqt</text>
+            <!-- O(1) -->
+            <line x1="50" y1="180" x2="500" y2="180" stroke="#10b981" stroke-width="2.5"/>
+            <text x="505" y="183" font-size="11" fill="#10b981" font-weight="bold">O(1)</text>
+            <!-- O(log n) -->
+            <path d="M 50 180 Q 150 160, 500 152" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+            <text x="505" y="155" font-size="11" fill="#06b6d4" font-weight="bold">O(log n)</text>
+            <!-- O(n) -->
+            <line x1="50" y1="180" x2="480" y2="95" stroke="#6366f1" stroke-width="2.5"/>
+            <text x="485" y="98" font-size="11" fill="#6366f1" font-weight="bold">O(n)</text>
+            <!-- O(n log n) -->
+            <path d="M 50 180 Q 250 120, 410 35" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="415" y="38" font-size="11" fill="#f59e0b" font-weight="bold">O(n log n)</text>
+            <!-- O(n^2) -->
+            <path d="M 50 180 Q 140 150, 210 25" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+            <text x="215" y="30" font-size="11" fill="#ef4444" font-weight="bold">O(n²)</text>
+          </svg>`,
+        },
+      ],
+    },
+    {
+      sn: '§3',
+      title: 'Sikllar soniga qarab Big O ni topish va Space Complexity',
+      blocks: [
+        {
+          type: 'box',
+          variant: 'tip',
+          title: '💡 Big O ni tezda aniqlash algoritmi',
+          text: '1. Sikl yo‘q (oddiy amal, `m[3]`) → **`O(1)`**.\n2. Bitta `for` sikli (`0` dan `n` gacha) → **`O(n)`**.\n3. Sikl har qadamda `n` ni yarmiga bo‘lsa (`chap/ong`, `n /= 2`) → **`O(log n)`**.\n4. Ichma-ich 2 ta `for` sikli (`n × n`) → **`O(n²)`**.\n5. Ketma-ket 2 ta alohida sikl (`O(n) + O(n)`) → konstantalar tashlanadi, **`O(n)`** qoladi!',
+        },
+        {
+          type: 'p',
+          text: '<b>Space Complexity (Xotira murakkabligi):</b> Algoritm ishlashi uchun qo‘shimcha qancha RAM xotira talab qilishini o‘lchaydi. Agar faqat 2-3 ta `int` o‘zgaruvchi ochilsa — `O(1)` xotira. Agar `n` uzunlikdagi yangi massiv yoki `n` chuqurlikdagi rekursiya ochilsa — `O(n)` xotira sarflanadi.',
+        },
+      ],
+    },
+  ],
+  codeExamples: [
+    {
+      title: '1-misol. Aralash tuzilma: Massiv va Stack birgalikda',
+      code: `import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] navbatdagiVazifalar = {3, 1, 4, 1, 5};
+        Stack<Integer> bajarilganlar = new Stack<>();
+
+        for (int vazifa : navbatdagiVazifalar) {
+            bajarilganlar.push(vazifa);
+        }
+        System.out.println("Oxirgi bajarilgan: " + bajarilganlar.peek());
+    }
+}`,
+      output: `Oxirgi bajarilgan: 5`,
+      lineByLine: [
+        '5-6-qatorlar: Massiv va Stack bir vazifani bajarish uchun birlashtirildi.',
+        '8-10-qatorlar: Bitta sikl → vaqt murakkabligi `O(n)`, Stack xotirasi `O(n)`.',
+      ],
+    },
+    {
+      title: '2-misol. O(1), O(n) va O(n²) ni kodda ko‘rish',
+      code: `import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int n = 4;
+        int[] m = {10, 20, 30, 40};
+
+        // O(1) - doimiy vaqt
+        System.out.println("O(1): " + m[2]);
+
+        // O(n) - bitta sikl
+        int sum = 0;
+        for (int i = 0; i < n; i++) sum += m[i];
+        System.out.println("O(n) yig'indi: " + sum);
+
+        // O(n^2) - ichma-ich sikl
+        int juftliklar = 0;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                juftliklar++;
+            }
+        }
+        System.out.println("O(n^2) qadamlar: " + juftliklar);
+    }
+}`,
+      output: `O(1): 30
+O(n) yig'indi: 100
+O(n^2) qadamlar: 16`,
+      lineByLine: [
+        '9-qator: Indeks orqali murojaat doim 1 qadam (`O(1)`).',
+        '13-qator: `n = 4` marta aylanadi (`O(n)`).',
+        '18-22-qatorlar: `4 × 4 = 16` marta aylanadi (`O(n²)`).',
+      ],
+    },
+    {
+      title: '3-misol. O(log n) — sikl har safar yarmiga qisqaradi',
+      code: `import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int n = 1024;
+        int qadam = 0;
+        while (n > 1) {
+            n /= 2;
+            qadam++;
+        }
+        System.out.println("1024 ni 1 gacha bo'lish: " + qadam + " qadam");
+    }
+}`,
+      output: `1024 ni 1 gacha bo'lish: 10 qadam`,
+      lineByLine: [
+        '8-qator: Har safar 2 ga bo‘lingani uchun `log₂(1024) = 10` qadamda tugaydi.',
+      ],
+    },
+  ],
+  commonMistakes: [
+    {
+      title: '1. Ketma-ket ikkita siklni O(n²) deb o‘ylash',
+      wrongCode: `for (int i=0; i<n; i++) {}\nfor (int j=0; j<n; j++) {}\n// Bu O(n^2) EMAS!`,
+      rightCode: `// Ketma-ket sikllar qo'shiladi: O(n + n) = O(2n) = O(n)!`,
+      explanation: 'Faqat **ichma-ich** (nested) sikllar ko‘paytiriladi (`n * n = n²`). Ketma-ket sikllar qo‘shiladi.',
+    },
+  ],
+  originalExtras: {
+    terms: [
+      { term: 'Big O yozuvi', def: 'Algoritm samaradorligini ma’lumotlar hajmiga bog‘liq holda ifodalovchi yozuv.' },
+      { term: 'O(n)', def: 'Chiziqli — ma’lumotlar hajmi bilan bir xil tezlikda o‘suvchi murakkablik.' },
+      { term: 'O(n²)', def: 'Kvadratik — ma’lumotlar hajmining kvadrati bilan o‘suvchi murakkablik.' },
+      { term: 'Space Complexity', def: 'Algoritm talab qiladigan qo‘shimcha xotira hajmi.' },
+    ],
+    reviewQuestions: [
+      'Big O yozuvi nima uchun kerak?',
+      'O(n) va O(n²) orasidagi farqni tushuntiring.',
+      'Ikkilik qidiruv nima uchun O(log n) hisoblanadi?',
+    ],
+    homework: [
+      'Insertion Sort kodini qayta ko‘rib chiqing va uning Big O darajasini sikllar sonidan kelib chiqib asoslang.',
+      'Kundalik hayotdan Big O g‘oyasiga o‘xshash 2 ta misol toping.',
+      'Tezroq lekin murakkab algoritm bilan sekinroq lekin oddiy algoritm orasidan qachon qaysi birini tanlash kerak?',
+    ],
+  },
+  tasks: [
+    {
+      id: 1,
+      level: 'Boshlang‘ich',
+      title: 'Amallar sonini hisoblash (O(n) vs O(n²))',
+      description: '`n` soni beriladi. Bitta sikl nechta amal (`n`) va ichma-ich ikki sikl nechta amal (`n * n`) bajarishini hisoblab chiqaring.',
+      samples: [{ input: '100', output: 'O(n): 100\nO(n^2): 10000' }],
+      hint: 'Shunchaki `n` va `n * n` ni sikl yoki formula bilan hisoblang.',
+      solutionCode: `import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        long n = sc.nextLong();
+        System.out.println("O(n): " + n);
+        System.out.println("O(n^2): " + (n * n));
+    }
+}`,
+      solutionExplanation: 'n = 100 da farq 100 barobar.',
+      starterCode: `import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}`,
+      maxScore: 15,
+    },
+    {
+      id: 2,
+      level: 'O‘rta',
+      title: 'Logarifmik qadamlar sonini topish',
+      description: '`n` soni beriladi (masalan, 10 000 000). Binary Search da `n` ni 1 gacha necha marta 2 ga bo‘lish kerakligini (`while (n > 1)`) hisoblang.',
+      samples: [{ input: '10000000', output: '23' }],
+      hint: '`int steps = 0; while (n > 1) { n /= 2; steps++; }`',
+      solutionCode: `import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        long n = sc.nextLong();
+        int steps = 0;
+        while (n > 1) { n /= 2; steps++; }
+        System.out.println(steps);
+    }
+}`,
+      solutionExplanation: '10 million elementda ham atigi ~23 qadam!',
+      starterCode: `import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}`,
+      maxScore: 20,
+    },
+    {
+      id: 3,
+      level: 'Amaliy',
+      title: 'Aralash tuzilma: Massiv + Stack bilan juft sonlarni teskari chiqarish',
+      description: '`n` ta son massivga kiritiladi. Faqat juft sonlarni `Stack` ga qo‘shib, teskari tartibda chiqaring.',
+      samples: [{ input: '6\n1 2 3 4 5 6', output: '6 4 2' }],
+      hint: '`if (x % 2 == 0) st.push(x);`',
+      solutionCode: `import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        Stack<Integer> st = new Stack<>();
+        for (int i = 0; i < n; i++) {
+            int x = sc.nextInt();
+            if (x % 2 == 0) st.push(x);
+        }
+        while (!st.isEmpty()) System.out.print(st.pop() + " ");
+    }
+}`,
+      solutionExplanation: 'Vaqt murakkabligi O(n), xotira murakkabligi O(n).',
+      starterCode: `import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}`,
+      maxScore: 20,
+    },
+    {
+      id: 4,
+      level: 'Mantiqiy',
+      title: 'O(n) tezlikda ikkita eng katta sonni topish',
+      description: '`n` (`n >= 2`) ta son beriladi. Massivni saralamasdan (`O(n log n)` qilmasdan), bitta `for` sikli (`O(n)`) yordamida eng katta ikkita sonni toping.',
+      samples: [{ input: '5\n10 45 23 89 67', output: '1-katta: 89\n2-katta: 67' }],
+      hint: '`max1` va `max2` o‘zgaruvchilarini `Integer.MIN_VALUE` qilib oling.',
+      solutionCode: `import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int max1 = Integer.MIN_VALUE, max2 = Integer.MIN_VALUE;
+        for (int i = 0; i < n; i++) {
+            int x = sc.nextInt();
+            if (x > max1) { max2 = max1; max1 = x; }
+            else if (x > max2) { max2 = x; }
+        }
+        System.out.println("1-katta: " + max1);
+        System.out.println("2-katta: " + max2);
+    }
+}`,
+      solutionExplanation: 'Bitta siklda ham O(n) vaqt, ham O(1) qo‘shimcha xotira bilan ishlaydi!',
+      starterCode: `import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}`,
+      maxScore: 20,
+    },
+    {
+      id: 5,
+      level: 'Olimpiada/Bonus',
+      title: 'Ikki massiv kesishmasini O(n) da topish (2 ko‘rsatkich)',
+      description: 'Ikkita saralangan massiv (`n` va `m` ta element) beriladi. Ularning ikkalasida ham bor umumiy sonlarni `O(n + m)` tezlikda (ichma-ich siklsiz!) chiqaring.',
+      samples: [{ input: '4\n1 3 5 7\n4\n2 3 5 8', output: '3 5' }],
+      hint: '`i = 0, j = 0` ko‘rsatkichlaridan foydalaning: `if (a[i] == b[j])` chop etib ikkalasini oshiring; `a[i] < b[j]` bo‘lsa `i++`, aks holda `j++`.',
+      solutionCode: `import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] a = new int[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextInt();
+        int m = sc.nextInt();
+        int[] b = new int[m];
+        for (int i = 0; i < m; i++) b[i] = sc.nextInt();
+        int i = 0, j = 0;
+        while (i < n && j < m) {
+            if (a[i] == b[j]) { System.out.print(a[i] + " "); i++; j++; }
+            else if (a[i] < b[j]) i++;
+            else j++;
+        }
+    }
+}`,
+      solutionExplanation: 'Bu O(n²) o‘rniga O(n + m) da ishlaydigan klassik Two-Pointers usuli.',
+      starterCode: `import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}`,
+      maxScore: 25,
+    },
+  ],
+  quiz: [
+    {
+      question: 'Quyidagi Big O darajalaridan qaysi biri eng tez ishlaydi?',
+      options: ['O(n²)', 'O(n)', 'O(log n)', 'O(1)'],
+      correctIndex: 3,
+      explanation: 'O(1) — doimiy vaqt, hajmga bog‘liq emas.',
+    },
+    {
+      question: 'Bubble Sort va Insertion Sort ning eng yomon holatdagi Big O murakkabligi qanday?',
+      options: ['O(1)', 'O(log n)', 'O(n)', 'O(n²)'],
+      correctIndex: 3,
+      explanation: 'Ichma-ich ikkita sikl tufayli O(n²).',
+    },
+    {
+      question: 'Massiv elementiga `m[3]` orqali murojaat qilishning Big O darajasi nima?',
+      options: ['O(1)', 'O(n)', 'O(log n)', 'O(n²)'],
+      correctIndex: 0,
+      explanation: 'Indeks orqali to‘g‘ridan-to‘g‘ri manzilga boriladi: O(1).',
+    },
+    {
+      question: 'Ikkilik qidiruv (Binary Search) ning Big O darajasi nima?',
+      options: ['O(1)', 'O(log n)', 'O(n)', 'O(n²)'],
+      correctIndex: 1,
+      explanation: 'Har qadamda qidiruv sohasi yarmiga qisqaradi.',
+    },
+    {
+      question: 'Space Complexity nimani o‘lchaydi?',
+      options: [
+        'Kod qatorlari sonini',
+        'Algoritm sarflaydigan qo‘shimcha RAM xotirani',
+        'Ekran o‘lchamini',
+        'Fayl hajmini',
+      ],
+      correctIndex: 1,
+      explanation: 'Space Complexity qo‘shimcha xotira sarfini bildiradi.',
+    },
+  ],
+};
+
+export default lesson18;
