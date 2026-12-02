@@ -7,28 +7,43 @@ export default defineConfig({
     {
       name: 'validate-vercel-textbook-preview',
       apply: 'build',
-      configResolved(config) {
-        if (process.env.VERCEL_ENV !== 'preview' || process.env.VERCEL_GIT_COMMIT_REF !== 'codex/textbook-preview') throw new Error('Dedicated Vercel Preview required.');
-        const env = { ...loadEnv(config.mode, config.root, 'VITE_'), ...process.env };
-        if (env.VITE_TEXTBOOK_READ_ONLY !== 'true') throw new Error('Read-only Preview settings required.');
-
+      config(config, { mode }) {
+        const target = process.env.VERCEL_ENV;
+        if ((target !== 'preview' && target !== 'production') ||
+            process.env.VERCEL_GIT_COMMIT_REF !== 'codex/textbook-preview') {
+          throw new Error('Dedicated textbook release branch required.');
+        }
+        const env = { ...loadEnv(mode, config.root ?? process.cwd(), 'VITE_'), ...process.env };
+        const production = target === 'production';
+        const flag = production ? env.TEXTBOOK_RELEASE_READ_ONLY : env.VITE_TEXTBOOK_READ_ONLY;
+        if (flag !== 'true') throw new Error('Read-only mode required.');
         const testRef = 'pkkjjxrxboainjxejaxa';
         const expectedUrl = 'https://' + testRef + '.supabase.co';
-        if (env.VITE_SUPABASE_URL?.trim().replace(/\/$/, '') !== expectedUrl) {
-          throw new Error('Textbook Preview requires the verified informatika8-test URL.');
+        const url = (production ? env.TEXTBOOK_RELEASE_SUPABASE_URL : env.VITE_SUPABASE_URL)?.trim();
+        if (url !== expectedUrl && url !== expectedUrl + '/') {
+          throw new Error('The verified informatika8-test URL is required.');
         }
-        const key = env.VITE_SUPABASE_ANON_KEY?.trim() ?? '';
-        if (key.startsWith('sb_publishable_') && key.length > 'sb_publishable_'.length) return;
-
-        let claims;
-        try {
-          claims = JSON.parse(Buffer.from(key.split('.')[1], 'base64url').toString());
-        } catch {
-          throw new Error('Textbook Preview requires a Supabase public browser key.');
+        const key = (production ? env.TEXTBOOK_RELEASE_SUPABASE_PUBLIC_KEY : env.VITE_SUPABASE_ANON_KEY)?.trim() ?? '';
+        if (!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)) {
+          let claims;
+          try {
+            const parts = key.split('.');
+            if (parts.length !== 3 || !parts.every((part) => /^[A-Za-z0-9_-]+$/.test(part))) throw new Error();
+            claims = JSON.parse(Buffer.from(parts[1], 'base64url').toString());
+          } catch {
+            throw new Error('Supabase publishable or anon key required.');
+          }
+          if (claims?.role !== 'anon' || claims.ref !== testRef) {
+            throw new Error('Only an anon key from informatika8-test is accepted.');
+          }
         }
-        if (claims.role !== 'anon' || claims.ref !== testRef) {
-          throw new Error('Textbook Preview requires an anon key from informatika8-test.');
-        }
+        return {
+          define: {
+            'import.meta.env.VITE_TEXTBOOK_READ_ONLY': JSON.stringify('true'),
+            'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(expectedUrl),
+            'import.meta.env.VITE_SUPABASE_ANON_KEY': JSON.stringify(key),
+          },
+        };
       },
     },
   ],
