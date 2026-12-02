@@ -1,5 +1,124 @@
 const lesson14 = {
   id: 14,
+  supplement: {
+    goal: "LinkedList yordamida xizmat tartibini dasturlash.",
+    outcomes: [
+      "Ikki guruhli xizmat tartibini yozadi va guruh ichidagi kelish tartibini saqlaydi"
+    ],
+    sections: [
+      {
+        title: "Har guruhga alohida navbat",
+        paragraphs: [
+          "Xizmat markazida odatiy va ustuvor keluvchilar bor. Har guruh o‘z tartibini saqlashi uchun `Queue<String>` turida ikkita `LinkedList` yarating. `T` tezkor, `O` odatiy. Har ikkisiga `offer` bilan oxiridan qo‘shing.",
+          "Hamma tezkor odamlarni bitta ro‘yxatga `addFirst` bilan qo‘shsangiz, oxirgi kelgan birinchi chiqadi. Bu guruh ichidagi kelish tartibini buzadi."
+        ]
+      },
+      {
+        title: "Xizmat qoidasini tanlash",
+        paragraphs: [
+          "Kamida bitta navbatda odam bor ekan, xizmatni davom ettiring. Ustuvorlar oldin chiqadigan vazifada `tez.isEmpty()` bo‘lsa odatiydan oling. Har ikkisi bo‘sh bo‘lsa hech kimni olmang."
+        ]
+      },
+      {
+        title: "Navbatlarga muvozanat berish",
+        paragraphs: [
+          "Har ikki tezkor odamdan keyin odatiyga xizmat qilish uchun nechta tezkor xizmat olganini sanang. Odatiy navbatdan odam olinganda hisobni yangidan boshlang. Odatiylar tugasa, tezkorni kutib turish shart emas. Tezkorlar tugasa, odatiylar o‘z tartibida chiqadi."
+        ]
+      },
+      {
+        title: "Kitob raqami va ikki chetdan tekshirish",
+        paragraphs: [
+          "`indexOf` 0 dan sanaydi. Katalog 1 dan raqamlansa, faqat moslik topilganda indeksga 1 qo‘shing. −1 natijasiga 1 qo‘shsangiz, topilmagan kitob noto‘g‘ri ravishda 0-o‘ringa aylanadi.",
+          "Palindromda eng chap va eng o‘ng harflar juftlik hosil qiladi. `radar` da r/r, a/a tekshiriladi, o‘rtadagi d uchun juft kerak emas. Shu sababli ikki chetdan olishdan avval ro‘yxatda kamida ikki belgi borligini tekshiring."
+        ]
+      },
+      {
+        title: "Navbatdagi ma’lum o‘rinni bo‘shatish",
+        paragraphs: [
+          "Kelish tartibidagi uchinchi mijoz 2-indeksda turadi. `remove(2)` shu o‘rindagi yozuvni olib tashlaydi. Keyingi yozuvlar indeksi bittaga kichrayadi, lekin o‘zaro tartibi saqlanadi."
+        ]
+      },
+    ],
+    examples: [
+      {
+        title: "Ikki guruhga kelish tartibini saqlash",
+        code: "public class Main {\n    public static void main(String[] args) {\n        java.util.Queue<String> oddiy = new java.util.LinkedList<>();\n        java.util.Queue<String> tez = new java.util.LinkedList<>();\n        oddiy.offer(\"Ali\");\n        tez.offer(\"Lola\");\n        tez.offer(\"Zebo\");\n        while (!tez.isEmpty() || !oddiy.isEmpty()) {\n            System.out.println(tez.isEmpty() ? oddiy.poll() : tez.poll());\n        }\n    }\n}",
+        output: "Lola\nZebo\nAli",
+        steps: [
+          "Dastur Ali ni odatiy guruhga, Lola va Zebo ni tezkor guruhga qo‘yadi.",
+          "Tezkor navbat boshida Lola, undan keyin Zebo turadi. Ikkalasi ketma-ket chiqadi.",
+          "Tezkor navbat bo‘shagach Ali chiqadi. Har guruh ichida dastlabki tartib saqlanadi."
+        ]
+      },
+      {
+        title: "Xizmat guruhlarini ajratish",
+        input: "4\nO Ali\nT Lola\nO Salim\nT Zebo",
+        code: "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        java.util.Queue<String> tez = new java.util.LinkedList<>();\n        java.util.Queue<String> oddiy = new java.util.LinkedList<>();\n        int n = sc.nextInt();\n        for (int i = 0; i < n; i++) {\n            String tur = sc.next();\n            String ism = sc.next();\n            if (tur.equals(\"T\")) tez.offer(ism);\n            else oddiy.offer(ism);\n        }\n        while (!tez.isEmpty() || !oddiy.isEmpty()) {\n            System.out.println(tez.isEmpty() ? oddiy.poll() : tez.poll());\n        }\n    }\n}",
+        output: "Lola\nZebo\nAli\nSalim",
+        steps: [
+          "Birinchi son 4, undan keyin to‘rtta tur va ism juftligi o‘qiladi.",
+          "T guruhida Lola va Zebo, O guruhida Ali va Salim hosil bo‘ladi.",
+          "`poll` tezkorlarni, keyin odatiylarni kelish tartibida chiqaradi."
+        ]
+      }
+    ],
+    practice: [
+      {
+        level: "Boshlang‘ich",
+        title: "Odatiy navbat",
+        text: "n oddiy ismni xizmat tartibida bitta qatorda chiqaring.",
+        constraints: "1 ≤ n ≤ 30, keyin n ta ism. Har biri 1–15 ta ASCII lotin harfi. Natija bitta qatorda.",
+        samples: [
+          {
+            input: "2 Ali Zebo",
+            output: "Ali Zebo"
+          },
+          {
+            input: "1 Saida",
+            output: "Saida"
+          }
+        ]
+      },
+      {
+        level: "O‘rta",
+        title: "Tezkor guruh avval",
+        text: "T va O guruhlarini alohida navbatga yig‘ing. T guruhni, keyin O guruhni chiqaring.",
+        constraints: "1 ≤ n ≤ 30, keyin n ta tur va ism juftligi. Tur `T` yoki `O`, ism 1–15 ta ASCII lotin harfi. Natija bitta qatorda.",
+        samples: [
+          {
+            input: "3 O Ali T Zebo T Lola",
+            output: "Zebo Lola Ali"
+          },
+          {
+            input: "3 O Ali O Zebo O Salim",
+            output: "Ali Zebo Salim"
+          }
+        ]
+      },
+      {
+        level: "Murakkab",
+        title: "Ikki tezkor, bir odatiy",
+        text: "Har ikki T dan keyin kutayotgan bitta O ga xizmat qiling. T tugasa, qolgan O larni oling. Ismlarni bitta qatorda yozing.",
+        constraints: "1 ≤ n ≤ 30 va n ta `T` yoki `O` turli ism juftligi. Ismlar 1–15 ta ASCII lotin harfi. Har guruh FIFO. Bir guruh tugasa, boshqasini uzluksiz chiqaring.",
+        samples: [
+          {
+            input: "5 O Ali T Lola T Zebo T Temur O Otabek",
+            output: "Lola Zebo Ali Temur Otabek"
+          },
+          {
+            input: "4 T Lola T Zebo T Temur T Ali",
+            output: "Lola Zebo Temur Ali"
+          }
+        ]
+      }
+    ],
+    recap: "Har guruh alohida FIFO navbat. Guruhlar o‘rtasida xizmat qoidasini shart bilan tanlang.",
+    questions: [
+      "Nega Lola oldin chiqadi?",
+      "Ustuvor yozuvlarni ketma-ket addFirst bilan qo‘shsak, qanday tartib hosil bo‘ladi?"
+    ],
+    readiness: "Ro‘yxat amallarini vaziyatga moslash, qoida bo‘yicha navbat tanlash va natijani qo‘lda oldindan yozish."
+  },
   module_index: 4,
   module_title: '4-modul: Ma’lumotlar Tuzilmalari',
   title: 'Amaliy mashg‘ulot: LinkedList',
@@ -35,7 +154,7 @@ const lesson14 = {
           type: 'box',
           variant: 'tip',
           title: '💡 Stack va Queue rollari',
-          text: '`LinkedList` sinfi ikkala uchidan ham tez ishlash imkoniyatiga ega:\n• `addFirst()` + `removeFirst()` → **Stack (LIFO)**\n• `addLast()` + `removeFirst()` → **Queue (FIFO)**\nAmal bajarishdan oldin doim `!navbat.isEmpty()` ni tekshirishni unutmang!',
+          text: "`addFirst(x)` va `removeFirst()` bir uchdan ishlaydi, shuning uchun stek hosil qiladi. `addLast(x)` va `removeFirst()` turli uchdan ishlaydi va FIFO navbat hosil qiladi. Olishdan oldin bo‘shlikni tekshiring yoki bo‘sh holatda `null` beradigan `pollFirst()` dan foydalaning.",
         },
       ],
     },
@@ -150,7 +269,7 @@ Xizmat: Oddiy-2`,
       id: 1,
       level: 'Boshlang‘ich',
       title: 'LinkedList Stack (Undo) modeli',
-      description: '3 ta amal (`"Chiz"`, `"Bo\'ya"`, `"Yoz"`) kiritiladi. Ularni `addFirst` bilan qo‘shing va `removeFirst` bilan oxirgisini bekor qilib, qolganini chiqaring.',
+      description: "Uch qatorda bittadan amal beriladi. Har birini boshga qo‘shing. Oxirgi bajarilganini bekor qiling, qolgan amallarni stek tepasidan boshlab namuna shaklida yozing.",
       samples: [{ input: 'Chiz\nBo\'ya\nYoz', output: 'Bekor qilindi: Yoz\nQoldi: [Bo\'ya, Chiz]' }],
       hint: '`addFirst()` va `removeFirst()` ishlating.',
       solutionCode: `import java.util.*;
@@ -172,7 +291,7 @@ public class Main {
       id: 2,
       level: 'O‘rta',
       title: 'Kutubxona katalogidan qidirish',
-      description: '4 ta kitob nomi va oxirida qidirilayotgan kitob nomi beriladi. `indexOf()` yordamida kitob o‘rnini (1 dan boshlab) yoki `"Topilmadi"` chiqaring.',
+      description: "Birinchi to‘rt qatorda bittadan kitob nomi, beshinchisida qidiriladigan to‘liq nom beriladi. Nom ichida bo‘sh joy bo‘lishi mumkin. Birinchi aniq moslikni `indexOf` bilan toping va o‘rnini 1 dan sanab chiqaring.",
       samples: [{ input: 'Alisher Navoiy\nO\'tkan kunlar\nSariq dev\nUfq\nSariq dev', output: 'O\'rni: 3' }],
       hint: '`int idx = l.indexOf(q);` agar `idx != -1` bo‘lsa `idx + 1` chiqaring.',
       solutionCode: `import java.util.*;
@@ -194,7 +313,7 @@ public class Main {
       id: 3,
       level: 'Amaliy',
       title: 'VIP va Oddiy mijozlar navbati',
-      description: '`n` ta buyruq beriladi: `"VIP <ism>"` yoki `"ODDIY <ism>"`. Avval barcha VIP larni, keyin barcha oddiy mijozlarni chiqaring.',
+      description: "0 ≤ n ≤ 30; keyin n qator. Har qatorda `VIP <ism>` yoki `ODDIY <ism>` yoziladi. Avval VIP, keyin oddiy guruh chiqsin. Har guruhda kelish tartibi saqlansin, har ism alohida qatorda yozilsin.",
       samples: [{ input: '4\nODDIY Ali\nVIP Aziz\nODDIY Vali\nVIP Madina', output: 'Aziz\nMadina\nAli\nVali' }],
       hint: 'Ikkita `LinkedList` (`vip` va `oddiy`) oching.',
       solutionCode: `import java.util.*;
@@ -221,7 +340,7 @@ public class Main {
       id: 4,
       level: 'Mantiqiy',
       title: 'O‘rtadagi mijoz navbatdan chiqib ketishi',
-      description: '5 ta mijoz ismi navbatda turibdi. 3-o‘rindagi mijoz (2-indeks) navbatdan voz kechdi. Uni o‘chirib, qolgan navbatni chiqaring.',
+      description: "Besh qatorning har birida bir mijoz ismi beriladi. Uchinchi kelgan mijozni 2-indeks bo‘yicha olib tashlang. Qolgan ro‘yxatni `[A, B, D, E]` shaklida chiqaring.",
       samples: [{ input: 'A\nB\nC\nD\nE', output: '[A, B, D, E]' }],
       hint: '`l.remove(2);`',
       solutionCode: `import java.util.*;
@@ -243,8 +362,17 @@ public class Main {
       id: 5,
       level: 'Olimpiada/Bonus',
       title: 'Ikki tomonlama navbat (Deque) palindromi',
-      description: 'So‘z beriladi. Harflarini `LinkedList<Character>` ga joylang va `removeFirst()` hamda `removeLast()` ni taqqoslab palindrom ekanligini tekshiring.',
-      samples: [{ input: 'radar', output: 'Palindrom' }],
+      description: "1–50 ta kichik ASCII lotin harfidan iborat so‘zni ro‘yxatga joylang. Har safar ikkala chetdan bittadan olib taqqoslang; bittagina belgi qolganida to‘xtang. Mos bo‘lsa `Palindrom`, aks holda `Palindrom emas` chiqaring.",
+      samples: [
+        {
+          input: "radar",
+          output: "Palindrom"
+        },
+        {
+          input: "ab",
+          output: "Palindrom emas"
+        }
+      ],
       hint: '`while (l.size() > 1)` da `l.removeFirst() != l.removeLast()` bo‘lsa false.',
       solutionCode: `import java.util.*;
 
@@ -261,7 +389,7 @@ public class Main {
         System.out.println(ok ? "Palindrom" : "Palindrom emas");
     }
 }`,
-      solutionExplanation: 'Ikki tomondan bir vaqtda olib solishtirish `LinkedList` da juda tez bajariladi.',
+      solutionExplanation: "Ikki tomondan bir vaqtda olib solishtirish `LinkedList` da juda tez bajariladi.",
       starterCode: `import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}`,
       maxScore: 25,
     },

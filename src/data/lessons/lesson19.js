@@ -1,5 +1,125 @@
 const lesson19 = {
   id: 19,
+  supplement: {
+    goal: "Amallar sonini sanash va vaqt o‘lchovi bilan taqqoslash.",
+    outcomes: [
+      "Bir xil kirishdagi amallarni sanaydi va vaqt o‘lchovlarini ehtiyotkor talqin qiladi"
+    ],
+    sections: [
+      {
+        title: "Bir xil sharoitda taqqoslash",
+        paragraphs: [
+          "Ikki katalog usulini solishtirganda aynan bir xil katalog va izlanayotgan nomlar ishlatiladi. Bu mashqda qadam — ko‘rilgan bitta element. Chiziqli qidiruv birinchi moslikda yoki ro‘yxat tugaganda to‘xtaydi; ikkilik qidiruv faqat saralangan massivda ishlaydi."
+        ]
+      },
+      {
+        title: "Qadamlarni sanash",
+        paragraphs: [
+          "Hisoblagichni har usuldan oldin 0 qiling. Navbatdagi indeksga qaraganingizda oshiring, so‘ng topilganini tekshiring. Bitta elementli massivda muvaffaqiyatsiz qidiruv ham bitta qadam qiladi. Bo‘sh massivda 0 qadam bo‘ladi.",
+          "`[2, 4, 6, 8, 10, 12, 14]` da 8 ni chiziqli usul to‘rtinchi qadamda, ikkilik usul birinchi qadamda ko‘radi. Taqqoslash uchun bu ikki sonni yozish kifoya."
+        ]
+      },
+      {
+        title: "Vaqt va mediana",
+        paragraphs: [
+          "`System.nanoTime()` ning boshlanish va tugash qiymatlari ayirmasi o‘tgan vaqtni taxminan beradi. Chop etishni o‘lchovdan keyin bajaring. Bir xil kod qayta ishlaganda ham qurilma yuki sababli o‘lchov o‘zgarishi mumkin.",
+          "Toq sondagi o‘lchovlar uchun mediana tartiblangan ro‘yxatning o‘rtasidir. 30, 5, 12, 8, 9 saralanganda 5, 8, 9, 12, 30 bo‘ladi va o‘rta qiymat 9. Mediana bilan Big O bir xil narsa emas: biri o‘lchov, ikkinchisi o‘sish tavsifi."
+        ]
+      },
+      {
+        title: "Uchburchak qadamlar va teskari navbat",
+        paragraphs: [
+          "Ichki sikl `j = i` dan boshlansa, i=0 da n qadam, i=1 da n−1 qadam va oxirida bitta qadam bajariladi. Masalan n=4 uchun `4 + 3 + 2 + 1 = 10`. n=0 da ikkala siklga ham kirilmaydi.",
+          "Navbatni teskari chiqarishda FIFO tartibida olingan qiymatlarni stekka qo‘ying. Stekdan olishda oxirgi qiymat birinchi chiqadi. Navbatdagi 1, 2, 3 shu yo‘l bilan 3, 2, 1 bo‘ladi."
+        ]
+      },
+      {
+        title: "Oxirgi uch natija qanday tartibda chiqadi?",
+        paragraphs: [
+          "Natijalar vaqt bo‘yicha beriladi. Stackga ham shu tartibda qo‘ying. Masalan 10, 20, 30, 40 kelsa, vaqt bo‘yicha oxirgi uch natija 20, 30, 40. Ularni eng yangisidan olish tartibi 40, 30, 20. Qolgan qiymatni chiqarish shart emas."
+        ]
+      },
+    ],
+    examples: [
+      {
+        title: "Oxirgi sonni izlashdagi qadamlar",
+        code: "public class Main {\n    public static void main(String[] args) {\n        int[] a = {2, 4, 6, 8, 10, 12, 14};\n        int x = 14, chap = 0, ong = a.length - 1, qadam = 0;\n        while (chap <= ong) {\n            int orta = chap + (ong - chap) / 2;\n            qadam++;\n            if (a[orta] == x) break;\n            if (a[orta] < x) chap = orta + 1;\n            else ong = orta - 1;\n        }\n        System.out.println(\"Chiziqli: \" + a.length);\n        System.out.println(\"Ikkilik: \" + qadam);\n    }\n}",
+        output: "Chiziqli: 7\nIkkilik: 3",
+        steps: [
+          "Dastur 7 ta saralangan qiymatdan 14 ni qidiradi. U oxirida turibdi, shuning uchun chiziqli usul 7 qiymatni ko‘radi.",
+          "Ikkilik usul markazda 8 ni, keyin 12 ni va so‘ng 14 ni ko‘radi.",
+          "Belgili ikki qator `Chiziqli: 7` va `Ikkilik: 3` chiqadi. Bu misol vaqtni o‘lchamaydi."
+        ]
+      },
+      {
+        title: "Bir xil massivda ikki qidiruv",
+        input: "7\n2 4 6 8 10 12 14\n8",
+        code: "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n        int x = sc.nextInt(), chiziqli = 0, ikkilik = 0;\n        for (int son : a) {\n            chiziqli++;\n            if (son == x) break;\n        }\n        int chap = 0, ong = n - 1;\n        while (chap <= ong) {\n            int orta = chap + (ong - chap) / 2;\n            ikkilik++;\n            if (a[orta] == x) break;\n            if (a[orta] < x) chap = orta + 1;\n            else ong = orta - 1;\n        }\n        System.out.println(chiziqli + \" \" + ikkilik);\n    }\n}",
+        output: "4 1",
+        steps: [
+          "Kirishdan n=7, saralangan qiymatlar va x=8 olinadi.",
+          "Chiziqli usul 2, 4, 6 va 8 ni ko‘rib to‘xtaydi.",
+          "Ikkilik usulning birinchi markazi 8. Natijada `4 1` chiqadi."
+        ]
+      }
+    ],
+    practice: [
+      {
+        level: "Boshlang‘ich",
+        title: "Chiziqli qidiruv qadamlari",
+        text: "n, n ta son va x berilgan. Chiziqli qidiruv x ni topguncha yoki massiv tugaguncha ko‘rgan elementlar sonini yozing.",
+        constraints: "0 ≤ n ≤ 100, sonlar va x −1000…1000. Format n, qiymatlar, x. Topilmasa ham ko‘rilgan elementlar sonini yozing.",
+        samples: [
+          {
+            input: "4 3 6 9 12 8",
+            output: "4"
+          },
+          {
+            input: "3 8 8 2 8",
+            output: "1"
+          }
+        ]
+      },
+      {
+        level: "O‘rta",
+        title: "Qadamlar taqqoslovi",
+        text: "n ta o‘sish tartibida saralangan son va x uchun ikkala usulning ko‘rilgan elementlar sonini chiqaring.",
+        constraints: "0 ≤ n ≤ 100, qiymatlar −1000…1000 va qat’iy o‘suvchi; x shu oraliqda. Avval chiziqli, keyin ikkilik qadam soni.",
+        samples: [
+          {
+            input: "7 2 4 6 8 10 12 14 14",
+            output: "7 3"
+          },
+          {
+            input: "1 9 7",
+            output: "1 1"
+          }
+        ]
+      },
+      {
+        level: "Murakkab",
+        title: "O‘lchov medianasi",
+        text: "Toq sondagi takroriy o‘lchovlar beriladi. Ularni saralab, o‘rtadagi qiymatni chiqaring.",
+        constraints: "Birinchi son toq n (1–99). Keyin 0–1000000 oralig‘idagi n ta butun o‘lchov. Chiqish bitta mediana.",
+        samples: [
+          {
+            input: "5 30 5 12 8 9",
+            output: "9"
+          },
+          {
+            input: "3 100 2 2",
+            output: "2"
+          }
+        ]
+      }
+    ],
+    recap: "Qadam soni va vaqt turli o‘lchovlar. Natijalarni ayni vaziyatda solishtiring.",
+    questions: [
+      "nanoTime ayirmasi nimani bildiradi?",
+      "Nega bir martalik o‘lchov o‘zgaruvchan bo‘lishi mumkin?"
+    ],
+    readiness: "Chiziqli va ikkilik usul uchun qadamlarni sanash, kirish va o‘lchov shartlarini bir xil saqlash, Big O bilan aniq vaqtni farqlash."
+  },
   module_index: 5,
   module_title: '5-modul: Qidirish, Saralash va Big O',
   title: 'Amaliy mashg‘ulot: aralash tuzilma va algoritm samaradorligini tahlil qilish',
@@ -29,17 +149,17 @@ const lesson19 = {
   theory: [
     {
       sn: '§1',
-      title: 'System.nanoTime() bilan real vaqtni o‘lchash',
+      title: "System.nanoTime() bilan o‘tgan vaqtni o‘lchash",
       blocks: [
         {
           type: 'p',
-          text: '`System.nanoTime()` kompyuter protsessorining joriy vaqtini **nanosekundlarda** (1 soniya = 1 000 000 000 ns) qaytaradi. Algoritm boshlanishidan oldin `boshlanish`, tugagandan keyin `tugash` vaqtini olib, `(tugash - boshlanish)` ayirmasi orqali aniq vaqtni o‘lchaymiz.',
+          text: '`System.nanoTime()` faqat ayirmasi orqali o‘tgan vaqtni aniqlash mumkin bo‘lgan hisoblagich qiymatini **nanosekundlarda** (1 soniya = 1 000 000 000 ns) qaytaradi. Algoritm boshlanishidan oldin `boshlanish`, tugagandan keyin `tugash` vaqtini olib, `(tugash - boshlanish)` ayirmasi orqali o‘tgan vaqtni baholaymiz.',
         },
         {
           type: 'box',
           variant: 'tip',
           title: '💡 Kichik vs Katta ma’lumotlar',
-          text: 'Agar massivda atigi 10 ta element bo‘lsa, `O(n²)` ham, `O(n log n)` ham 1 millisekunddan kam vaqtda ishlaydi — farq sezilmaydi. Lekin ma’lumotlar 10 000 yoki 100 000 ga yetganda Big O hal qiluvchi ahamiyat kasb etadi!',
+          text: "Kichik kirishda o‘lchov farqi bir urinishda sezilmasligi mumkin. Natijaga qurilma yuki, JVM ishga tayyorlanishi va ish hajmi ta’sir qiladi. Big O ni bitta vaqt natijasiga qarab belgilamang.",
         },
       ],
     },
@@ -74,8 +194,8 @@ public class Main {
         System.out.println("Ikkilik qidiruv vaqti: " + (tugash - boshlanish) + " ns");
     }
 }`,
-      output: `Chiziqli qidiruv vaqti: ~1200000 ns
-Ikkilik qidiruv vaqti: ~8000 ns`,
+      output: `Chiziqli qidiruv vaqti: [o‘lchov] ns
+Ikkilik qidiruv vaqti: [o‘lchov] ns`,
       lineByLine: [
         '8-14-qatorlar: Chiziqli qidiruv 100 000 ta elementni tekshiradi.',
         '16-25-qatorlar: Ikkilik qidiruv atigi ~17 ta qadamda topadi va o‘nlab marta tez chiqadi.',
@@ -154,7 +274,7 @@ public class Main {
       id: 1,
       level: 'Boshlang‘ich',
       title: 'Massivni Stack orqali teskari chiqarish',
-      description: '`n` ta son massivga o‘qiladi. `Stack` yordamida massiv elementlarini teskari tartibda chiqaring.',
+      description: "1 ≤ n ≤ 100; keyin n ta butun son. Massiv elementlarini Stack yordamida oxiridan boshiga qarab bitta qatorda chiqaring.",
       samples: [{ input: '4\n5 10 15 20', output: '20 15 10 5' }],
       hint: 'Massiv elementlarini `st.push()` qilib, keyin `st.pop()` qiling.',
       solutionCode: `import java.util.*;
@@ -177,8 +297,17 @@ public class Main {
       id: 2,
       level: 'O‘rta',
       title: 'Kalkulyator tarixi (Oxirgi 3 ta amal)',
-      description: '`n` (`n >= 3`) ta hisoblash natijasi kiritiladi. `Stack` yordamida oxirgi 3 ta natijani chiqaring.',
-      samples: [{ input: '5\n10 20 30 40 50', output: '50 40 30' }],
+      description: "3 ≤ n ≤ 100; keyin n ta butun natija. Stack yordamida oxirgi uch natijani eng yangisidan boshlab bitta qatorda yozing.",
+      samples: [
+        {
+          input: "5\n10 20 30 40 50",
+          output: "50 40 30"
+        },
+        {
+          input: "3\n-1 0 4",
+          output: "4 0 -1"
+        }
+      ],
       hint: '3 marta `st.pop()` qiling.',
       solutionCode: `import java.util.*;
 
@@ -188,9 +317,9 @@ public class Main {
         int n = sc.nextInt();
         Stack<Integer> st = new Stack<>();
         for (int i = 0; i < n; i++) st.push(sc.nextInt());
-        for (int i = 0; i < 3 && !st.isEmpty(); i++) {
-            System.out.print(st.pop() + " ");
-        }
+        StringJoiner javob = new StringJoiner(" ");
+        for (int i = 0; i < 3; i++) javob.add(Integer.toString(st.pop()));
+        System.out.println(javob);
     }
 }`,
       solutionExplanation: 'Stekning tepasidagi 3 ta element oxirgi kiritilgan natijalardir.',
@@ -201,8 +330,13 @@ public class Main {
       id: 3,
       level: 'Amaliy',
       title: 'LinkedList vs ArrayList boshiga qo‘shish vaqti',
-      description: '`n = 10000` ta elementni `ArrayList` boshiga (`add(0, i)`) va `LinkedList` boshiga (`addFirst(i)`) qo‘shish vaqtini `System.nanoTime()` bilan o‘lchab, qaysi biri tezroq chiqqanini chiqaring.',
-      samples: [{ input: '', output: 'LinkedList tezroq!' }],
+      description: "Kirish talab qilinmaydi. 10000 ta qiymatni `ArrayList` va `LinkedList` boshiga qo‘shish vaqtini alohida o‘lchang. Dastlab ikki o‘lchovni nanosekundda, so‘ng bu urinishda qaysi biri tezroq chiqqanini yoki vaqtlar tengligini yozing. Vaqt va natija har ishga tushirishda o‘zgarishi mumkin.",
+      samples: [
+        {
+          input: "",
+          output: "ArrayList: [o‘lchov] ns\nLinkedList: [o‘lchov] ns\n[LinkedList tezroq! / ArrayList tezroq! / Vaqtlar teng!]"
+        }
+      ],
       hint: '`long t1 = System.nanoTime(); ... long t2 = System.nanoTime();`',
       solutionCode: `import java.util.*;
 
@@ -220,10 +354,14 @@ public class Main {
 
         System.out.println("ArrayList: " + d1 + " ns");
         System.out.println("LinkedList: " + d2 + " ns");
-        System.out.println(d2 < d1 ? "LinkedList tezroq!" : "ArrayList tezroq!");
+        if (d1 == d2) {
+            System.out.println("Vaqtlar teng!");
+        } else {
+            System.out.println(d2 < d1 ? "LinkedList tezroq!" : "ArrayList tezroq!");
+        }
     }
 }`,
-      solutionExplanation: 'Boshiga qo‘shish LinkedList da O(1), ArrayList da O(n).',
+      solutionExplanation: "`LinkedList` boshiga qo‘shishda tugunlar siljimaydi. `ArrayList` boshiga qo‘shishda mavjud elementlar siljiydi. Bitta o‘lchov faqat shu urinish natijasini ko‘rsatadi.",
       starterCode: `import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // Kodingizni yozing\n    }\n}`,
       maxScore: 20,
     },
@@ -231,7 +369,7 @@ public class Main {
       id: 4,
       level: 'Mantiqiy',
       title: 'Ichma-ich sikl amallarini sanash',
-      description: '`n` beriladi. `for (int i = 0; i < n; i++) for (int j = i; j < n; j++)` sikli jami necha marta aylanishini hisoblang.',
+      description: "0 ≤ n ≤ 1000000000. `i` 0 dan n−1 gacha, har i uchun `j` i dan n−1 gacha yursa, ichki siklning jami qadamlarini `long` yordamida hisoblang.",
       samples: [{ input: '5', output: '15' }],
       hint: 'Formula: `n * (n + 1) / 2`.',
       solutionCode: `import java.util.*;
@@ -287,21 +425,21 @@ public class Main {
       explanation: 'n(n+1)/2 amallar soni O(n²) ga kiradi.',
     },
     {
-      question: '10 000 ta elementni boshiga qo‘shishda qaysi biri ancha tez ishlaydi?',
+      question: "Qaysi tuzilmada boshiga bitta element qo‘shganda mavjud elementlarni siljitish shart emas?",
       options: ['ArrayList', 'LinkedList', 'Bir xil', 'Hech biri'],
       correctIndex: 1,
-      explanation: 'LinkedList boshiga O(1) da qo‘shadi.',
+      explanation: "LinkedList yangi tugunni boshiga ulaydi. ArrayList esa mavjud elementlarni yangi indekslarga siljitadi.",
     },
     {
-      question: '10 ta elementli kichik massivda O(n²) va O(n log n) orasidagi farq amalda qanday?',
+      question: "Bir xil kichik massivda ikkita algoritmni bir marta o‘lchasak, natijadan qanday xulosa qilish mumkin?",
       options: [
-        '10 daqiqa farq qiladi',
-        'Deyarli sezilmaydi (mikrosekundlar)',
-        'Xato beradi',
-        'O(n²) ishlamaydi',
+        "Vaqt farqi har doim 10 daqiqa bo‘ladi",
+        "O‘lchov shu urinish vaqtini ko‘rsatadi, umumiy o‘sish tartibini emas",
+        "Ikkala algoritm albatta xato beradi",
+        "Kvadratik algoritm kichik kirishda ishlamaydi"
       ],
       correctIndex: 1,
-      explanation: 'Big O asosan katta n lar uchun muhim.',
+      explanation: "Bir o‘lchov qurilma va sinov sharoitiga bog‘liq. Big O ni tushunish uchun kirish hajmi o‘sishidagi ish miqdorini tahlil qilamiz.",
     },
     {
       question: 'Queue elementlarini teskari tartibga keltirish uchun qaysi tuzilma yordamga keladi?',

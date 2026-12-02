@@ -1,5 +1,125 @@
 const lesson8 = {
   id: 8,
+  supplement: {
+    goal: "Evklid algoritmida qoldiqlar ketma-ketligini tushuntirish.",
+    outcomes: [
+      "Evklid chaqiruvlarini kuzatadi va Hanoy masalasini kichik disklar orqali yechadi"
+    ],
+    sections: [
+      {
+        title: "Qoldiq bilan kichraytirish",
+        paragraphs: [
+          "EKUBni hisoblashda `ekub(a, b)` o‘rniga `ekub(b, a % b)` chaqiriladi. Ikkinchi son musbat bo‘lsa, yangi qoldiq undan kichik. Qoldiq 0 bo‘lganda birinchi son javob.",
+          "`(20, 8) → (8, 4) → (4, 0)` zanjirini kuzating. Qadamlarni ko‘rsatish kerak bo‘lsa, metodga kirgan juftlikni bazaviy holatni tekshirishdan oldin yozing. `b == 0` bo‘lganda `%` ishlatish nolga bo‘lish xatosiga olib keladi."
+        ]
+      },
+      {
+        title: "Hanoyda uchta ustun",
+        paragraphs: [
+          "Katta disk ustiga kichik disk qo‘yish mumkin. Eng katta diskni ko‘chirish uchun avval n−1 diskni yordamchi ustunga olib o‘ting. Katta diskni manzilga ko‘chiring, so‘ng yordamchi ustundagi disklarni uning ustiga joylang.",
+          "Metod argumentlari boshlang‘ich, yordamchi va oxirgi ustunni bildiradi. Har kichik masalada bu vazifalar almashadi. Ikki diskda birinchi kichik disk vaqtincha B ga o‘tadi, katta disk A dan C ga o‘tadi."
+        ]
+      },
+      {
+        title: "Harakatlar soni",
+        paragraphs: [
+          "Disk bo‘lmasa ko‘chirishlar soni 0. Katta disk uchun bitta ko‘chirish va ikki tomonda n−1 diskli ish bor. Bir diskda 1 harakat, ikki diskda `1 + 1 + 1 = 3`; uch diskda `3 + 1 + 3 = 7`."
+        ]
+      },
+      {
+        title: "Ikkilik raqamlar va daraja",
+        paragraphs: [
+          "Ikkilikda faqat 0 va 1 ishlatiladi. `n % 2` eng o‘ng raqamni beradi. Raqamlarni chapdan o‘ngga chiqarish uchun avval `n / 2` bilan ichki chaqiruvni tugating, qoldiqni esa undan keyin yozing. 6 ning qoldiqlari olinishi tartibida 0, 1, 1; chiqish teskari, ya’ni `110`.",
+          "Darajada har qadamda b bittaga kamayadi va natija a ga ko‘paytiriladi. b=0 bo‘lganda 1 qaytadi, chunki bu ko‘paytirishning boshlang‘ich qiymati."
+        ]
+      },
+      {
+        title: "Ko‘chirishni yozish va sanash",
+        paragraphs: [
+          "Yo‘nalishlarni dastur ishlash tartibida yozing. Bitta disk bo‘lsa, faqat boshlang‘ich ustundan manzilga o‘tiladi. Qadamlar soni bilan yo‘nalishlar ro‘yxati bir xil n dan olinadi; ularni alohida tekshirib, qatorlar soni jami bilan mosligini ko‘ring."
+        ]
+      },
+    ],
+    examples: [
+      {
+        title: "Evklid metodida qoldiq zanjiri",
+        code: "public class Main {\n    public static void main(String[] args) {\n        System.out.println(ekub(18, 12));\n        System.out.println(ekub(7, 7));\n    }\n\n    static int ekub(int a, int b) {\n        if (b == 0) return a;\n        return ekub(b, a % b);\n    }\n}",
+        output: "6\n7",
+        steps: [
+          "Kirish talab qilinmaydi. `(18, 12)` juftligi `(12, 6)` ga o‘tadi.",
+          "Keyingi juftlik `(6, 0)`. Bazaviy holat 6 ni qaytaradi va birinchi qatorga yozadi.",
+          "Teng `(7, 7)` juftligi darhol `(7, 0)` ga o‘tadi. Ikkinchi qator 7."
+        ]
+      },
+      {
+        title: "Ikki diskni ko‘chirish",
+        input: "2",
+        code: "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        kochirish(n, 'A', 'B', 'C');\n    }\n\n    static void kochirish(int n, char bosh, char yordamchi, char oxir) {\n        if (n == 0) return;\n        kochirish(n - 1, bosh, oxir, yordamchi);\n        System.out.println(bosh + \" -> \" + oxir);\n        kochirish(n - 1, yordamchi, bosh, oxir);\n    }\n}",
+        output: "A -> B\nA -> C\nB -> C",
+        steps: [
+          "Kirishdagi 2 ikkita diskni bildiradi. Dastlab A boshlang‘ich, B yordamchi, C manzil.",
+          "Birinchi ichki chaqiruv kichik diskni A dan B ga qo‘yadi. So‘ng asosiy chaqiruv katta diskni A dan C ga o‘tkazadi.",
+          "Oxirgi ichki chaqiruv B dan C ga ko‘chiradi. Uch satr vaqt tartibida chiqadi."
+        ]
+      }
+    ],
+    practice: [
+      {
+        level: "Boshlang‘ich",
+        title: "Ikki sonning EKUBi",
+        text: "Ikki musbat sonning EKUBini rekursiya bilan chiqaring.",
+        constraints: "1 ≤ a, b ≤ 10000. Bitta qatorda ikki butun son, chiqishda faqat EKUB.",
+        samples: [
+          {
+            input: "20 8",
+            output: "4"
+          },
+          {
+            input: "9 6",
+            output: "3"
+          }
+        ]
+      },
+      {
+        level: "O‘rta",
+        title: "EKUB juftliklarini kuzatish",
+        text: "EKUB hisobini boshlagan holat va oxirgi (a, 0) holatini ham satrma-satr chiqaring.",
+        constraints: "1 ≤ a, b ≤ 10000. Boshlang‘ich va oxirgi `(a, 0)` juftligi ham chiqsin. Har qatorda ikkita son; alohida natija qatori yo‘q.",
+        samples: [
+          {
+            input: "20 8",
+            output: "20 8\n8 4\n4 0"
+          },
+          {
+            input: "6 9",
+            output: "6 9\n9 6\n6 3\n3 0"
+          }
+        ]
+      },
+      {
+        level: "Murakkab",
+        title: "Hanoy harakatlari soni",
+        text: "A dan C ga B yordamida ko‘chirish uchun qadamlar sonini rekursiya bilan hisoblang. 0 ≤ n ≤ 10.",
+        constraints: "0 ≤ n ≤ 10. Yo‘nalishlarni yozmang; faqat ko‘chirishlar sonini chiqaring.",
+        samples: [
+          {
+            input: "3",
+            output: "7"
+          },
+          {
+            input: "0",
+            output: "0"
+          }
+        ]
+      }
+    ],
+    recap: "Evklidda qoldiq kamayadi. Hanoyda katta disk ikki kichik masala orasida ko‘chadi.",
+    questions: [
+      "Qoldiq nega ikkinchi sondan kichik?",
+      "Hanoyda eng katta diskni qachon ko‘chirasiz?"
+    ],
+    readiness: "EKUB va Hanoy bazaviy holatlarini tushuntirish, argumentlar tartibini yozish va kichik holatlarni qo‘lda tekshirish."
+  },
   module_index: 2,
   module_title: '2-modul: Funksiyalar va Rekursiya',
   title: 'Amaliy mashg‘ulot: rekursiya',
@@ -29,13 +149,13 @@ const lesson8 = {
   theory: [
     {
       sn: '§1',
-      title: 'Evklid algoritmi — tarixiy va eng tez EKUB usuli',
+      title: "Evklid algoritmi yordamida EKUBni topish",
       blocks: [
         {
           type: 'box',
           variant: 'ex',
           title: '🏛️ Tarixiy ma’lumot',
-          text: 'Ikkita sonning eng katta umumiy bo‘luvchisini (EKUB) topishning eng qadimiy va samarali usuli — <b>Evklid algoritmi</b> — miloddan avvalgi III asrda yashagan yunon matematigi Evklid tomonidan yozib qoldirilgan. G‘oyasi juda oddiy: `EKUB(a, b) = EKUB(b, a % b)`, bazaviy holat `b == 0` bo‘lganda javob `a`.',
+          text: "<b>Evklid algoritmi</b> ikki musbat sonning EKUBini qoldiqlar orqali topadi. `EKUB(a,b) = EKUB(b,a % b)`. Ikkinchi qiymat nolga tushganda birinchi qiymat EKUB bo‘ladi.",
         },
         {
           type: 'table',
@@ -174,7 +294,7 @@ public class Main {
       id: 1,
       level: 'Boshlang‘ich',
       title: 'Rekursiv Evklid (EKUB)',
-      description: 'Ikkita musbat son `a` va `b` beriladi. Rekursiv `ekub(a, b)` funksiyasi orqali EKUB ni toping.',
+      description: "Bitta qatorda 1–10000 oralig‘idagi a va b beriladi. Rekursiv Evklid metodi yordamida EKUBni bitta son shaklida chiqaring.",
       samples: [{ input: '48 18', output: '6' }],
       hint: '`if (b == 0) return a; return ekub(b, a % b);`',
       solutionCode: `import java.util.*;
@@ -198,8 +318,17 @@ public class Main {
       id: 2,
       level: 'O‘rta',
       title: 'Sonni ikkilik (binar) sanoq tizimiga o‘tkazish',
-      description: 'O‘nlik sanoq tizimidagi musbat son `n` beriladi. Uni rekursiya yordamida ikkilik ko‘rinishda chiqaring (`13` → `1101`).',
-      samples: [{ input: '13', output: '1101' }],
+      description: "0 ≤ n ≤ 1000000000. O‘nlikdagi n ni rekursiya yordamida ikkilik sanoq tizimida yozing. Nol uchun `0` chiqaring.",
+      samples: [
+        {
+          input: "13",
+          output: "1101"
+        },
+        {
+          input: "0",
+          output: "0"
+        }
+      ],
       hint: '`if (n == 0) return; binar(n / 2); System.out.print(n % 2);`',
       solutionCode: `import java.util.*;
 
@@ -225,9 +354,18 @@ public class Main {
       id: 3,
       level: 'Amaliy',
       title: 'Raqamlar yig‘indisi (Rekursiya)',
-      description: 'Berilgan musbat sonning raqamlari yig‘indisini rekursiya yordamida toping (`472` → `13`).',
-      samples: [{ input: '472', output: '13' }],
-      hint: '`if (n == 0) return 0; return (n % 10) + sumDigits(n / 10);`',
+      description: "0 ≤ n ≤ 1000000000. Raqamlar yig‘indisini rekursiv toping. 0 uchun 0 chiqadi.",
+      samples: [
+        {
+          input: "472",
+          output: "13"
+        },
+        {
+          input: "0",
+          output: "0"
+        }
+      ],
+      hint: "Oxirgi raqamni ajrating va qolgan raqamlarga ayni amalni qo‘llang. Eng kichik holatni avval qo‘lda tekshiring.",
       solutionCode: `import java.util.*;
 
 public class Main {
@@ -241,15 +379,15 @@ public class Main {
         System.out.println(sumDigits(sc.nextInt()));
     }
 }`,
-      solutionExplanation: '`n % 10` oxirgi raqamni ajratadi, `n / 10` qolgan qismini uzatadi.',
+      solutionExplanation: "`n % 10` oxirgi raqamni ajratadi, `n / 10` qolgan qismini uzatadi.",
       starterCode: `import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}`,
       maxScore: 20,
     },
     {
       id: 4,
       level: 'Mantiqiy',
-      title: 'Massiv yig‘indisi va Daraja (a^b)',
-      description: 'Ikki son `a` va `b` (`b >= 0`) beriladi. Rekursiya bilan `a` ning `b`-darajasini hisoblang (`2 5` → `32`).',
+      title: "Rekursiya bilan darajani hisoblash",
+      description: "−10 ≤ a ≤ 10 va 0 ≤ b ≤ 18. `a` ning `b`-darajasini rekursiya bilan toping. Mashqda b=0 bo‘lsa natija 1 deb olinadi. Natija `long` ga sig‘adi.",
       samples: [{ input: '2 5', output: '32' }],
       hint: '`if (b == 0) return 1; return a * daraja(a, b - 1);`',
       solutionCode: `import java.util.*;
@@ -273,7 +411,7 @@ public class Main {
       id: 5,
       level: 'Olimpiada/Bonus',
       title: 'Hanoy minoralari qadamlarini chiqarish',
-      description: 'Disklar soni `n` (`1 <= n <= 5`) beriladi. Barcha disklarni `A` ustundan `C` ustunga `B` yordamida ko‘chirish qadamlarini va oxirida jami qadamlar sonini chiqaring.',
+      description: "1 ≤ n ≤ 5. Disklarni A dan C ga B yordamida ko‘chiring. Har qadamni `A -> C` kabi alohida qatorda, oxirida `Jami: <son>` formatida yozing.",
       samples: [{ input: '2', output: 'A -> B\nA -> C\nB -> C\nJami: 3' }],
       hint: 'Qadamlar soni `(1 << n) - 1` yoki hisoblagich bilan sanaladi.',
       solutionCode: `import java.util.*;

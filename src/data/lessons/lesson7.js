@@ -1,5 +1,138 @@
 const lesson7 = {
   id: 7,
+  supplement: {
+    goal: "Bazaviy holatdan boshlab rekursiv chaqiruvlar va qaytish qiymatlarini kuzatish.",
+    outcomes: [
+      "Bazaviy va rekursiv qadamni ajratadi",
+      "chaqiruvlarning qaytish tartibini qog‘ozda ko‘rsatadi"
+    ],
+    sections: [
+      {
+        title: "Kichik masalaga o‘tish",
+        paragraphs: [
+          "Rekursiv metod o‘zidan kichikroq vazifa uchun o‘zini chaqiradi. Ichma-ich qutilarni ochsangiz, har safar kichikroq quti qoladi. Eng kichik quti to‘xtash holatiga o‘xshaydi.",
+          "Bazaviy holat yangi chaqiruv qilmasdan qiymat qaytaradi. `return n + yigindi(n - 1);` satrida ichki natija kelmaguncha qo‘shish yakunlanmaydi."
+        ]
+      },
+      {
+        title: "Chaqiruv va qaytish",
+        paragraphs: [
+          "`yigindi(2)` avval `yigindi(1)` ni, u esa `yigindi(0)` ni chaqiradi. 0 qaytgach 1 + 0, keyin 2 + 1 hisoblanadi. Chaqiruv steki tugallanmagan ishlarni eslab turadi.",
+          "Bazaviy holatga yetish uchun n kamayishi shart. `yigindi(n)` ni yana shu n bilan chaqirish stekni to‘ldiradi. Bu yig‘indi uchun 0 javob, faktorialning 0 holatida esa ko‘paytirishning boshlang‘ich qiymati 1."
+        ]
+      },
+      {
+        title: "Raqamlarni bittadan ajratish",
+        paragraphs: [
+          "`n % 10` oxirgi raqamni, `n / 10` esa Java butun bo‘lishida qolgan qismini beradi. Masalan 2084 dan oxirgi raqam 4 olinadi va navbatdagi chaqiruv 208 bilan ishlaydi. Son 0 ga tushganda yangi raqam qolmaydi."
+        ]
+      },
+      {
+        title: "Chiqishni qachon yozish kerak?",
+        paragraphs: [
+          "Sonni rekursiv chaqiruvdan oldin chiqarsangiz, kattadan kichikka tartib hosil bo‘ladi. Chaqiruvdan keyin chiqarsangiz, dastlab eng ichkaridagi kichik son yoziladi. Bu qoida raqamlarni ikkilikka o‘girishda ham kerak.",
+          "Ko‘paytirishni takroriy qo‘shish sifatida ko‘ring: uchta 4 yig‘indisi 12. Har qadamda nusxalar sonini bittaga kamaytiring. Nusxa qolmasa, qo‘shiladigan qiymat 0."
+        ]
+      },
+      {
+        title: "Fibonachchida ikkita bazaviy qiymat",
+        paragraphs: [
+          "Ketma-ketlikni 0-indeksdan boshlang: F(0)=0, F(1)=1. Keyingi qiymat oldingi ikki qiymat yig‘indisi. Masalan F(2)=1, F(3)=2. n 2 yoki undan katta bo‘lganda ikkala yangi argument ham kamayadi.",
+          "Bir xil kichik chaqiruv turli yo‘llarda takrorlanadi. Shu sababli sodda rekursiv mashqda kirish kichik chegaralanadi. Katta qiymatlarda hisoblash usulini qayta tanlash kerak."
+        ]
+      },
+    ],
+    examples: [
+      {
+        title: "Yig‘indi metodining qaytish zanjiri",
+        code: "public class Main {\n    public static void main(String[] args) {\n        System.out.println(yigindi(4));\n        System.out.println(yigindi(0));\n    }\n\n    static int yigindi(int n) {\n        if (n == 0) return 0;\n        return n + yigindi(n - 1);\n    }\n}",
+        output: "10\n0",
+        steps: [
+          "Kirish talab qilinmaydi. `yigindi(4)` chaqiruvi 3, 2, 1 va 0 gacha tushadi.",
+          "Bazaviy 0 dan keyin qiymatlar 1, 3, 6 va 10 bo‘lib qaytadi. Birinchi qatorda 10 chiqadi.",
+          "`yigindi(0)` darhol 0 qaytaradi. Bu ikkinchi qator."
+        ]
+      },
+      {
+        title: "Raqamlar sonini rekursiya bilan topish",
+        input: "305",
+        output: "3",
+        code: "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        System.out.println(raqamlarSoni(n));\n    }\n\n    static int raqamlarSoni(int n) {\n        if (n < 10) return 1;\n        return 1 + raqamlarSoni(n / 10);\n    }\n}",
+        steps: [
+          "Kirishdagi 305 `int` sifatida o‘qiladi. Misol manfiy bo‘lmagan sonlarni qabul qiladi.",
+          "`n / 10` eng oxirgi raqamni olib tashlaydi: 305 dan 30, 30 dan 3 qoladi.",
+          "3 bir xonali, shuning uchun bazaviy holat 1 qaytaradi. Ikki ichki qadam bittadan qo‘shadi va `3` chiqadi. 0 ham bitta raqam hisoblanadi."
+        ]
+      },
+      {
+        title: "Raqamlar yig‘indisini rekursiya bilan topish",
+        input: "305",
+        output: "8",
+        code: "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        System.out.println(raqamlarYigindisi(n));\n    }\n\n    static int raqamlarYigindisi(int n) {\n        if (n == 0) return 0;\n        return n % 10 + raqamlarYigindisi(n / 10);\n    }\n}",
+        steps: [
+          "Kirishdagi 305 son sifatida o‘qiladi. Dastur manfiy bo‘lmagan butun sonlar uchun yozilgan.",
+          "Har qadamda qoldiq oxirgi raqamni, butun bo‘lish esa keyingi argumentni beradi. Qoldiqlar 5, 0 va 3, keyingi argumentlar 30, 3 va 0 bo‘ladi.",
+          "Bazaviy 0 qaytgach qiymatlar qo‘shiladi. Natija 5 + 0 + 3 = 8."
+        ]
+      },
+    ],
+    practice: [
+      {
+        level: "Boshlang‘ich",
+        title: "0 dan n gacha yig‘indi",
+        text: "0 dan n gacha yig‘indini rekursiya bilan chiqaring. n manfiy emas.",
+        constraints: "0 ≤ n ≤ 100. Rekursiv metoddan foydalaning. Faqat jami sonni chiqaring.",
+        samples: [
+          {
+            input: "3",
+            output: "6"
+          },
+          {
+            input: "0",
+            output: "0"
+          }
+        ]
+      },
+      {
+        level: "O‘rta",
+        title: "Raqamlar yig‘indisi",
+        text: "Manfiy bo‘lmagan sonning raqamlari yig‘indisini rekursiya bilan toping.",
+        constraints: "0 ≤ n ≤ 1000000000. Kirish bitta butun son, chiqish raqamlar yig‘indisi.",
+        samples: [
+          {
+            input: "2084",
+            output: "14"
+          },
+          {
+            input: "10001",
+            output: "2"
+          }
+        ]
+      },
+      {
+        level: "Murakkab",
+        title: "Faktorial",
+        text: "0 ≤ n ≤ 10 uchun n faktorialini rekursiya bilan hisoblang.",
+        constraints: "0 ≤ n ≤ 10. `0!` qiymati 1. Faqat faktorialni chiqaring.",
+        samples: [
+          {
+            input: "5",
+            output: "120"
+          },
+          {
+            input: "0",
+            output: "1"
+          }
+        ]
+      }
+    ],
+    recap: "Bazaviy holat yangi chaqiruv qilmaydi. Har qadam parametrni shu holatga yaqinlashtiradi.",
+    questions: [
+      "n o‘zgarmasa nima bo‘ladi?",
+      "yigindi(0) nega 0 qaytaradi?"
+    ],
+    readiness: "To‘xtash shartini tanlash, parametr kamayishini tekshirish va kichik kirish uchun chaqiruvlar jadvalini tuzish."
+  },
   module_index: 2,
   module_title: '2-modul: Funksiyalar va Rekursiya',
   title: 'Rekursiya',
@@ -43,7 +176,7 @@ const lesson7 = {
           type: 'box',
           variant: 'warn',
           title: '⚠️ StackOverflowError',
-          text: 'Agar bazaviy holat noto‘g‘ri yozilsa yoki umuman bo‘lmasa, rekursiya <b>cheksiz</b> davom etadi. Har bir chaqiruv RAM dagi Call Stack xotirasida joy egallagani uchun, tez orada xotira to‘lib, dastur `StackOverflowError` xatosi bilan yiqiladi!',
+          text: "Rekursiya to‘xtash holatiga yetmasa, chaqiruvlar stekda yig‘iladi va Java oxir-oqibat `StackOverflowError` chiqaradi. Bazaviy shartni yozish bilan birga har yangi argument shu shartga yaqinlashayotganini ham tekshiring.",
         },
       ],
     },
@@ -169,7 +302,7 @@ const lesson7 = {
           headers: ['Xususiyat', 'Sikl (for/while)', 'Rekursiya'],
           rows: [
             ['Tushunish qulayligi', 'oddiy holatlarda oson', 'daraxtlar/bo‘lish masalalarida tabiiyroq'],
-            ['Xotira sarfi', 'kam (O(1))', 'ko‘proq (har chaqiruv Call Stack da joy egallaydi)'],
+            ['Xotira sarfi', "Agar sikl o‘lchami o‘sadigan yangi tuzilma yaratmasa, qo‘shimcha O(1)", 'ko‘proq (har chaqiruv Call Stack da joy egallaydi)'],
             ['Chegara xatosi xavfi', 'cheksiz sikl', 'StackOverflowError'],
           ],
         },
@@ -284,7 +417,7 @@ public class Main {
       id: 1,
       level: 'Boshlang‘ich',
       title: '1 dan n gacha yig‘indi (Rekursiya)',
-      description: '1 dan `n` gacha sonlar yig‘indisini rekursiv funksiya yordamida hisoblang (`yigindi(5) = 15`).',
+      description: "0 ≤ n ≤ 100. 1 dan n gacha sonlar yig‘indisini rekursiya bilan toping. n=0 bo‘lsa yig‘indi 0.",
       samples: [{ input: '5', output: '15' }],
       hint: '`if (n <= 1) return n; return n + yigindi(n - 1);`',
       solutionCode: `import java.util.*;
@@ -308,7 +441,7 @@ public class Main {
       id: 2,
       level: 'O‘rta',
       title: 'n dan 1 gacha kamayish tartibida chiqarish',
-      description: 'Berilgan `n` sonidan `1` gacha bo‘lgan sonlarni bitta qatorda bo‘sh joy bilan ajratib chiqaruvchi rekursiv funksiya yozing.',
+      description: "1 ≤ n ≤ 100. Har chaqiruvda joriy sonni yozib, keyingi chaqiruvga bittaga kichik son uzating. Natija n dan 1 gacha bitta qatorda bo‘sh joy bilan ajratilsin.",
       samples: [{ input: '5', output: '5 4 3 2 1' }],
       hint: 'Avval `System.out.print(n + " ");`, keyin `chopEt(n - 1);` chaqiring.',
       solutionCode: `import java.util.*;
@@ -333,8 +466,17 @@ public class Main {
       id: 3,
       level: 'Amaliy',
       title: 'Raqamlar sonini topish',
-      description: 'Musbat butun son `n` beriladi. Rekursiya yordamida uning nechta raqamdan iborat ekanligini toping (`4321` → `4`).',
-      samples: [{ input: '4321', output: '4' }],
+      description: "0 ≤ n ≤ 1000000000. Rekursiya yordamida o‘nlikdagi raqamlar sonini chiqaring. Nol bitta raqam hisoblanadi.",
+      samples: [
+        {
+          input: "4321",
+          output: "4"
+        },
+        {
+          input: "0",
+          output: "1"
+        }
+      ],
       hint: '`if (n < 10) return 1; return 1 + soni(n / 10);`',
       solutionCode: `import java.util.*;
 
@@ -357,7 +499,7 @@ public class Main {
       id: 4,
       level: 'Mantiqiy',
       title: 'Qo‘shish orqali ko‘paytirish',
-      description: '`a` va `b` musbat sonlari beriladi. `*` belgisini ishlatmasdan, faqat qo‘shish va rekursiya yordamida `a * b` ni hisoblang.',
+      description: "1 ≤ a, b ≤ 100. Ko‘paytirish operatoridan foydalanmasdan, qo‘shish va rekursiya bilan a va b ko‘paytmasini hisoblang.",
       samples: [{ input: '4 3', output: '12' }],
       hint: '`if (b == 0) return 0; return a + kopaytir(a, b - 1);`',
       solutionCode: `import java.util.*;
@@ -381,7 +523,7 @@ public class Main {
       id: 5,
       level: 'Olimpiada/Bonus',
       title: 'n-chi Fibonachchi soni',
-      description: 'Berilgan `n` (`0 <= n <= 20`) uchun `n`-chi Fibonachchi sonini rekursiv funksiya orqali toping.',
+      description: "0 ≤ n ≤ 20. F(0)=0, F(1)=1. Keyingi qiymatlar oldingi ikkitasining yig‘indisi. n-indeksdagi qiymatni rekursiv metod orqali chiqaring.",
       samples: [{ input: '7', output: '13' }],
       hint: '`if (n <= 1) return n; return fib(n - 1) + fib(n - 2);`',
       solutionCode: `import java.util.*;

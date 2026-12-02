@@ -1,5 +1,119 @@
 const lesson16 = {
   id: 16,
+  supplement: {
+    goal: "Insertion Sort har qadamida tartiblangan qism qanday o‘sishini ko‘rsatish.",
+    outcomes: [
+      "Insertion Sort qadamlarini kuzatadi",
+      "siljishlarni sanaydi va teng elementlar tartibini izohlaydi"
+    ],
+    sections: [
+      {
+        title: "Tartiblangan qismdan boshlash",
+        paragraphs: [
+          "Insertion Sort qo‘ldagi kartalarni saralashga o‘xshaydi. Boshidagi bitta element o‘zi tartiblangan hisoblanadi. Tashqi sikl `i = 1` dan boshlanadi. `kalit = a[i]` navbatdagi qiymatni saqlaydi, `j = i - 1` esa undan chap tomonga qaraydi."
+        ]
+      },
+      {
+        title: "Siljitish va joylashtirish",
+        paragraphs: [
+          "`j >= 0 && a[j] > kalit` rost ekan, chapdagi kattaroq qiymatni `a[j + 1]` ga ko‘chiring va `j` ni kamaytiring. So‘ng `a[j + 1] = kalit` bilan bo‘sh joyni to‘ldiring.",
+          "`{3, 1, 2}` da kalit 1 bo‘lganda 3 o‘ngga siljiydi, holat `[1, 3, 2]`. Keyingi kalit 2 bo‘lganda 3 yana o‘ngga o‘tadi: `[1, 2, 3]`. Indeks manfiy bo‘lishi mumkinligi uchun `j >= 0` avval turadi."
+        ]
+      },
+      {
+        title: "Kamayish tartibi va siljishlar",
+        paragraphs: [
+          "Kamayish tartibida kalitdan kichik qiymatlar o‘ngga siljiydi. Teng qiymat uchun qat’iy taqqoslash saqlansa, ikki teng elementning avvalgi tartibi buzilmaydi. Siljishni sanashda faqat eski qiymatning o‘ngga ko‘chishini hisoblang; kalitni joyiga yozish hisobga kirmaydi."
+        ]
+      },
+      {
+        title: "Matnni saralash va medianani olish",
+        paragraphs: [
+          "Sonlar uchun `<` va `>` ishlatiladi, satrlar uchun `compareTo` natijasining ishorasiga qaraladi. `\"Ali\".compareTo(\"Bobur\")` manfiy. Bir xil registr qoidasi va ASCII harflar bilan bu tartib mashqdagi alifbo tartibiga mos keladi.",
+          "Toq sondagi elementlar saralangach, o‘rta element `n / 2` indeksida. `[10, 20, 30, 40, 50]` da indeks 2 va mediana 30."
+        ]
+      },
+    ],
+    examples: [
+      {
+        title: "Massivni kiritish usulida saralash",
+        code: "public class Main {\n    public static void main(String[] args) {\n        int[] a = {4, 2, 2, 1};\n        for (int i = 1; i < a.length; i++) {\n            int kalit = a[i];\n            int j = i - 1;\n            while (j >= 0 && a[j] > kalit) {\n                a[j + 1] = a[j];\n                j--;\n            }\n            a[j + 1] = kalit;\n        }\n        System.out.println(java.util.Arrays.toString(a));\n    }\n}",
+        output: "[1, 2, 2, 4]",
+        steps: [
+          "Dastur `{4, 2, 2, 1}` bilan boshlaydi. Birinchi 2 ni joylash uchun 4 bir o‘rin o‘ngga suriladi.",
+          "Ikkinchi 2 bilan 4 yana siljiydi; teng 2 surilmaydi. Tartiblangan qism `[2, 2, 4]`.",
+          "1 boshiga kiradi va `[1, 2, 2, 4]` chiqadi."
+        ]
+      },
+      {
+        title: "Siljishlarni sanash",
+        input: "4\n4 2 2 1",
+        code: "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n        int siljish = 0;\n        for (int i = 1; i < n; i++) {\n            int kalit = a[i], j = i - 1;\n            while (j >= 0 && a[j] > kalit) {\n                a[j + 1] = a[j];\n                siljish++;\n                j--;\n            }\n            a[j + 1] = kalit;\n        }\n        System.out.println(java.util.Arrays.toString(a));\n        System.out.println(siljish);\n    }\n}",
+        output: "[1, 2, 2, 4]\n5",
+        steps: [
+          "Kirishdan n=4 va to‘rtta qiymat olinadi. `siljish` 0 dan boshlanadi.",
+          "Ikki 2 uchun bittadan, 1 uchun uchta siljish bo‘ladi.",
+          "Saralangan massiv birinchi qatorda, siljishlar soni `5` ikkinchi qatorda chiqadi."
+        ]
+      }
+    ],
+    practice: [
+      {
+        level: "Boshlang‘ich",
+        title: "O‘sish tartibi",
+        text: "n va n ta sonni Insertion Sort bilan o‘sish tartibida bitta qatorda yozing.",
+        constraints: "1 ≤ n ≤ 50, keyin n ta butun son (−1000…1000). Bitta qatorda bitta bo‘sh joyli natija.",
+        samples: [
+          {
+            input: "3 3 1 2",
+            output: "1 2 3"
+          },
+          {
+            input: "1 -4",
+            output: "-4"
+          }
+        ]
+      },
+      {
+        level: "O‘rta",
+        title: "Kamayish tartibi",
+        text: "n va n ta sonni kamayish tartibida saralang.",
+        constraints: "1 ≤ n ≤ 50, sonlar −1000…1000; takrorlar mumkin. Natija bitta qatorda.",
+        samples: [
+          {
+            input: "5 2 9 1 9 3",
+            output: "9 9 3 2 1"
+          },
+          {
+            input: "4 -3 -1 -2 -1",
+            output: "-1 -1 -2 -3"
+          }
+        ]
+      },
+      {
+        level: "Murakkab",
+        title: "Siljishlar soni",
+        text: "O‘sish tartibida Insertion Sort bajarilganda katta elementning o‘ngga siljishlari sonini chiqaring.",
+        constraints: "1 ≤ n ≤ 50, sonlar −1000…1000. Faqat o‘ngga siljitilgan eski elementlar sonini yozing.",
+        samples: [
+          {
+            input: "4 4 3 2 1",
+            output: "6"
+          },
+          {
+            input: "4 1 1 2 3",
+            output: "0"
+          }
+        ]
+      }
+    ],
+    recap: "Kalitni saqlang, kattalarni suring, kalitni joylang. Har qadam tartiblangan qismni kengaytiradi.",
+    questions: [
+      "Kalit nega alohida saqlanadi?",
+      "j −1 bo‘lsa kalit qayerga yoziladi?"
+    ],
+    readiness: "Kalit va tartiblangan bo‘lakni ko‘rsatish, siljish va joylashtirishni ajratish, o‘sish va kamayish variantlarini yozish."
+  },
   module_index: 5,
   module_title: '5-modul: Qidirish, Saralash va Big O',
   title: 'Saralash algoritmlari (Insertion Sort)',
@@ -62,7 +176,11 @@ const lesson16 = {
           headers: ['Xususiyat', 'Bubble Sort', 'Insertion Sort'],
           rows: [
             ['Asosiy g‘oya', 'qo‘shni elementlarni almashtirish', 'elementlarni to‘g‘ri joyga «kiritish»'],
-            ['Deyarli saralangan massivda', 'sekinroq (`O(n²)`)', 'juda tez (`O(n)` ga yaqin)'],
+            [
+              "Deyarli saralangan massivda",
+              "Erta to‘xtaydigan variant tartiblangan massivda O(n); boshqa holatlarda yurishlar soni o‘zgaradi",
+              "Qancha kam siljish kerak bo‘lsa, shuncha tez bajariladi"
+            ],
             ['Eng yomon holat (teskari saralangan)', '`O(n²)`', '`O(n²)`'],
           ],
         },
@@ -70,7 +188,7 @@ const lesson16 = {
           type: 'box',
           variant: 'tip',
           title: '💡 Tayyor `Arrays.sort(m)`',
-          text: 'Amaliy loyihalarda massivni tez saralash uchun `Arrays.sort(m)` ishlatiladi (u `O(n log n)` tezlikda ishlaydi). Ammo algoritmning ichki mexanizmini tushunish uchun Insertion Sort va Bubble Sort ni qo‘lda yozishni bilish shart!',
+          text: "Java’da `Arrays.sort(m)` tayyor saralash metodidir. Ichki algoritm massiv turiga bog‘liq. Bu darsda kiritish va qo‘shnilarni almashtirish usullarini qo‘lda kuzatib, amallar qanday o‘sishini tushunamiz.",
         },
       ],
     },
@@ -161,7 +279,7 @@ public class Main {
     {
       title: '1. while shartida j >= 0 dan oldin m[j] > kalit yozish',
       wrongCode: `while (m[j] > kalit && j >= 0) // j=-1 bo'lganda ArrayIndexOutOfBoundsException!`,
-      rightCode: `while (j >= 0 && m[j] > kalit) // TO'G'RI: avval j >= 0 tekshiriladi`,
+      rightCode: "while (j >= 0 && m[j] > kalit) {\n    m[j + 1] = m[j];\n    j--;\n}",
       explanation: 'Java chapdan o‘ngga tekshiradi: `j >= 0` false bo‘lsa, `m[j]` ga murojaat qilmaydi.',
     },
     {
@@ -174,7 +292,7 @@ public class Main {
   originalExtras: {
     terms: [
       { term: 'Insertion Sort', def: 'Elementlarni saralangan qismga «kiritib» boruvchi saralash algoritmi.' },
-      { term: 'Kalit (key)', def: 'Joriy iteratsiyada saralangan qismga kiritilayotgan element.' },
+      { term: 'Kalit (key)', def: "Hozir tartiblangan qismga joylashtirilayotgan qiymat." },
     ],
     reviewQuestions: [
       'Insertion Sort qanday ishlaydi? Uni o‘yin kartalari misolida tushuntiring.',
@@ -218,7 +336,7 @@ public class Main {
       id: 2,
       level: 'O‘rta',
       title: 'Kamayish tartibida Insertion Sort',
-      description: '`n` ta sonni Insertion Sort yordamida **kamayish** tartibida saralang.',
+      description: "1 ≤ n ≤ 50; keyin n ta butun son beriladi. Insertion Sort yordamida kamayish tartibida chiqaring. Teng qiymatlarni ham saqlang.",
       samples: [{ input: '5\n3 9 1 7 4', output: '9 7 4 3 1' }],
       hint: '`while (j >= 0 && m[j] < kalit)` shartini o‘zgartiring!',
       solutionCode: `import java.util.*;
@@ -244,8 +362,8 @@ public class Main {
     {
       id: 3,
       level: 'Amaliy',
-      title: 'Ismlarni alifbo tartibida saralash',
-      description: '`n` ta ism kiritiladi. Ularni `compareTo()` va Insertion Sort yordamida alifbo tartibida chiqaring.',
+      title: "Ismlarni Java satr tartibida saralash",
+      description: "1 ≤ n ≤ 30. Keyingi n qatorning har birida birinchi harfi katta, qolganlari kichik bo‘lgan 1–20 ta ASCII lotin harfli ism bor. `compareTo()` va Insertion Sort bilan ismlarni Java satr tartibida saralang.",
       samples: [{ input: '4\nZuhra\nAli\nMadina\nBobur', output: 'Ali Bobur Madina Zuhra' }],
       hint: '`ismlar[j].compareTo(kalit) > 0`',
       solutionCode: `import java.util.*;
@@ -265,7 +383,7 @@ public class Main {
         System.out.println(String.join(" ", m));
     }
 }`,
-      solutionExplanation: '`compareTo()` leksikografik (alifbo) tartibda solishtiradi.',
+      solutionExplanation: "`compareTo()` satrlarni birinchi farqli kod birligiga qarab solishtiradi. Bir satr ikkinchisining boshi bo‘lsa, qisqasi oldin keladi.",
       starterCode: `import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}`,
       maxScore: 20,
     },
@@ -273,8 +391,17 @@ public class Main {
       id: 4,
       level: 'Mantiqiy',
       title: 'Siljitishlar sonini hisoblash',
-      description: '`n` ta son beriladi. Insertion Sort nechta marta siljitish (`m[j + 1] = m[j]`) bajarganini hisoblang.',
-      samples: [{ input: '4\n4 3 2 1', output: '6' }],
+      description: "1 ≤ n ≤ 50; keyin n ta butun son beriladi. O‘sish tartibidagi Insertion Sortda eski element o‘ngga har ko‘chganida bitta siljish sanang. Kalitni bo‘sh o‘ringa yozish hisoblanmaydi.",
+      samples: [
+        {
+          input: "4\n4 3 2 1",
+          output: "6"
+        },
+        {
+          input: "4\n1 1 2 3",
+          output: "0"
+        }
+      ],
       hint: '`while` sikli ichida `shifts++` qo‘shing.',
       solutionCode: `import java.util.*;
 
@@ -305,7 +432,7 @@ public class Main {
       id: 5,
       level: 'Olimpiada/Bonus',
       title: 'Massiv medianasini topish',
-      description: 'Toq sondagi (`n`) elementlar beriladi. Massivni Insertion Sort bilan saralab, o‘rtasidagi elementni (medianani) chiqaring.',
+      description: "n toq va 1 ≤ n ≤ 99; keyin n ta butun son. Insertion Sort bilan saralang. O‘rtadagi qiymatni bitta qatorda chiqaring.",
       samples: [{ input: '5\n40 10 50 20 30', output: '30' }],
       hint: 'Saralangandan keyin `m[n / 2]` chiqariladi.',
       solutionCode: `import java.util.*;
@@ -337,10 +464,10 @@ public class Main {
       explanation: '0-element yakka o‘zi saralangan deb qaraladi, shuning uchun i = 1 dan boshlanadi.',
     },
     {
-      question: 'Deyarli saralangan massivda qaysi algoritm tezroq ishlaydi?',
+      question: "Tartiblangan qismga navbatdagi elementni siljitib kiritadigan usul qaysi?",
       options: ['Bubble Sort', 'Insertion Sort', 'Ikkalasi bir xil', 'Hech biri'],
       correctIndex: 1,
-      explanation: 'Insertion Sort da ichki while sikli deyarli aylanmaydi.',
+      explanation: "Insertion Sort har navbatdagi qiymatni oldingi tartiblangan qismdagi mos o‘ringa joylaydi.",
     },
     {
       question: '`while (j >= 0 && m[j] > kalit)` da nima uchun `j >= 0` birinchi yoziladi?',

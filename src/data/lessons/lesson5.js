@@ -1,5 +1,119 @@
 const lesson5 = {
   id: 5,
+  supplement: {
+    goal: "Hisobni metodlarga bo‘lib, parametr berish va natija olish.",
+    outcomes: [
+      "Bir nechta metodga mas’uliyat ajratadi va qaytgan natijani boshqa hisobda ishlatadi"
+    ],
+    sections: [
+      {
+        title: "Metodni e’lon qilish va chaqirish",
+        paragraphs: [
+          "Har bir metodga bitta vazifa bering. `static int yuz(int a, int b)` da `int` qaytish turi, `yuz` metod nomi, `a` va `b` parametrlar. `static` tufayli uni shu sinfning `main` metodidan obyekt yaratmasdan chaqiramiz.",
+          "`yuz(3, 4)` dagi 3 va 4 argumentlar. Ular a va b ga tartib bilan beriladi. `return` hisoblangan qiymatni chaqiruv joyiga uzatadi. `int` qaytargan metodning barcha tugash yo‘llarida qiymat qaytishi kerak."
+        ]
+      },
+      {
+        title: "Qayta foydalanish",
+        paragraphs: [
+          "Miqdor va dona narxidan bitta xarid narxini topadigan metod yozilsa, `main` uni har tur uchun alohida chaqiradi. Ikki chaqiruvning natijasini qo‘shish mumkin. `void` metod natijasini qo‘shib bo‘lmaydi."
+        ]
+      },
+      {
+        title: "Foizni hisoblash tartibi",
+        paragraphs: [
+          "Avval miqdor va narxdan jami summani toping. Foiz 100 dan nechta ulush ekanini bildiradi. 20000 so‘mning 10 foizi 2000 so‘m. Butun sonlarda `10 / 100` avval hisoblansa 0 chiqadi. Shu mashqda ko‘paytirishni avval bajaring va keyin 100 ga bo‘ling."
+        ]
+      },
+      {
+        title: "Juftlik, aylana va bir nomli metodlar",
+        paragraphs: [
+          "`n % 2 == 0` rost bo‘lsa son juft. `0` ham juft; manfiy sonlarda ham juftlik uchun qoldiq 0 bo‘ladi. Shart `boolean` qiymatini qaytaradi.",
+          "Doira yuzasi πr², aylana uzunligi 2πr. Ikkala hisob uchun `double` va `Math.PI` dan foydalaning. `%.2f` ekranga ikkita kasr xonasini yozadi; hisobni oldindan butun songa kesmang.",
+          "Bir nomli metodlarni parametrlar ro‘yxati ajratadi. Ikki argument bilan chaqirilganda ikki parametrli, uchta bilan chaqirilganda uch parametrli metod tanlanadi. Birini boshqasidan foydalanib tuzish mumkin."
+        ]
+      },
+    ],
+    examples: [
+      {
+        title: "Bir metod bilan ikki xaridni hisoblash",
+        code: "public class Main {\n    public static void main(String[] args) {\n        System.out.println(narx(3, 4000) + narx(2, 6000));\n    }\n\n    static int narx(int dona, int birDona) {\n        return dona * birDona;\n    }\n}",
+        output: "24000",
+        steps: [
+          "Dastur ikki juft qiymatdan boshlaydi: 3 va 4000, keyin 2 va 6000.",
+          "`narx` birinchi chaqiruvda 12000, ikkinchisida yana 12000 qaytaradi.",
+          "`main` qaytgan qiymatlarni qo‘shib `24000` ni chiqaradi."
+        ]
+      },
+      {
+        title: "Yuz va perimetr",
+        input: "3 4",
+        code: "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt(), b = sc.nextInt();\n        System.out.println(yuz(a, b));\n        System.out.println(perimetr(a, b));\n    }\n\n    static int yuz(int a, int b) {\n        return a * b;\n    }\n    \n    static int perimetr(int a, int b) {\n        return 2 * (a + b);\n    }\n}",
+        output: "12\n14",
+        steps: [
+          "Kirishdagi 3 va 4 tomon uzunliklari sifatida o‘qiladi.",
+          "`yuz` metodida 3 × 4 hisoblanib, birinchi qatorda 12 chiqadi.",
+          "`perimetr` alohida metod. 2 × (3 + 4) natijasi ikkinchi qatorda 14 bo‘ladi."
+        ]
+      }
+    ],
+    practice: [
+      {
+        level: "Boshlang‘ich",
+        title: "Kvadrat perimetri",
+        text: "Butun n uchun kvadrat perimetrini metod orqali toping.",
+        constraints: "Bitta butun `n`, 1 ≤ n ≤ 1000. Perimetrni hisoblaydigan metod yozing; natijani `main` chiqarsin.",
+        samples: [
+          {
+            input: "5",
+            output: "20"
+          },
+          {
+            input: "1",
+            output: "4"
+          }
+        ]
+      },
+      {
+        level: "O‘rta",
+        title: "Ikki turdagi tovar",
+        text: "Ikki tur tovarning miqdori va dona narxi to‘rtta butun son sifatida berilgan. Bitta metodni ikki marta chaqirib, jami narxni chiqaring.",
+        constraints: "Format: miqdor1 narx1 miqdor2 narx2. Miqdorlar 0–100, narxlar 0–10000 so‘m. Chiqishda jami butun summa.",
+        samples: [
+          {
+            input: "2 3000 3 2000",
+            output: "12000"
+          },
+          {
+            input: "0 4000 1 7000",
+            output: "7000"
+          }
+        ]
+      },
+      {
+        level: "Murakkab",
+        title: "Chegirmali xarid",
+        text: "Miqdor, dona narxi va foiz berilgan. Jami narxdan foiz bo‘yicha chegirmani ayirib chiqaring. Chegirma butun chiqadigan kiritishlar beriladi.",
+        constraints: "Format: miqdor (0–100), dona narxi (0–10000), foiz (0–100). Chegirma butun son chiqadi. Faqat yakuniy butun summani yozing.",
+        samples: [
+          {
+            input: "4 5000 10",
+            output: "18000"
+          },
+          {
+            input: "3 1000 100",
+            output: "0"
+          }
+        ]
+      }
+    ],
+    recap: "Metodning nomi vazifani ifodalaydi. Argument kiradi, `return` natijani uzatadi.",
+    questions: [
+      "Parametr bilan argument nimasi bilan farq qiladi?",
+      "void metoddan qiymat olish mumkinmi?"
+    ],
+    readiness: "Metod e’loni va chaqiruvini o‘qish, parametrlarni tartib bilan berish hamda `return` natijasini kuzatish."
+  },
   module_index: 2,
   module_title: '2-modul: Funksiyalar va Rekursiya',
   title: 'Funksiyalar. Bir nechta funksiyalardan foydalanish',
@@ -41,15 +155,16 @@ const lesson5 = {
           type: 'box',
           variant: 'ex',
           title: '🏛️ Siz allaqachon funksiyalardan foydalangansiz!',
-          text: '`main()`, `System.out.println()`, `Math.sqrt()`, `scanner.nextInt()` — bularning barchasi tayyor funksiya (metod)lardir.',
+          text: "`main` — dastur boshlanadigan metod; uni bu misollarda o‘zimiz yozamiz. `System.out.println()`, `Math.sqrt()` va `scanner.nextInt()` esa Java kutubxonasidagi tayyor metodlardir.",
         },
         {
           type: 'code',
           code: `static qaytish_turi funksiyaNomi(parametrlar) {\n    // funksiya tanasi\n    return qiymat;\n}`,
+          title: "Metod andozasi (mustaqil bajariladigan kod emas)",
         },
         {
           type: 'p',
-          text: '<b>Funksiya imzosi (Method Signature):</b> Java bir funksiyani boshqasidan <b>nomi + parametrlar ro‘yxati (turi va soni)</b> orqali ajratadi. Masalan, `qoshish(int a, int b)` ning imzosi `qoshish(int, int)`. Qaytish turi (`int` yoki `void`) imzoga kirmaydi!',
+          text: "Bu darsdagi metodlar uchun imzo nom va parametr turlarining tartibidan iborat. `qoshish(int a, int b)` ning imzosi `qoshish(int, int)`. Parametr nomlari va qaytish turi imzoga kirmaydi.",
         },
       ],
     },
@@ -89,7 +204,7 @@ const lesson5 = {
         },
         {
           type: 'p',
-          text: '<b>Scope (Qamrov doirasi):</b> Funksiya ichida (yoki `{ ... }` blok ichida) e’lon qilingan o‘zgaruvchi — <b>lokal o‘zgaruvchi</b> bo‘lib, u faqat o‘sha funksiya tirik paytida ko‘rinadi. Boshqa funksiya uni ko‘ra olmaydi.',
+          text: "Lokal o‘zgaruvchining qamrov doirasi uning nomi kodning qaysi qismida ko‘rinishini bildiradi. Masalan, `if` ichidagi blokda e’lon qilingan o‘zgaruvchini blok tashqarisida ishlatib bo‘lmaydi, metod hali ishlayotgan bo‘lsa ham.",
         },
       ],
     },
@@ -207,7 +322,7 @@ main ichida x = 10`,
       id: 1,
       level: 'Boshlang‘ich',
       title: 'Ko‘paytirish funksiyasi',
-      description: 'Ikkita butun sonning ko‘paytmasini qaytaruvchi `kopaytirish(int a, int b)` funksiyasini yozing va `main` dan chaqirib natijani chiqaring.',
+      description: "−1000 dan 1000 gacha bo‘lgan ikkita butun son beriladi. `kopaytirish(int a, int b)` metodidan foydalanib, ko‘paytmani bitta qatorda chiqaring.",
       samples: [{ input: '6 7', output: '42' }],
       hint: '`static int kopaytirish(int a, int b) { return a * b; }`',
       solutionCode: `import java.util.*;
@@ -259,7 +374,7 @@ public class Main {
       id: 3,
       level: 'Amaliy',
       title: 'Kvadrat funksiyasi yordamida 4-daraja',
-      description: 'Bitta `kvadrat(int x)` funksiyasini yozing, so‘ng undan foydalanib `tortinchiDaraja(int x)` funksiyasini (`kvadrat(kvadrat(x))`) yarating.',
+      description: "−200 dan 200 gacha bitta butun son beriladi. `kvadrat(int x)` nomli metod yozing, so‘ng undan ikki marta foydalanib to‘rtinchi darajani hisoblang. Natija `int` turiga sig‘adi.",
       samples: [{ input: '3', output: '81' }],
       hint: '`return kvadrat(kvadrat(x));`',
       solutionCode: `import java.util.*;
@@ -287,8 +402,17 @@ public class Main {
       id: 4,
       level: 'Mantiqiy',
       title: 'Doira yuzasi va perimetri',
-      description: 'Radius `r` (double) beriladi. `yuza(double r)` (`Math.PI * r * r`) va `perimetr(double r)` (`2 * Math.PI * r`) funksiyalarini yozing va natijalarni 2 xona aniqlikda chiqaring.',
-      samples: [{ input: '5', output: 'Yuza: 78.54\nPerimetr: 31.42' }],
+      description: "Radius 0 dan 10000 gacha. Kasr qismi bo‘lsa nuqta bilan yoziladi. Yuz va aylana uzunligini alohida metodlarda hisoblab, namuna shaklida ikkita kasr xonasi bilan chiqaring.",
+      samples: [
+        {
+          input: "5",
+          output: "Yuza: 78.54\nPerimetr: 31.42"
+        },
+        {
+          input: "0.5",
+          output: "Yuza: 0.79\nPerimetr: 3.14"
+        }
+      ],
       hint: '`System.out.printf("Yuza: %.2f%nPerimetr: %.2f%n", yuza(r), perimetr(r));`',
       solutionCode: `import java.util.*;
 
@@ -302,7 +426,7 @@ public class Main {
     }
 
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in).useLocale(Locale.US);
         double r = sc.nextDouble();
         System.out.printf(Locale.US, "Yuza: %.2f%nPerimetr: %.2f%n", yuza(r), perimetr(r));
     }

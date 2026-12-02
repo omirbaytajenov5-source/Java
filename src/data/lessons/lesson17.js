@@ -1,5 +1,125 @@
 const lesson17 = {
   id: 17,
+  supplement: {
+    goal: "Saralash va qidiruvni birlashtirib, topilgan indeksning qaysi massivga tegishli ekanini aniqlash.",
+    outcomes: [
+      "Saralaydi, keyin qidiradi",
+      "yozuvning asl va yangi indekslarini farqlaydi"
+    ],
+    sections: [
+      {
+        title: "Avval saralash, keyin qidirish",
+        paragraphs: [
+          "Bir narxni bir marta izlashda chiziqli qidiruv kifoya qilishi mumkin. Narxlar bo‘yicha ko‘p so‘rov bo‘lsa, ro‘yxatni bir marta tartiblab, keyin ikkilik qidiruv ishlatish mumkin. `asl.clone()` alohida massiv yaratadi. `Arrays.sort(nusxa)` shu nusxani o‘zgartiradi."
+        ]
+      },
+      {
+        title: "Asl va yangi o‘rinlar",
+        paragraphs: [
+          "`Arrays.binarySearch(nusxa, x)` mos indeksni, topilmaganda manfiy qiymatni beradi. Mashqda topilmadi uchun manfiy natijani `-1` ga keltiring. Indeksni qaysi massivdan olgan bo‘lsangiz, shu massivga qo‘llang.",
+          "`[45, 20, 35]` tartiblanganda `[20, 35, 45]` bo‘ladi. 35 ning asl indeksi 2, yangisi 1. Agar narxga nom ham bog‘langan bo‘lsa, saralashda ikkalasini juftlik sifatida birga olib yuring."
+        ]
+      },
+      {
+        title: "Byudjet chegarasida qidirish",
+        paragraphs: [
+          "Eng katta mos narxni topishda qiymatning byudjetdan oshmasligi muhim. Markaz mos kelsa, uni eslab, undan kattaroq mos qiymat uchun o‘ng tomonni tekshiring; markaz qimmat bo‘lsa, chap tomonga o‘ting. Hech bir qiymat mos kelmasa `-1` qoladi."
+        ]
+      },
+      {
+        title: "Juftliklar va takrorlar",
+        paragraphs: [
+          "Parallel massivlarda `ismlar[i]` va `baho[i]` bir yozuvdir. Ismni boshqa indeksga surgan har safar uning bahosini ham ayni joyga ko‘chiring. Aks holda qidiruv to‘g‘ri ismni topib, noto‘g‘ri bahoni beradi.",
+          "Saralangan massivda teng qiymatlar yonma-yon. Masalan `[1, 2, 2, 5]` da birinchi 2 yoziladi, ikkinchisi tashlab ketiladi. Bu qiymat kirishda aynan bir marta uchrashi shart degani emas."
+        ]
+      },
+      {
+        title: "Matn bo‘yicha qidirishda bir xil tartib",
+        paragraphs: [
+          "Ismlarni `compareTo` tartibida saralagan bo‘lsangiz, qidiruvda ham ayni taqqoslash ishlatilishi kerak. `Ali` va `ali` turli yozuvlar. Qidiruv boshqacha registr qoidasini qo‘llasa, saralangan oraliqni to‘g‘ri yarmiga ajrata olmaydi."
+        ]
+      },
+    ],
+    examples: [
+      {
+        title: "Bir indeks ikki massivda nimani anglatadi?",
+        code: "public class Main {\n    public static void main(String[] args) {\n        int[] a = {45, 20, 35};\n        int[] b = a.clone();\n        java.util.Arrays.sort(b);\n        int indeks = java.util.Arrays.binarySearch(b, 35);\n        System.out.println(java.util.Arrays.toString(b));\n        System.out.println(indeks);\n        System.out.println(a[indeks]);\n    }\n}",
+        output: "[20, 35, 45]\n1\n20",
+        steps: [
+          "Dastur `[45, 20, 35]` massivini saqlab, nusxasini saralaydi. Birinchi chiqish `[20, 35, 45]`.",
+          "Nusxada 35 ning indeksi 1. Bu ikkinchi qator.",
+          "Asl massivdagi 1-indeks esa 20. Uchinchi chiqish indekslar nega aralashmasligini ko‘rsatadi."
+        ]
+      },
+      {
+        title: "Asl va yangi indeks",
+        input: "3\n45 20 35\n35",
+        code: "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] asl = new int[n];\n        for (int i = 0; i < n; i++) asl[i] = sc.nextInt();\n        int x = sc.nextInt(), aslJoy = -1;\n        for (int i = 0; i < n; i++) {\n            if (asl[i] == x) {\n                aslJoy = i;\n                break;\n            }\n        }\n        int[] nusxa = asl.clone();\n        java.util.Arrays.sort(nusxa);\n        int yangi = java.util.Arrays.binarySearch(nusxa, x);\n        System.out.println(aslJoy + \" \" + (yangi < 0 ? -1 : yangi));\n    }\n}",
+        output: "2 1",
+        steps: [
+          "Kirishdagi uchta narx olinadi va x=35 uchun asl massiv ketma-ket ko‘riladi. Asl indeks 2.",
+          "Nusxa tartiblangach 35 indeks 1 ga o‘tadi.",
+          "Natijada `2 1` chiqadi. Manfiy qidiruv qaytsa, kod uni -1 qilib yozadi."
+        ]
+      }
+    ],
+    practice: [
+      {
+        level: "Boshlang‘ich",
+        title: "Saralangan indeks",
+        text: "n, n ta son va x berilgan. Nusxani saralang va x ning yangi indeksini chiqaring. Sonlar turli.",
+        constraints: "1 ≤ n ≤ 50, sonlar turli, −1000…1000, x ham shu oraliqda. Topilmasa `-1` yozing.",
+        samples: [
+          {
+            input: "3 45 20 35 45",
+            output: "2"
+          },
+          {
+            input: "1 8 7",
+            output: "-1"
+          }
+        ]
+      },
+      {
+        level: "O‘rta",
+        title: "Ikki xil indeks",
+        text: "n, n ta turli qiymat va x berilgan. X ning asl va yangi indeksini yozing. Topilmasa ikki marta -1 yozing.",
+        constraints: "1 ≤ n ≤ 50; qiymatlar turli va −1000…1000. x ham shu oraliqda. Asl indeks keyin yangi indeks; 0 dan sanang.",
+        samples: [
+          {
+            input: "3 45 20 35 10",
+            output: "-1 -1"
+          },
+          {
+            input: "4 9 4 1 7 1",
+            output: "2 0"
+          }
+        ]
+      },
+      {
+        level: "Murakkab",
+        title: "Byudjetga mos eng katta narx",
+        text: "n ta noyob narx va byudjet berilgan. Byudjetdan oshmaydigan eng katta narxni, topilmasa -1 chiqaring.",
+        constraints: "1 ≤ n ≤ 50, turli butun narxlar 1–10000, keyin 0–10000 byudjet. Narxni chiqaring, indeksni emas.",
+        samples: [
+          {
+            input: "5 14 3 10 27 20 19",
+            output: "14"
+          },
+          {
+            input: "3 12 20 30 11",
+            output: "-1"
+          }
+        ]
+      }
+    ],
+    recap: "Qidiruv natijasi qidirilgan massiv indeksidir. Nusxa asl tartibni saqlashga yordam beradi.",
+    questions: [
+      "Nega asl va saralangan indeks farqlanadi?",
+      "Bitta so‘rov uchun oldindan saralash doim foydalimi?"
+    ],
+    readiness: "Qidiruvdan oldin saralash shartini tekshirish, manfiy natijani boshqarish, indeks va unga tegishli ro‘yxatni farqlash."
+  },
   module_index: 5,
   module_title: '5-modul: Qidirish, Saralash va Big O',
   title: 'Amaliy mashg‘ulot: qidirish va saralash algoritmlari',
@@ -33,7 +153,7 @@ const lesson17 = {
       blocks: [
         {
           type: 'p',
-          text: 'Bir marta saralashning «narxi» (biroz vaqt sarflash) o‘zini oqlaydi, chunki keyinchalik istalgan qadar ikkilik qidiruv orqali **tez** natija olish mumkin. Lekin e’tibor bering: agar massiv har soniyada o‘zgarib (yangi elementlar qo‘shilib) tursa, har safar qayta saralash qimmatga tushishi mumkin — buning uchun keyinchalik daraxtlar (Tree) kabi maxsus tuzilmalar ishlatiladi.',
+          text: "Bir necha qidiruv bir xil massivda bajarilsa, bir martalik saralash keyingi ikkilik qidiruvlarga xizmat qiladi. Bitta so‘rov bo‘lsa yoki ro‘yxat tez-tez o‘zgarsa, saralash xarajatini ham hisobga oling.",
         },
         {
           type: 'box',
@@ -80,7 +200,7 @@ public class Main {
         for (int son : sonlar) System.out.print(son + " ");
 
         int indeks = binarySearch(sonlar, 29);
-        System.out.println("\n29 raqamining indeksi: " + indeks);
+        System.out.println("\\n29 raqamining indeksi: " + indeks);
     }
 }`,
       output: `Saralangan massiv: 3 8 12 29 45 61 78 
@@ -174,7 +294,7 @@ public class Main {
       id: 1,
       level: 'Boshlang‘ich',
       title: 'Saralash va Binary Search',
-      description: '`n` ta saralanmagan son va `x` beriladi. Massivni Insertion Sort bilan saralab, `x` ning yangi indeksini toping.',
+      description: "0 ≤ n ≤ 100; keyin n ta butun son va x. Insertion Sort bilan saralang. Ikkilik qidiruvda topilgan 0 dan boshlangan yangi indeksni yozing. Teng qiymatlar bo‘lsa, mos indekslardan istalgan biri qabul qilinadi. Topilmasa −1.",
       samples: [{ input: '5\n40 10 50 20 30\n20', output: '1' }],
       hint: 'Avval `insertionSort`, keyin `binarySearch`.',
       solutionCode: `import java.util.*;
@@ -201,7 +321,7 @@ public class Main {
         System.out.println(ans);
     }
 }`,
-      solutionExplanation: 'Saralangach `[10, 20, 30, 40, 50]` da `20` 1-indeksda turadi.',
+      solutionExplanation: "Saralangach `[10, 20, 30, 40, 50]` da `20` 1-indeksda turadi.",
       starterCode: `import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}`,
       maxScore: 15,
     },
@@ -209,7 +329,7 @@ public class Main {
       id: 2,
       level: 'O‘rta',
       title: 'Ismlar massivini saralab qidirish',
-      description: '5 ta ism va qidirilayotgan ism beriladi. Alifbo tartibida saralab, qidirilayotgan ismning indeksini chiqaring.',
+      description: "Besh qatorda bir-biridan farqli ASCII lotin harfli ismlar, oltinchi qatorda qidiriladigan ism beriladi. Yozilish registri hisobga olinadi. Java satr tartibida saralangan indeksni (0 dan) yoki −1 ni chiqaring.",
       samples: [{ input: 'Zuhra\nAli\nBobur\nVali\nSalim\nSalim', output: '2' }],
       hint: '`Arrays.sort(ismlar)` va `Arrays.binarySearch(ismlar, q)`.',
       solutionCode: `import java.util.*;
@@ -233,7 +353,7 @@ public class Main {
       id: 3,
       level: 'Amaliy',
       title: 'Sinf jurnali (Ism va Baho)',
-      description: '`n` ta o‘quvchi ismi va bahosi juftlikda beriladi. Oxirida kiritilgan o‘quvchining bahosini toping (parallel massivlarni saralab Binary Search qiling).',
+      description: "1 ≤ n ≤ 100. Keyingi n yozuvda bo‘sh joysiz, turli ism va 1–5 oralig‘idagi baho beriladi. Oxirgi so‘z izlanayotgan ism. Ism bilan bog‘liq bahoni birga siljiting. Ism topilmasa −1 chiqaring.",
       samples: [{ input: '3\nZuhra 5\nAli 4\nMadina 5\nAli', output: '4' }],
       hint: 'Ikkala massivni `ismlar[j].compareTo(kIsm) > 0` sharti bilan birga saralang.',
       solutionCode: `import java.util.*;
@@ -272,8 +392,17 @@ public class Main {
       id: 4,
       level: 'Mantiqiy',
       title: 'Byudjetga mos eng qimmat mahsulot',
-      description: '8 ta mahsulot narxi va xaridor byudjeti `B` beriladi. Narxlarni saralab, `B` dan oshmaydigan eng katta narxni (`<= B`) ikkilik qidiruv g‘oyasi bilan toping (topilmasa `-1`).',
-      samples: [{ input: '150 40 90 220 75 300 110 60\n120', output: '110' }],
+      description: "Avval 1–10000 oralig‘idagi 8 ta narx, keyin 0–10000 oralig‘idagi byudjet beriladi. Byudjetdan oshmaydigan eng katta narxni ikkilik qidiruv g‘oyasi bilan toping. Mos narx bo‘lmasa `-1` chiqaring.",
+      samples: [
+        {
+          input: "150 40 90 220 75 300 110 60\n120",
+          output: "110"
+        },
+        {
+          input: "150 40 90 220 75 300 110 60\n39",
+          output: "-1"
+        }
+      ],
       hint: '`m[mid] <= B` bo‘lsa `ans = m[mid]; chap = mid + 1;` qilib yanada kattaroq narxni qidiring.',
       solutionCode: `import java.util.*;
 
@@ -305,7 +434,7 @@ public class Main {
       id: 5,
       level: 'Olimpiada/Bonus',
       title: 'Dublikatlarsiz saralangan ro‘yxat',
-      description: '`n` ta son beriladi. Massivni saralang va takrorlangan elementlarni tashlab faqat noyob sonlarni o‘sish tartibida chiqaring.',
+      description: "0 ≤ n ≤ 100; keyin n ta butun son. Saralab, har bir turli qiymatni o‘sish tartibida bir marta chiqaring. n=0 bo‘lsa, bo‘sh natija.",
       samples: [{ input: '7\n5 2 8 2 5 1 8', output: '1 2 5 8' }],
       hint: 'Saralangandan keyin `m[i] != m[i - 1]` bo‘lsagina chop eting.',
       solutionCode: `import java.util.*;

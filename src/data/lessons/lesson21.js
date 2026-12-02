@@ -1,5 +1,120 @@
 const lesson21 = {
   id: 21,
+  supplement: {
+    goal: "Bo‘sh qiymat va indeks chegarasi xatolarini topib, chegara misollari bilan sinash.",
+    outcomes: [
+      "Null va indeks xatolarini qayta hosil qiladi",
+      "to‘g‘ri chegara yordamida tuzatadi va testlaydi"
+    ],
+    sections: [
+      {
+        title: "Xatoni qayta hosil qilish",
+        paragraphs: [
+          "Avval xato bergan kirishni yozib oling. Masalan, bitta elementli massiv odatda chegaradagi xatoni darhol ko‘rsatadi. Keyin dastur to‘xtagan satrni topib, o‘sha joydagi qiymatlarni qo‘lda hisoblang."
+        ]
+      },
+      {
+        title: "Off-by-one: bitta ortiqcha qadam",
+        paragraphs: [
+          "Massivda `a.length` son, oxirgi indeks esa `a.length - 1`. `i <= a.length` oxirida mavjud bo‘lmagan o‘ringa kiradi. Barcha elementlarni yurishda `i < a.length`, bitta so‘ralgan indeksda esa `0 <= i && i < a.length` shartini ishlating.",
+          "`[6, 9, 12]` uchun −1 va 3 yaroqsiz, 2 esa oxirgi qiymat 12 ni beradi. Yaroqlilikni tekshirmasdan `a[i]` ni o‘qimang, aks holda xatolik shartdan oldin yuz beradi."
+        ]
+      },
+      {
+        title: "Null va bo‘sh tuzilma",
+        paragraphs: [
+          "`poll()` bo‘sh navbatda `null` beradi. `null` obyekt yo‘qligini bildiradi. Bo‘sh satr esa mavjud obyekt bo‘lib, uzunligi 0. `null` natijaga `length()` chaqirsangiz `NullPointerException` chiqadi.",
+          "Bo‘sh stekda `pop()` ham xato beradi. Tuzatgach bo‘sh, bitta elementli va oddiy kirishni sinang. Bo‘sh holat uchun tushunarli xabar chiqishi va eski ishlagan holatning javobi saqlanishini kuzating."
+        ]
+      },
+      {
+        title: "Buyruqni o‘qish va bo‘sh stekni ajratish",
+        paragraphs: [
+          "`PUSH -3` qatorida buyruq va qiymat bor. `POP` da qiymat yo‘q, shu sababli ikkinchi bo‘lakni har qatordan bir xil tartibda o‘qimang. Olayotganda stekning bo‘shligini oldindan tekshiring.",
+          "Bitta `POP` bilan bo‘sh holatni, keyin `PUSH` va `POP` bilan oddiy holatni sinang. Bir qiymatni olib bo‘lgach yana `POP` qiling: dastur navbatdagi amalni ham xatosiz bajarishi kerak."
+        ]
+      },
+    ],
+    examples: [
+      {
+        title: "Bo‘sh navbatda NullPointerExceptionning oldini olish",
+        code: "public class Main {\n    public static void main(String[] args) {\n        java.util.Queue<String> navbat = new java.util.ArrayDeque<>();\n        String kitob = navbat.poll();\n        if (kitob == null) {\n            System.out.println(\"Navbat bo'sh\");\n        } else {\n            System.out.println(kitob.length());\n        }\n    }\n}",
+        output: "Navbat bo'sh",
+        steps: [
+          "Dastur bo‘sh navbat yaratadi. `poll()` kitob topmaydi va `null` qaytaradi.",
+          "Shart `kitob == null` qiymatini tekshiradi. Bu holatda `length()` chaqirilmaydi.",
+          "`Navbat bo'sh` chiqadi. Navbatga yozuv qo‘shilsa, `else` uning uzunligini beradi."
+        ]
+      },
+      {
+        title: "Indeks chegarasini tuzatish",
+        input: "3\n6 9 12\n3",
+        code: "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n        int i = sc.nextInt();\n        if (i < 0 || i >= a.length) {\n            System.out.println(\"Indeks xato\");\n        } else {\n            System.out.println(a[i]);\n        }\n    }\n}",
+        output: "Indeks xato",
+        steps: [
+          "Kirishdan uchta son va i=3 olinadi. Yaroqli indekslar 0, 1, 2.",
+          "Shart `i >= a.length` rost. Massiv o‘qilmasdan `Indeks xato` yoziladi.",
+          "Tekshiruv uchun ayni massivda i=2 ni berilsa oxirgi qiymat `12` chiqadi."
+        ]
+      }
+    ],
+    practice: [
+      {
+        level: "Boshlang‘ich",
+        title: "Sikl chegarasini tuzatish",
+        text: "i <= length ishlatgan siklni tuzating. n va n ta son berilganda barchasini bitta qatorda yozing.",
+        constraints: "0 ≤ n ≤ 50; keyin n ta butun son (−1000…1000). Tartib saqlansin. n=0 bo‘lsa, bo‘sh qator chiqaring.",
+        samples: [
+          {
+            input: "1 12",
+            output: "12"
+          },
+          {
+            input: "3 -2 0 9",
+            output: "-2 0 9"
+          }
+        ]
+      },
+      {
+        level: "O‘rta",
+        title: "Bo‘sh navbatni tekshirish",
+        text: "Avval bo‘sh navbatdan olib, natijaning uzunligini chiqaradigan kodni tuzating. Kirishdagi 0 navbat bo‘shligini bildiradi.",
+        constraints: "Kirish `0` yoki `1 so‘z`. 1 bo‘lsa, 1–15 belgili ASCII lotin so‘zini navbatga qo‘shing. Olingan so‘z uzunligini yoki aynan `Navbat bo‘sh` yozing.",
+        samples: [
+          {
+            input: "0",
+            output: "Navbat bo‘sh"
+          },
+          {
+            input: "1 Java",
+            output: "4"
+          }
+        ]
+      },
+      {
+        level: "Murakkab",
+        title: "Uchta indeksni tekshirish",
+        text: "n, massiv va uchta indeks berilgan. Har bir indeks uchun qiymat yoki Indeks xato chiqaring.",
+        constraints: "0 ≤ n ≤ 50 va n ta butun son (−1000…1000), keyin uchta indeks (−100…100). Har javob alohida qatorda. Yaroqsiz indeks uchun `Indeks xato`.",
+        samples: [
+          {
+            input: "3 6 9 12 -1 2 3",
+            output: "Indeks xato\n12\nIndeks xato"
+          },
+          {
+            input: "1 42 0 1 -1",
+            output: "42\nIndeks xato\nIndeks xato"
+          }
+        ]
+      }
+    ],
+    recap: "Bo‘sh qiymat, oxirgi indeks va bitta elementli kirish tuzatishni sinashda yordam beradi.",
+    questions: [
+      "null va bo‘sh satr nimasi bilan farq qiladi?",
+      "Siklda i <= length nega xato?"
+    ],
+    readiness: "Xato bergan kirishni topish, bo‘sh tuzilma va oxirgi indeksni sinash, tuzatish odatiy ishlashni buzmaganini tekshirish."
+  },
   module_index: 6,
   module_title: '6-modul: BSB-4 va Yakuniy Tahlil',
   title: 'Xatolar ustida ishlash (II bob yakuni)',
@@ -82,7 +197,7 @@ const lesson21 = {
           type: 'box',
           variant: 'tip',
           title: '💡 Keyingi qadam — III bob (OOP)',
-          text: 'III bobda siz **obyektga yo‘naltirilgan dasturlash (OOP)** — sinf (`class`), obyekt, meros (`inheritance`) va boshqa muhim tushunchalar bilan tanishasiz. Bu — Java dasturlash tilining eng kuchli tomonlaridan biri!',
+          text: "Keyingi o‘rganish mavzularidan biri — obyektga yo‘naltirilgan dasturlash (OOP). Unda ma’lumot va shu ma’lumot ustida ishlaydigan metodlar sinfda birlashtiriladi.",
         },
       ],
     },
@@ -172,13 +287,13 @@ Keyingi belgi: {`,
     {
       title: '2. char + 1 ni (char) siz yozish',
       wrongCode: `char c = 'z'; char keyingi = c + 1; // Kompilyatsiya xatosi!`,
-      rightCode: `char c = 'z'; char keyingi = (char) (c + 1);`,
+      rightCode: "char c = 'y';\nchar keyingi = (char) (c + 1); // 'z'",
       explanation: '`c + 1` natijasi `int` bo‘ladi, shuning uchun `(char)` casting kerak.',
     },
   ],
   originalExtras: {
     terms: [
-      { term: 'NullPointerException', def: 'Qiymati null bo‘lgan obyekt ustida metod chaqirilganda chiqadigan xato.' },
+      { term: 'NullPointerException', def: "`null` havola orqali obyektning metodi yoki maydoniga murojaat qilinganda yuz beradigan xato." },
       { term: 'EmptyStackException', def: 'Bo‘sh Stack dan pop() yoki peek() qilinganda chiqadigan xato.' },
       { term: 'Off-by-one xatosi', def: 'Sikl chegarasida 1 taga adashish (< o‘rniga <= yozish).' },
     ],
@@ -198,8 +313,17 @@ Keyingi belgi: {`,
       id: 1,
       level: 'Boshlang‘ich',
       title: 'Xatoni tuzat: Off-by-one massiv sikli',
-      description: 'Quyidagi sikl `ArrayIndexOutOfBoundsException` bermoqda: `for (int i = 0; i <= m.length; i++)`. Uni tuzatib, `n` ta son yig‘indisini chiqaring.',
-      samples: [{ input: '4\n10 20 30 40', output: '100' }],
+      description: "0 ≤ n ≤ 100; keyin n ta butun son (−10000…10000). Ataylab xato berilgan `i <= m.length` siklini tuzatib, yig‘indini chiqaring. n=0 bo‘lsa, yig‘indi 0.",
+      samples: [
+        {
+          input: "4\n10 20 30 40",
+          output: "100"
+        },
+        {
+          input: "0",
+          output: "0"
+        }
+      ],
       hint: '`<=` ni `<` ga almashtiring.',
       solutionCode: `import java.util.*;
 
@@ -215,15 +339,37 @@ public class Main {
     }
 }`,
       solutionExplanation: '`i < m.length` oxirgi indeksdan oshib ketmaydi.',
-      starterCode: `import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}`,
+      starterCode: `import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] m = new int[n];
+        for (int i = 0; i < n; i++) m[i] = sc.nextInt();
+        int sum = 0;
+        for (int i = 0; i <= m.length; i++) sum += m[i];
+        System.out.println(sum);
+    }
+}`,
       maxScore: 15,
+      debugNote: "Boshlang‘ich koddagi sikl chegarasi ataylab xato. Bitta elementli va bo‘sh massivda qaysi indeksda muammo chiqishini kuzating.",
     },
     {
       id: 2,
       level: 'O‘rta',
       title: 'Xavfsiz Stack pop() (EmptyStackException siz)',
-      description: '`n` ta buyruq beriladi: `"PUSH x"` yoki `"POP"`. Har `"POP"` da stek bo‘sh bo‘lsa `"Bosh"`, aks holda olingan sonni chiqaring.',
-      samples: [{ input: '3\nPUSH 5\nPOP\nPOP', output: '5\nBosh' }],
+      description: "0 ≤ n ≤ 50. Keyingi n qatorning har biri `PUSH x` (−10000 ≤ x ≤ 10000) yoki `POP`. Faqat `POP` uchun qator chiqaring. Stek bo‘sh bo‘lsa aynan `Bosh`, aks holda olingan sonni yozing.",
+      samples: [
+        {
+          input: "3\nPUSH 5\nPOP\nPOP",
+          output: "5\nBosh"
+        },
+        {
+          input: "4\nPOP\nPUSH -3\nPOP\nPOP",
+          output: "Bosh\n-3\nBosh"
+        }
+      ],
       hint: '`if (st.isEmpty()) System.out.println("Bosh"); else System.out.println(st.pop());`',
       solutionCode: `import java.util.*;
 
@@ -250,7 +396,7 @@ public class Main {
       id: 3,
       level: 'Amaliy',
       title: 'NullPointerException dan himoyalangan Queue',
-      description: '`Queue<String>` ga 2 ta so‘z qo‘shing, so‘ng 3 marta `poll()` qiling. Agar `null` qaytsa `"Topilmadi"`, aks holda so‘z uzunligini chiqaring.',
+      description: "Ikki qatorda bittadan 1–20 belgili ASCII so‘zi beriladi. Ularni navbatga qo‘shing va uch marta `poll()` qiling. Har safar olingan so‘z uzunligini yoki null bo‘lsa `Topilmadi` deb yozing.",
       samples: [{ input: 'Java\nKod', output: '4\n3\nTopilmadi' }],
       hint: '`String s = q.poll(); if (s == null) ... else System.out.println(s.length());`',
       solutionCode: `import java.util.*;
@@ -276,8 +422,17 @@ public class Main {
       id: 4,
       level: 'Mantiqiy',
       title: 'Xatoni tuzat: char + 1 casting',
-      description: 'Bitta harf beriladi. Undan keyingi harfni `(char)(c + 1)` casting yordamida chiqaring.',
-      samples: [{ input: 'a', output: 'b' }],
+      description: "`a` dan `y` gacha bitta kichik ASCII lotin harfi beriladi. `(char) (c + 1)` yordamida keyingi harfni chiqaring. Alifbo oxiridan boshiga qaytish talab qilinmaydi.",
+      samples: [
+        {
+          input: "a",
+          output: "b"
+        },
+        {
+          input: "y",
+          output: "z"
+        }
+      ],
       hint: '`(char) (c + 1)`',
       solutionCode: `import java.util.*;
 
@@ -297,8 +452,17 @@ public class Main {
       id: 5,
       level: 'Olimpiada/Bonus',
       title: 'II bob yakuniy mini-loyiha: Xavfsiz Saralash + Qidiruv',
-      description: '`n` ta son va `x` beriladi. Agar `n == 0` bo‘lsa `"Massiv bosh"` chiqaring. Aks holda `Arrays.sort()` qilib Binary Search bilan `x` ni toping (`Topildi: <indeks>` yoki `Topilmadi`).',
-      samples: [{ input: '4\n30 10 40 20\n20', output: 'Topildi: 1' }],
+      description: "0 ≤ n ≤ 100. n dan keyin n ta turli butun son va qidiriladigan x beriladi. n=0 bo‘lsa `Massiv bosh` chiqaring. Aks holda o‘sish tartibida saralab, `Topildi: <indeks>` yoki `Topilmadi` yozing. Indeks 0 dan boshlanadi.",
+      samples: [
+        {
+          input: "4\n30 10 40 20\n20",
+          output: "Topildi: 1"
+        },
+        {
+          input: "0\n5",
+          output: "Massiv bosh"
+        }
+      ],
       hint: 'Chegara holat (`n == 0`) ni birinchi tekshiring!',
       solutionCode: `import java.util.*;
 
@@ -328,7 +492,7 @@ public class Main {
       explanation: 'null obyekt ustida metod chaqirish NullPointerException beradi.',
     },
     {
-      question: '`for (int i = 0; i <= m.length; i++)` qaysi xatoga olib keladi?',
+      question: "`for (int i = 0; i <= m.length; i++)` sikli har qadamda `m[i]` ni o‘qisa, qaysi xato yuz beradi?",
       options: ['NullPointerException', 'ArrayIndexOutOfBoundsException', 'EmptyStackException', 'Xato bermaydi'],
       correctIndex: 1,
       explanation: 'Off-by-one xatosi: m[m.length] mavjud emas.',
@@ -351,10 +515,10 @@ public class Main {
       explanation: 'c + 1 int bo‘lgani uchun kompilyator (char) casting talab qiladi.',
     },
     {
-      question: '8-sinf Informatika III bobida qaysi mavzu o‘rganiladi?',
+      question: "Sinf, obyekt va meros tushunchalari qaysi dasturlash usuliga tegishli?",
       options: ['HTML/CSS', 'Obyektga yo‘naltirilgan dasturlash (OOP)', 'Excel jadvallari', 'Grafik dizayn'],
       correctIndex: 1,
-      explanation: 'III bobda OOP (sinf, obyekt, meros) o‘rganiladi.',
+      explanation: "Obyektga yo‘naltirilgan dasturlashda sinf obyekt tuzilishi va xatti-harakatini ifodalaydi.",
     },
   ],
 };

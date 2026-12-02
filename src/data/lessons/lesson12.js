@@ -1,5 +1,124 @@
 const lesson12 = {
   id: 12,
+  supplement: {
+    goal: "Stek bilan qavslar ketma-ketligini tekshirish.",
+    outcomes: [
+      "Mos qavsni stek tepasidan tekshiradi va navbatdan kelgan ifodalarni tartib bilan qayta ishlaydi"
+    ],
+    sections: [
+      {
+        title: "Nega qavslarni stekka joylaymiz?",
+        paragraphs: [
+          "Formulada ichkaridagi ochuvchi qavs avval yopiladi. Ochuvchi qavsni `push` qiling. Yopuvchi belgida `isEmpty()` bilan ochilgan qavs borligini tekshiring, so‘ng `pop` bilan oxirgisini oling.",
+          "`([)]` da ikki turdan bittadan ochuvchi va yopuvchi qavs bor, lekin `)` navbati kelganda `[` tepada turadi. Sanashning o‘zi yetmaydi. Yopuvchiga mos ochuvchini tekshiring."
+        ]
+      },
+      {
+        title: "To‘g‘ri yakun va xato holatlari",
+        paragraphs: [
+          "`()` to‘liq juftlik. `(()` tugaganda ochuvchi qavs stekda qoladi. `)(` birinchi belgidayoq xato, chunki stek bo‘sh. `{}` ham qo‘shilsa, `}` uchun `{` mosligini alohida tekshiring."
+        ]
+      },
+      {
+        title: "Bir nechta ifodani tartibda tekshirish",
+        paragraphs: [
+          "Har bir ifoda uchun bo‘sh stekdan boshlang. Navbat ishlatilsa, ifodalar kelish tartibida `offer` qilinib, `poll` orqali olinadi. Oldingi ifodadan qolgan qavs keyingisiga ta’sir qilmasligi kerak."
+        ]
+      },
+      {
+        title: "Qoldiqlarni stek bilan teskari chiqarish",
+        paragraphs: [
+          "Sonni 2 ga bo‘lgandagi qoldiq 0 yoki 1. Qoldiqlar o‘ngdan chapga hosil bo‘ladi. Ularni `push` bilan stekka joylab, `pop` bilan olsangiz, yozish uchun kerakli chapdan o‘ngga tartib chiqadi.",
+          "Masalan 6, 3, 1 ni ketma-ket 2 ga bo‘lganda qoldiqlar 0, 1, 1. Stekdan 1, 1, 0 chiqadi, ya’ni `110`. n=0 bo‘lsa, siklga kirmasdan `0` yoziladi."
+        ]
+      },
+      {
+        title: "Navbatda qolganlarni sanash",
+        paragraphs: [
+          "`offer` mijozni navbat oxiriga qo‘yadi, `poll` xizmat ko‘rsatilgan mijozni boshidan oladi. Besh yozuvdan ikkitasi olinganda `size()` uchni beradi. `peek()` ishlatilsa mijoz hali navbatda qoladi, shuning uchun son kamaymaydi."
+        ]
+      },
+    ],
+    examples: [
+      {
+        title: "Yumaloq qavslar ketma-ketligi",
+        code: "public class Main {\n    public static void main(String[] args) {\n        System.out.println(togri(\"(())\"));\n        System.out.println(togri(\"())(\"));\n    }\n\n    static boolean togri(String satr) {\n        java.util.Deque<Character> stek = new java.util.ArrayDeque<>();\n        for (char c : satr.toCharArray()) {\n            if (c == '(') stek.push(c);\n            else if (c == ')' && !stek.isEmpty()) stek.pop();\n            else return false;\n        }\n        return stek.isEmpty();\n    }\n}",
+        output: "true\nfalse",
+        steps: [
+          "Dastur `togri` metodiga `(())` va `())(` satrlarini alohida beradi.",
+          "Birinchi satr stekka ikkita ochuvchi qavs qo‘yib, ikkalasini ham olib tashlaydi. Yakunda `true`.",
+          "Ikkinchi satrda uchinchi `)` kelganda stek bo‘sh. Metod darhol `false` qaytaradi."
+        ]
+      },
+      {
+        title: "Ikki tur qavs",
+        input: "([)]",
+        code: "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        java.util.Deque<Character> stek = new java.util.ArrayDeque<>();\n        for (char c : s.toCharArray()) {\n            if (c == '(' || c == '[') {\n                stek.push(c);\n            } else if (c == ')' || c == ']') {\n                char kerak = c == ')' ? '(' : '[';\n                if (stek.isEmpty() || stek.pop() != kerak) {\n                    System.out.println(\"Xato\");\n                    return;\n                }\n            }\n        }\n        System.out.println(stek.isEmpty() ? \"To'g'ri\" : \"Xato\");\n    }\n}",
+        output: "Xato",
+        steps: [
+          "Kirish `([)]`; `(` va `[` ketma-ket stekka qo‘shiladi.",
+          "Keyingi `)` ga `(` kerak, lekin tepada `[` turganini `pop` ko‘rsatadi.",
+          "Moslik buzilgan joyda `Xato` chiqadi. Qolgan belgi natijani o‘zgartirmaydi."
+        ]
+      }
+    ],
+    practice: [
+      {
+        level: "Boshlang‘ich",
+        title: "Yumaloq qavslar",
+        text: "Faqat yumaloq qavslar berilgan. To‘g‘ri joylashsa To‘g‘ri, bo‘lmasa Xato chiqaring.",
+        constraints: "1–50 ta `(` yoki `)` belgisi, bo‘sh joysiz. Chiqish aynan `To‘g‘ri` yoki `Xato`.",
+        samples: [
+          {
+            input: "(())",
+            output: "To‘g‘ri"
+          },
+          {
+            input: "(()",
+            output: "Xato"
+          }
+        ]
+      },
+      {
+        level: "O‘rta",
+        title: "Uch tur qavs",
+        text: "(), [] va {} turlarini tekshiring. Ichma-ich joylashish buzilsa Xato chiqaring.",
+        constraints: "1–50 ta `(`, `)`, `[`, `]`, `{` yoki `}` belgisi. To‘liq mos ifodada `To‘g‘ri`, aks holda `Xato`.",
+        samples: [
+          {
+            input: "{[}]",
+            output: "Xato"
+          },
+          {
+            input: "{[()]}",
+            output: "To‘g‘ri"
+          }
+        ]
+      },
+      {
+        level: "Murakkab",
+        title: "Uch ifoda navbati",
+        text: "Uchta qavsli ifoda kelgan tartibda qayta ishlanadi. Har biri uchun alohida natija yozing.",
+        constraints: "Aniq 3 qator, har biri 1–50 ta qavsdan iborat. Uch turga ruxsat berilgan. Har qatorga `To‘g‘ri` yoki `Xato` chiqaring.",
+        samples: [
+          {
+            input: "()\n([)]\n[]",
+            output: "To‘g‘ri\nXato\nTo‘g‘ri"
+          },
+          {
+            input: "(\n{}\n][",
+            output: "Xato\nTo‘g‘ri\nXato"
+          }
+        ]
+      }
+    ],
+    recap: "Yopuvchi qavs stek tepasidagi ochuvchi qavsga mos bo‘ladi. Oxirida stek bo‘sh qoladi.",
+    questions: [
+      "Nega ochuvchi va yopuvchi qavslarni sanash kifoya qilmaydi?",
+      "Tekshiruvdan keyin stek bo‘sh bo‘lmasa nima anglashiladi?"
+    ],
+    readiness: "Qavslarni qo‘lda stekka qo‘yib kuzatish, aralash turlarni tekshirish va FIFO so‘rov tartibini saqlash."
+  },
   module_index: 4,
   module_title: '4-modul: Ma’lumotlar Tuzilmalari',
   title: 'Amaliy mashg‘ulot: Stack, Queue tuzilmalari',
@@ -45,7 +164,7 @@ const lesson12 = {
       blocks: [
         {
           type: 'p',
-          text: '`LinkedList` sinfida `addLast()` (navbat oxiriga qo‘shish) va `removeFirst()` (navbat boshidan olish) orqali ham Queue (FIFO) ni juda qulay qurish mumkin.',
+          text: "`LinkedList` bilan `addLast(x)` navbat oxiriga qo‘shadi; `removeFirst()` boshidagi yozuvni oladi. `removeFirst()` bo‘sh navbatda istisno beradi. Bo‘sh holatda `null` ma’qul bo‘lsa, `pollFirst()` ishlating.",
         },
       ],
     },
@@ -186,7 +305,7 @@ public class Main {
       id: 2,
       level: 'O‘rta',
       title: 'Oddiy qavslarni () tekshirish',
-      description: 'Matematik ifoda beriladi. Undagi `(` va `)` qavslar to‘g‘ri joylashgan bo‘lsa `"To\'g\'ri"`, aks holda `"Noto\'g\'ri"` chiqaring.',
+      description: "Bitta qatorda 0–100 ta belgili matematik ifoda beriladi. Faqat `(` va `)` qavslarining tartibi tekshiriladi. Boshqa belgilar e’tiborga olinmaydi. Mos bo‘lsa `To'g'ri`, aks holda `Noto'g'ri` yozing.",
       samples: [
         { input: '(a+b)*(c-d)', output: "To'g'ri" },
         { input: '((a+b)', output: "Noto'g'ri" },
@@ -211,7 +330,7 @@ public class Main {
         System.out.println(ok ? "To'g'ri" : "Noto'g'ri");
     }
 }`,
-      solutionExplanation: 'Har bir `)` uchun stekdan mos `(` olinadi.',
+      solutionExplanation: "Har bir `)` uchun stekdan mos `(` olinadi.",
       starterCode: `import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}`,
       maxScore: 20,
     },
@@ -219,8 +338,17 @@ public class Main {
       id: 3,
       level: 'Amaliy',
       title: 'Binar (ikkilik) sanoq tizimiga o‘tkazish',
-      description: 'Musbat son `n` beriladi. `Stack<Integer>` yordamida uni ikkilik sanoq tizimida chiqaring.',
-      samples: [{ input: '19', output: '10011' }],
+      description: "0 ≤ n ≤ 1000000000. n ni stek yordamida ikkilik sanoq tizimida yozing. Nol uchun `0` chiqaring.",
+      samples: [
+        {
+          input: "19",
+          output: "10011"
+        },
+        {
+          input: "0",
+          output: "0"
+        }
+      ],
       hint: '`n % 2` ni `push` qiling va `n /= 2` qiling.',
       solutionCode: `import java.util.*;
 
@@ -242,7 +370,7 @@ public class Main {
       id: 4,
       level: 'Mantiqiy',
       title: 'Restoran navbati simulyatori',
-      description: '5 nafar mijoz ismi kiritiladi. Dastlabki 2 ta mijozga xizmat ko‘rsating (`Xizmat: <ism>`) va oxirida navbatda qolganlar sonini chiqaring.',
+      description: "Besh qatorning har birida bitta mijoz ismi beriladi. Kelish tartibida dastlabki ikkitasiga xizmat ko‘rsating. Har biri uchun `Xizmat: <ism>`, oxirida `Qoldi: <son>` yozing.",
       samples: [{ input: 'Ali\nVali\nSalim\nOlim\nZuhra', output: 'Xizmat: Ali\nXizmat: Vali\nQoldi: 3' }],
       hint: '`LinkedList<String>` da `addLast` va `removeFirst` ishlating.',
       solutionCode: `import java.util.*;
@@ -265,7 +393,7 @@ public class Main {
       id: 5,
       level: 'Olimpiada/Bonus',
       title: 'Barcha turdagi qavslarni (), [], {} tekshirish',
-      description: '`()`, `[]` va `{}` qavslaridan iborat satr beriladi (`"[(a+b)]"`). Qavslar to‘g‘ri juftlashgan bo‘lsa `"To\'g\'ri"`, aks holda `"Noto\'g\'ri"` chiqaring.',
+      description: "Bitta ifoda beriladi. `()`, `[]` va `{}` qavslarining turi va ichma-ich tartibini tekshiring. Qavsdan boshqa belgilar tekshirilmaydi. To‘g‘ri ifodada `To'g'ri`, aks holda `Noto'g'ri` chiqaring.",
       samples: [
         { input: '[(a+b)*{c}]', output: "To'g'ri" },
         { input: '([)]', output: "Noto'g'ri" },
@@ -294,7 +422,7 @@ public class Main {
         System.out.println(ok ? "To'g'ri" : "Noto'g'ri");
     }
 }`,
-      solutionExplanation: 'Har bir yopiluvchi qavs stekning eng tepasidagi ochuvchi qavs bilan turi bo‘yicha mos kelishi shart.',
+      solutionExplanation: "Har bir yopiluvchi qavs stekning eng tepasidagi ochuvchi qavs bilan turi bo‘yicha mos kelishi shart.",
       starterCode: `import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}`,
       maxScore: 25,
     },

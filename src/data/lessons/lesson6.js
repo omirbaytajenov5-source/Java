@@ -1,5 +1,126 @@
 const lesson6 = {
   id: 6,
+  supplement: {
+    goal: "Tub sonni metod orqali tekshirish va chegaraviy kirishlarni sinash.",
+    outcomes: [
+      "Tub son va EKUK hisobini alohida metodlarda sinaydi",
+      "1 va teng qiymatlarni nazorat qiladi"
+    ],
+    sections: [
+      {
+        title: "Tub sonni tekshirish",
+        paragraphs: [
+          "Tub sonning aynan ikki musbat bo‘luvchisi bor: 1 va o‘zi. 1 tub emas. `%` bo‘lish qoldig‘ini beradi: `25 % 5` natijasi 0.",
+          "Murakkab sonning kamida bitta bo‘luvchisi kvadrat ildizidan oshmaydi. `d <= n / d` sharti 25 uchun d=5 ni ham tekshiradi. Birinchi bo‘luvchi topilsa `false` qaytariladi. Hech biri topilmasa `true` qaytariladi."
+        ]
+      },
+      {
+        title: "Oraliqda metodni qayta chaqirish",
+        paragraphs: [
+          "M dan N gacha bo‘lgan har bir son uchun tub son metodini chaqiring. `true` qaytgan sonlargina chiqishga qo‘shiladi. Masalan 8 dan 11 gacha faqat 11 mos. Natija bo‘lmasa uni alohida belgilash mumkin."
+        ]
+      },
+      {
+        title: "EKUB va EKUK",
+        paragraphs: [
+          "EKUB ikki sonni qoldiqsiz bo‘ladigan eng katta musbat son. EKUK ikkala songa bo‘linadigan eng kichik musbat son. Ikkita lenta 18 va 24 metr bo‘lsa, 6 metrlik teng bo‘laklar eng uzunidir. `a / ekub(a,b) * b` avval umumiy bo‘luvchini qisqartirib, keyin EKUKni hisoblaydi."
+        ]
+      },
+      {
+        title: "Eng katta qiymat va raqam kublari",
+        paragraphs: [
+          "Eng kattani izlashda boshlang‘ich javobga birinchi elementni yozish barcha son manfiy bo‘lganda ham ishlaydi. Javobni 0 deb boshlasangiz, `[-6, -2]` uchun ro‘yxatda yo‘q 0 chiqishi mumkin.",
+          "Armstrong sonini tekshirishda `n % 10` oxirgi raqamni beradi, `n / 10` uni olib tashlaydi. Har ajratilgan raqamning kubini yig‘ing. Tekshiruv tugagach yig‘indini asl son bilan solishtiring."
+        ]
+      },
+      {
+        title: "Faktorial va unli sanash",
+        paragraphs: [
+          "Faktorial — 1 dan n gacha sonlarni ko‘paytirish. Yig‘indi 0 dan boshlanadi, ko‘paytma esa 1 dan. Aks holda har qanday ko‘paytma 0 bo‘lib qoladi. n=0 da siklga kirilmaydi va javob 1 bo‘ladi.",
+          "Gapdagi unlilarni hisoblashda harfni bir registrga keltiring, so‘ng ruxsat etilgan unli belgilar bilan solishtiring. Bo‘sh joy va tinish belgisi hisoblagichni o‘zgartirmaydi."
+        ]
+      },
+    ],
+    examples: [
+      {
+        title: "25 va 29 ni bo‘luvchilar bilan tekshirish",
+        code: "public class Main {\n    public static void main(String[] args) {\n        System.out.println(tubmi(25));\n        System.out.println(tubmi(29));\n    }\n\n    static boolean tubmi(int n) {\n        if (n < 2) return false;\n        for (int d = 2; d <= n / d; d++) {\n            if (n % d == 0) return false;\n        }\n        return true;\n    }\n}",
+        output: "false\ntrue",
+        steps: [
+          "Dastur `tubmi(25)` va `tubmi(29)` chaqiruvlaridan boshlaydi.",
+          "25 sonida d=5 ga yetganda qoldiq 0 chiqadi va `false` qaytadi.",
+          "29 uchun 2, 3, 4 va 5 bo‘luvchi emas. Qidiruv tugaydi va `true` qaytadi."
+        ]
+      },
+      {
+        title: "Ikki davrning umumiy vaqti",
+        input: "6 8",
+        code: "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt(), b = sc.nextInt();\n        int umumiy = ekub(a, b);\n        System.out.println(umumiy);\n        System.out.println(a / umumiy * b);\n    }\n\n    static int ekub(int a, int b) {\n        while (b != 0) {\n            int qoldiq = a % b;\n            a = b;\n            b = qoldiq;\n        }\n        return a;\n    }\n}",
+        output: "2\n24",
+        steps: [
+          "Kirishdan 6 va 8 o‘qiladi. EKUB sikli `(6,8) → (8,6) → (6,2) → (2,0)` juftliklariga o‘tadi.",
+          "Ikkinchi qiymat 0 bo‘lganda EKUB 2. Bu birinchi qator.",
+          "`6 / 2 * 8` natijasi 24. Ikkinchi qatorda ikki davrning eng kichik umumiy vaqti chiqadi."
+        ]
+      }
+    ],
+    practice: [
+      {
+        level: "Boshlang‘ich",
+        title: "Bitta sonning tubligi",
+        text: "Bitta musbat son tub bo‘lsa Ha, bo‘lmasa Yo'q chiqaring.",
+        constraints: "1 ≤ n ≤ 10000. Chiqishda aynan `Ha` yoki `Yo'q`.",
+        samples: [
+          {
+            input: "1",
+            output: "Yo'q"
+          },
+          {
+            input: "2",
+            output: "Ha"
+          }
+        ]
+      },
+      {
+        level: "O‘rta",
+        title: "Tub sonlar oralig‘i",
+        text: "M va N berilgan. M dan N gacha tub sonlarni bo‘sh joy bilan ajratib yozing.",
+        constraints: "1 ≤ M ≤ N ≤ 1000. Ikkala chegara ham kiradi. Natijalarni o‘sish tartibida yozing. Tub son bo‘lmasa `-1` chiqaring.",
+        samples: [
+          {
+            input: "10 20",
+            output: "11 13 17 19"
+          },
+          {
+            input: "14 16",
+            output: "-1"
+          }
+        ]
+      },
+      {
+        level: "Murakkab",
+        title: "EKUB va EKUK",
+        text: "Ikkita musbat sonning EKUB hamda EKUK qiymatini ikki qatorda chiqaring.",
+        constraints: "1 ≤ a, b ≤ 10000. Birinchi qatorda EKUB, ikkinchi qatorda EKUK.",
+        samples: [
+          {
+            input: "18 24",
+            output: "6\n72"
+          },
+          {
+            input: "7 7",
+            output: "7\n7"
+          }
+        ]
+      }
+    ],
+    recap: "Bo‘linish `%` bilan tekshiriladi. EKUB umumiy bo‘luvchi, EKUK umumiy karrali.",
+    questions: [
+      "Nega 1 tub son emas?",
+      "25 uchun 5 ni ham tekshirish kerakmi?"
+    ],
+    readiness: "Qoldiqdan foydalanish, tub sonning chegara holatlarini sinash va EKUBdan EKUK hisoblash."
+  },
   module_index: 2,
   module_title: '2-modul: Funksiyalar va Rekursiya',
   title: 'Amaliy mashg‘ulot: funksiyalar',
@@ -33,7 +154,7 @@ const lesson6 = {
       blocks: [
         {
           type: 'p',
-          text: 'Sonning tub ekanligini tekshirish uchun 2 dan `son - 1` gacha bo‘lgan barcha sonlarga bo‘lib ko‘rish shart emas! Agar son 36 bo‘lsa, uning bo‘luvchilari juft-juft bo‘ladi: `2×18`, `3×12`, `4×9`, `6×6`. Ko‘rib turibsizki, `√36 = 6` dan keyin bo‘luvchilar shunchaki teskari tartibda takrorlanadi. Shuning uchun `i <= Math.sqrt(son)` (yoki `i * i <= son`) gacha tekshirish yetarli!',
+          text: "Tub sonni tekshirishda ildizgacha bo‘lgan bo‘luvchilar yetadi. Masalan, 36 da `2×18`, `3×12`, `4×9`, `6×6`. Katta butun sonlarda `i * i` chegaradan oshishi mumkin. Shuning uchun `i <= son / i` yoki `i <= Math.sqrt(son)` ishlating.",
         },
         {
           type: 'box',
@@ -49,7 +170,7 @@ const lesson6 = {
       blocks: [
         {
           type: 'p',
-          text: 'Matematikadan bilamiz: `EKUK(a, b) = (a * b) / EKUB(a, b)`. Shuning uchun avval `ekub(a, b)` funksiyasini yozamiz, so‘ng `ekuk(a, b)` funksiyasi ichida `ekub` ni chaqiramiz!',
+          text: "Musbat a va b uchun `EKUK(a,b) = a / EKUB(a,b) * b`. Avval EKUBga bo‘lish oraliq ko‘paytmani kichraytiradi. Katta sonlarda natija uchun `long` tanlang.",
         },
       ],
     },
@@ -175,7 +296,16 @@ EKUK(12, 18) = 36`,
       level: 'Boshlang‘ich',
       title: 'Faktorial funksiyasi',
       description: 'Berilgan `n` (0 ≤ n ≤ 12) sonining faktorialini hisoblovchi `faktorial(int n)` funksiyasini sikl yordamida yozing.',
-      samples: [{ input: '5', output: '120' }],
+      samples: [
+        {
+          input: "5",
+          output: "120"
+        },
+        {
+          input: "0",
+          output: "1"
+        }
+      ],
       hint: '`int res = 1; for (int i = 2; i <= n; i++) res *= i; return res;`',
       solutionCode: `import java.util.*;
 
@@ -199,8 +329,17 @@ public class Main {
       id: 2,
       level: 'O‘rta',
       title: 'EKUB va EKUK',
-      description: 'Ikkita musbat son beriladi. Alohida `ekub(a, b)` va `ekuk(a, b)` funksiyalarini yozib, ikkalasini ham chiqaring.',
-      samples: [{ input: '12 18', output: 'EKUB: 6\nEKUK: 36' }],
+      description: "1 ≤ a, b ≤ 1000000000. `ekub(a,b)` va `ekuk(a,b)` metodlarini yozing. Natijalarni namuna shaklida ikki qatorda chiqaring.",
+      samples: [
+        {
+          input: "12 18",
+          output: "EKUB: 6\nEKUK: 36"
+        },
+        {
+          input: "1000000000 999999999",
+          output: "EKUB: 1\nEKUK: 999999999000000000"
+        }
+      ],
       hint: '`ekuk(a, b) = (a * b) / ekub(a, b)`.',
       solutionCode: `import java.util.*;
 
@@ -214,8 +353,8 @@ public class Main {
         return a;
     }
 
-    static int ekuk(int a, int b) {
-        return (a * b) / ekub(a, b);
+    static long ekuk(int a, int b) {
+        return (long) (a / ekub(a, b)) * b;
     }
 
     public static void main(String[] args) {
@@ -233,7 +372,7 @@ public class Main {
       id: 3,
       level: 'Amaliy',
       title: 'Massivdagi eng katta element',
-      description: '`n` ta sondan iborat massiv kiritiladi. `engKatta(int[] m)` funksiyasini yozib, eng katta sonni toping.',
+      description: "1 ≤ n ≤ 100; keyin n ta butun son. `engKatta(int[] m)` metodida boshlang‘ich eng katta qiymatni birinchi elementdan oling, so‘ng qolganlari bilan solishtiring.",
       samples: [{ input: '5\n4 19 2 88 15', output: '88' }],
       hint: '`int max = m[0];` deb oling va qolgan elementlar bilan solishtiring.',
       solutionCode: `import java.util.*;
@@ -263,7 +402,7 @@ public class Main {
       id: 4,
       level: 'Mantiqiy',
       title: 'Gapdagi unli harflar soni',
-      description: '`unliSoni(String gap)` funksiyasini yozing. Katta-kichik harflarni farqlamasdan unlilar (`a, e, i, o, u`) sonini qaytarsin.',
+      description: "Bir qatorda 0–100 ta ASCII belgisidan iborat gap beriladi. `unliSoni(String gap)` faqat a, e, i, o, u va ularning katta shakllarini sanasin. Natijani bitta son shaklida chiqaring.",
       samples: [{ input: 'Assalomu Alaykum', output: '7' }],
       hint: 'Satrni `toLowerCase()` qilib, har bir belgisini tekshiring.',
       solutionCode: `import java.util.*;
@@ -292,8 +431,17 @@ public class Main {
       id: 5,
       level: 'Olimpiada/Bonus',
       title: 'Armstrong sonlarini topish',
-      description: 'Berilgan `[a, b]` oraliqdagi barcha 3 xonali Armstrong sonlarini (raqamlari kublari yig‘indisi o‘ziga teng, masalan `153 = 1³+5³+3³`) alohida `kubYigindi(int n)` funksiyasi yordamida toping.',
-      samples: [{ input: '100 500', output: '153 370 371 407' }],
+      description: "100 ≤ a ≤ b ≤ 999. Shu oraliqdagi Armstrong sonlarini o‘sish tartibida chiqaring. Bunday sonning raqamlari kublari yig‘indisi sonning o‘ziga teng. Mos son topilmasa, bo‘sh qator chiqaring.",
+      samples: [
+        {
+          input: "100 500",
+          output: "153 370 371 407"
+        },
+        {
+          input: "100 101",
+          output: ""
+        }
+      ],
       hint: '`n % 10` bilan oxirgi raqamni oling, `d * d * d` ni qo‘shing va `n /= 10` qiling.',
       solutionCode: `import java.util.*;
 
@@ -311,11 +459,11 @@ public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int a = sc.nextInt(), b = sc.nextInt();
+        StringJoiner natija = new StringJoiner(" ");
         for (int i = a; i <= b; i++) {
-            if (i == kubYigindi(i)) {
-                System.out.print(i + " ");
-            }
+            if (i == kubYigindi(i)) natija.add(Integer.toString(i));
         }
+        System.out.println(natija);
     }
 }`,
       solutionExplanation: 'Har bir raqam kubi yig‘indisi sonning o‘ziga teng bo‘lsa chop etiladi.',

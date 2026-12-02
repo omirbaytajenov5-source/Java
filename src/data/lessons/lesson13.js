@@ -1,5 +1,119 @@
 const lesson13 = {
   id: 13,
+  supplement: {
+    goal: "LinkedList tugunlari va ro‘yxat chetlaridagi amallarni tushuntirish.",
+    outcomes: [
+      "Tugunlar bog‘lanishini chizadi",
+      "bosh va oxirdagi amallarni mos metod bilan bajaradi"
+    ],
+    sections: [
+      {
+        title: "Tugunlar va ro‘yxat chetlari",
+        paragraphs: [
+          "Bog‘langan ro‘yxat qiymatlarni tugunlarda saqlaydi. Java `LinkedList` tuguni oldingi va keyingi tugunga bog‘lanadi. Bosh va oxir ma’lum bo‘lgani uchun chetlarga ichki elementlarni aylanib chiqmasdan murojaat qilinadi.",
+          "`LinkedList<String>` satrlar ro‘yxati. `addFirst` boshiga, `addLast` oxiriga qo‘shadi. Masalan A va B dan oldin VIP qo‘shilsa, `[VIP, A, B]` bo‘ladi."
+        ]
+      },
+      {
+        title: "Olish va ko‘rish",
+        paragraphs: [
+          "`pollFirst` yoki `pollLast` elementni oladi va olib tashlaydi; bo‘sh ro‘yxatda `null` qaytaradi. `peekFirst` birinchi elementga qaraydi, lekin uni olib tashlamaydi. `removeFirst` bo‘sh ro‘yxatda xato beradi."
+        ]
+      },
+      {
+        title: "Ro‘yxatni to‘liq ko‘rib chiqish",
+        paragraphs: [
+          "`for (String soz : royxat)` keyingi tugunga tartib bilan o‘tadi. Har safar `get(i)` ishlatish esa indeksni topish uchun qayta yurishni talab qilishi mumkin. So‘z uzunligi `soz.length()` orqali tekshiriladi. Natijaga faqat mos so‘zlarni avvalgi tartibda qo‘shing."
+        ]
+      },
+      {
+        title: "Indeksga qo‘shish va qarama-qarshi o‘rinlarni almashtirish",
+        paragraphs: [
+          "`add(2, ism)` yangi ismni 2-indeksga joylaydi, avvalgi 2-indeksdagi yozuv undan keyin qoladi. `set(2, ism)` esa o‘sha yozuvni almashtiradi. Ro‘yxat uzunligi faqat qo‘shish yoki olib tashlashda o‘zgaradi.",
+          "Teskari tartibda i bilan `size - 1 - i` o‘rinlarini juftlang. Bir qiymat ustiga yozishdan avval uni vaqtincha saqlang. O‘rtadan o‘tib ketmang, aks holda avval almashtirilgan juftlar ikkinchi bor almashadi."
+        ]
+      },
+    ],
+    examples: [
+      {
+        title: "Shoshilinch buyurtmani oldinga qo‘yish",
+        code: "public class Main {\n    public static void main(String[] args) {\n        java.util.LinkedList<String> royxat = new java.util.LinkedList<>();\n        royxat.addLast(\"A\");\n        royxat.addLast(\"B\");\n        royxat.addFirst(\"VIP\");\n        System.out.println(royxat.pollFirst());\n        System.out.println(royxat);\n    }\n}",
+        output: "VIP\n[A, B]",
+        steps: [
+          "Kirish talab qilinmaydi. Ro‘yxat oxiriga A va B qo‘yiladi.",
+          "`addFirst(\"VIP\")` dan keyin ro‘yxat `[VIP, A, B]`. `pollFirst` VIP ni olib chiqadi.",
+          "Qolgan ro‘yxat tartibi o‘zgarmaydi va `[A, B]` chiqadi."
+        ]
+      },
+      {
+        title: "Ikki chetdan olish",
+        input: "A B C",
+        code: "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        java.util.LinkedList<String> l = new java.util.LinkedList<>();\n        l.addLast(sc.next());\n        l.addLast(sc.next());\n        l.addFirst(sc.next());\n        System.out.println(l.pollFirst());\n        System.out.println(l.pollLast());\n        System.out.println(l);\n    }\n}",
+        output: "C\nB\n[A]",
+        steps: [
+          "A va B oxiriga, kirishdagi uchinchi C boshiga qo‘shiladi.",
+          "`pollFirst()` C ni, `pollLast()` B ni olib tashlaydi. Ular alohida qatorlarda chiqadi.",
+          "Yagona qolgan A uchinchi qatorda `[A]` ko‘rinishida yoziladi."
+        ]
+      }
+    ],
+    practice: [
+      {
+        level: "Boshlang‘ich",
+        title: "Oxiriga qo‘shish",
+        text: "Uchta yozuvni oxiriga qo‘shing va ro‘yxatni shu tartibda bo‘sh joy bilan chiqaring.",
+        constraints: "Aniq 3 ta bo‘sh joy bilan ajratilgan yozuv, har biri 1–15 ta ASCII lotin harfi.",
+        samples: [
+          {
+            input: "A B C",
+            output: "A B C"
+          },
+          {
+            input: "nok non olma",
+            output: "nok non olma"
+          }
+        ]
+      },
+      {
+        level: "O‘rta",
+        title: "Ikki chetdan olish",
+        text: "Uch yozuvni oxiriga qo‘shing, so‘ng bosh va oxirdagi yozuvni ikki qatorda chiqaring.",
+        constraints: "Aniq 3 ta ASCII lotin harfli so‘z, uzunligi 1–15. Bosh va oxir alohida qatorda yoziladi.",
+        samples: [
+          {
+            input: "A B C",
+            output: "A\nC"
+          },
+          {
+            input: "bir ikki uch",
+            output: "bir\nuch"
+          }
+        ]
+      },
+      {
+        level: "Murakkab",
+        title: "Uzun so‘zlarni saralab olish",
+        text: "n ta so‘zni LinkedList ga qo‘shing. For-each bilan uzunligi 3 dan katta so‘zlarni tartib bo‘yicha chiqaring.",
+        constraints: "1 ≤ n ≤ 30. n dan keyin 1–15 belgili ASCII lotin so‘zlari. Uzunligi 3 dan katta so‘zlarni qoldiring. Mos so‘z bo‘lmasa `-1`.",
+        samples: [
+          {
+            input: "4 suv olma non kitob",
+            output: "olma kitob"
+          },
+          {
+            input: "3 bir suv non",
+            output: "-1"
+          }
+        ]
+      }
+    ],
+    recap: "Bog‘langan ro‘yxat qo‘shni tugunlardan tashkil topadi. Chet amallari va indeks yurishi turli ish bajaradi.",
+    questions: [
+      "Tugun nega ikki bog‘lanishga ega?",
+      "Bo‘sh ro‘yxatda pollFirst nima beradi?"
+    ],
+    readiness: "Bosh va oxir amallarini kuzatish, bo‘sh ro‘yxatni aniqlash va indeks bo‘yicha yurish xarajatini izohlash."
+  },
   module_index: 4,
   module_title: '4-modul: Ma’lumotlar Tuzilmalari',
   title: 'Bog‘langan ro‘yxat (LinkedList) metodlari',
@@ -35,7 +149,7 @@ const lesson13 = {
       blocks: [
         {
           type: 'p',
-          text: 'Shu paytgacha siz massiv (`array`) bilan ishlab keldingiz — u xotirada (RAM) <b>ketma-ket</b> joylashgan «katakchalar» to‘plami edi. <b>LinkedList</b> esa bir-biriga «zanjir» kabi bog‘langan alohida tugunlar (**Node**) to‘plami bo‘lib, elementlar RAM ning turli joylarida tarqoq joylashishi mumkin.',
+          text: "Massiv elementlariga indeks orqali bevosita murojaat qilinadi. `LinkedList` esa qiymatlarni qo‘shni tugunlarga havolalar bilan bog‘laydi. O‘rtadagi indeksga yetish uchun havolalar bo‘ylab yuriladi.",
         },
         {
           type: 'box',
@@ -87,9 +201,9 @@ const lesson13 = {
             ['`add(index, element)`', 'berilgan o‘ringa element qo‘shadi'],
             ['`get(index)`', 'berilgan indeksdagi elementni qaytaradi'],
             ['`remove(index)`', 'berilgan indeksdagi elementni o‘chiradi'],
-            ['`addFirst() / addLast()`', 'boshiga / oxiriga element qo‘shadi'],
+            ["`addFirst(element) / addLast(element)`", 'boshiga / oxiriga element qo‘shadi'],
             ['`removeFirst() / removeLast()`', 'boshidan / oxiridan elementni o‘chiradi'],
-            ['`indexOf(element)`', 'elementning birinchi uchragan indeksini qaytaradi'],
+            ['`indexOf(element)`', "elementning birinchi uchragan indeksini yoki topilmasa −1 ni qaytaradi"],
           ],
         },
       ],
@@ -103,16 +217,24 @@ const lesson13 = {
           headers: ['Xususiyat', 'ArrayList', 'LinkedList'],
           rows: [
             ['Ichki tuzilishi', 'dinamik massiv (RAM da ketma-ket)', 'bog‘langan tugunlar (Node: data, next, prev)'],
-            ['Indeks orqali murojaat (`get(i)`)', 'Juda tez — O(1) (bevosita manzil)', 'Sekinroq — O(n) (boshidan yurish kerak)'],
-            ['Boshiga/o‘rtasiga qo‘shish/o‘chirish', 'Sekinroq — O(n) (siljitish kerak)', 'Tezroq — O(1) (faqat havolani o‘zgartirish)'],
-            ['Xotira sarfi', 'Kamroq (faqat qiymat)', 'Ko‘proq (har Node da 2 ta qo‘shimcha havola)'],
+            ['Indeks orqali murojaat (`get(i)`)', 'Juda tez — O(1) (bevosita manzil)', "O(n); eng yaqin chetdan kerakli tugungacha yuriladi"],
+            [
+              "Boshiga yoki o‘rtasiga qo‘shish/o‘chirish",
+              "O(n); qolgan elementlar siljishi mumkin",
+              "Chetlarda O(1); o‘rtadagi indeksni topish O(n)"
+            ],
+            [
+              "Xotira sarfi",
+              "Massivda havolalar va bo‘sh sig‘im bo‘lishi mumkin",
+              "Har tugunda qo‘shni tugunlarga ikkita havola bor"
+            ],
           ],
         },
         {
           type: 'box',
           variant: 'tip',
           title: '💡 Qachon qaysi birini tanlash kerak?',
-          text: 'Agar ko‘proq <b>o‘qish</b> (`get(index)`) kerak bo‘lsa — `ArrayList`. Agar ko‘proq <b>boshiga/oxiriga qo‘shish va o‘chirish</b> kerak bo‘lsa — `LinkedList` afzalroq. Shuningdek, `LinkedList` ham Stack (`addFirst/removeFirst`), ham Queue (`addLast/removeFirst`) vazifasini bajara oladi!',
+          text: "Indeks orqali ko‘p o‘qilsa, `ArrayList` mos. Har ikki chetda tez-tez amal bajarilsa, `LinkedList` yoki mos `Deque` qulay. O‘rtaga indeks bo‘yicha o‘zgartirishda avval kerakli joyga yetish zarur.",
         },
       ],
     },
@@ -249,7 +371,7 @@ public class Main {
       id: 2,
       level: 'O‘rta',
       title: '8 ta son yig‘indisi',
-      description: '8 ta sonni `LinkedList<Integer>` ga qo‘shing va ularning yig‘indisini chiqaring.',
+      description: "−100000 dan 100000 gacha bo‘lgan sakkizta butun son beriladi. Ularni `LinkedList<Integer>` ga qo‘shing va yig‘indisini chiqaring.",
       samples: [{ input: '1 2 3 4 5 6 7 8', output: '36' }],
       hint: '`for (int x : list) sum += x;`',
       solutionCode: `import java.util.*;
@@ -294,9 +416,16 @@ public class Main {
       id: 4,
       level: 'Mantiqiy',
       title: 'Qiymatni topib o‘chirish',
-      description: '`n` ta so‘z kiritiladi va oxirida o‘chirilishi kerak bo‘lgan `target` so‘zi beriladi. Agar `target` mavjud bo‘lsa o‘chiring va ro‘yxatni chiqaring, bo‘lmasa `"Topilmadi"` chiqaring.',
+      description: "0 ≤ n ≤ 30, keyingi n qatorda bittadan so‘z, so‘ng qidiriladigan so‘z. Faqat birinchi mos so‘zni olib tashlang. Topilmasa `Topilmadi` chiqaring.",
       samples: [
-        { input: '3\nolma\nanor\nbehi\nanor', output: '[olma, behi]' },
+        {
+          input: "3\nolma\nanor\nbehi\nanor",
+          output: "[olma, behi]"
+        },
+        {
+          input: "3\nolma\nanor\nolma\nolma",
+          output: "[anor, olma]"
+        }
       ],
       hint: '`int idx = list.indexOf(target);` agar `idx != -1` bo‘lsa `list.remove(idx);`.',
       solutionCode: `import java.util.*;
@@ -325,8 +454,17 @@ public class Main {
       id: 5,
       level: 'Olimpiada/Bonus',
       title: 'LinkedList ni teskari aylantirish (qo‘shimcha ro‘yxatsiz)',
-      description: '`n` ta son beriladi. `LinkedList` dan `removeLast()` va `add()` yoki ikki chetdan almashtirish (`set`) orqali ro‘yxatni teskari tartibga keltirib chiqaring.',
-      samples: [{ input: '5\n1 2 3 4 5', output: '[5, 4, 3, 2, 1]' }],
+      description: "0 ≤ n ≤ 30, keyin n ta butun son. Qo‘shimcha ro‘yxat yaratmasdan qarama-qarshi indeksdagi juftlarni almashtiring. Bo‘sh ro‘yxatda `[]` chiqadi.",
+      samples: [
+        {
+          input: "5\n1 2 3 4 5",
+          output: "[5, 4, 3, 2, 1]"
+        },
+        {
+          input: "0",
+          output: "[]"
+        }
+      ],
       hint: '`Collections.reverse(list);` yoki `for` siklida `set(i, ...)` ishlating.',
       solutionCode: `import java.util.*;
 

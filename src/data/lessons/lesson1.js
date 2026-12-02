@@ -1,5 +1,156 @@
 const lesson1 = {
   id: 1,
+  supplement: {
+    goal: "Bitta belgi, uning kodi va raqamning son qiymatini farqlash. Belgilar massivini yaratib, uni indeks va sikl yordamida o‘qish hamda o‘zgartirish.",
+    outcomes: [
+      "`char` va `String` uchun mos tirnoqni tanlaysiz.",
+      "`'7'`, uning kodi `55` va son qiymati `7` ni izohlaysiz.",
+      "`char[]` ichidagi elementni o‘qiysiz, almashtirasiz va `length` yordamida chegarani topasiz.",
+      "`for` siklida raqam belgilarini sanaysiz va kichik lotin harflarini tanib, katta harfga o‘girasiz."
+    ],
+    sections: [
+      {
+        title: "Bitta belgi va matn",
+        paragraphs: [
+          "Klaviaturada `A` tugmasini bosganingizni tasavvur qiling. Dastur faqat bitta lotin harfi, bitta raqam belgisi yoki tinish belgisi bilan ishlasa, `char` qulay. Ism, gap yoki bir nechta belgidan iborat yozuv uchun `String` ishlatiladi.",
+          "`char harf = 'A';` yozuvida `char` qiymatning turi, `harf` o‘zgaruvchining nomi, `=` qiymat berish amali, `'A'` esa qiymat. Bitta tirnoq `char`ni bildiradi. `String matn = \"A\";` yozuvida qo‘shtirnoq satrni bildiradi. Bu satr hozir bir harfli, lekin `\"Ali\"` yoki `\"\"` kabi qiymatlarni ham saqlay oladi.",
+          "`char harf = \"A\";` kompilyatsiyadan o‘tmaydi, chunki `\"A\"` satr. `'AB'` ham yaroqsiz, chunki ikkita harfni bitta `char`ga joylab bo‘lmaydi. Aniqrog‘i, Java `char`i bitta 16 bitli UTF-16 kod birligini saqlaydi. Oddiy lotin harfi uchun bittasi yetadi, ayrim emojilar uchun ikkita kerak. Bu dars mashqlarida faqat ko‘rsatilgan ASCII belgilaridan foydalanamiz."
+        ]
+      },
+      {
+        title: "Belgi, kod va son qiymati",
+        paragraphs: [
+          "Unicode belgilarga kod nuqtalari belgilaydi. ASCII 0–127 oralig‘idagi 128 ta kodni belgilaydi. Bu oraliqda Unicode va ASCII qiymatlari bir xil. Masalan, `'A'` kodi 65, `'0'` kodi 48, `'7'` kodi 55.",
+          "Avval `char belgi = '7';` yozamiz. `System.out.println(belgi);` belgining o‘zini, ya’ni ekranda `7` ni ko‘rsatadi. `(int) belgi` esa kod birligini butun songa o‘giradi va `55` beradi. Bu kod bilan raqamning qiymati ikki xil ma’lumotdir.",
+          "Raqamning son qiymati kerak bo‘lsa, `belgi >= '0' && belgi <= '9'` bilan oraliqni tekshiramiz. `&&` uchun ikkala shart ham bajarilishi kerak. So‘ng `int qiymat = belgi - '0';` yozamiz. Java kodlarni ayiradi, ya’ni `55 − 48 = 7`. Ekranda ikkala `7` bir xil ko‘rinsa ham, birinchisi `char`, oxirgisi `int`. Hisob-kitobda qiymatdan foydalanamiz."
+        ]
+      },
+      {
+        title: "Massivni yaratish, o‘qish va almashtirish",
+        paragraphs: [
+          "`char[] yorliq = {'K', '7', '!'};` uchta belgiga joy ajratadi. `char[]` tur, `yorliq` massiv nomi, figurali qavs ichidagi qiymatlar esa elementlar. Indeks elementning o‘rnini bildiradi va 0 dan boshlanadi.",
+          "`yorliq[0]` belgisi `'K'`, `yorliq[1]` belgisi `'7'`, `yorliq[2]` belgisi `'!'`. `char ikkinchi = yorliq[1];` ikkinchi elementni o‘qiydi. `yorliq[1] = '3';` esa o‘sha elementni almashtiradi. Endi massivda K, 3, ! turadi. Elementlar soni o‘zgarmaydi.",
+          "`yorliq.length` elementlar sonini, ya’ni 3 ni beradi. Qavs yozilmaydi. `matn.length()` esa `String` metodi. Massivning oxirgi indeksi `yorliq.length - 1`, bu misolda 2. `yorliq[3]` mavjud emas, shuning uchun unga murojaat qilish bajarilish xatosini keltiradi."
+        ]
+      },
+      {
+        title: "for siklida belgilarni tekshirish",
+        paragraphs: [
+          "`for (int i = 0; i < a.length; i++)` yozuvida `i = 0` birinchi indeksdan boshlaydi. `i < a.length` har kirishdan oldin indeks mavjudligini tekshiradi. `i++` bajarilgan qadamdan so‘ng keyingi o‘ringa o‘tadi. Uchta elementda `i` qiymatlari 0, 1, 2 bo‘ladi. `i` 3 ga yetganda sikl tugaydi.",
+          "Raqam belgilarini sanash uchun sikldan oldin `int soni = 0;` deb yozing. Har qadamda `char c = a[i];` bilan belgini oling. `c >= '0' && c <= '9'` rost bo‘lsa, `soni++` hisoblagichni bittaga oshiradi. Masalan, `A`, `0`, `9`, `#` ketma-ketligida hisoblagich 0, 1, 2, 2 bo‘ladi. Raqam qiymatlarini qo‘shish boshqa amal. Sanashda `'0'` ham bitta raqam hisoblanadi.",
+          "Kichik lotin harfini `c >= 'a' && c <= 'z'` bilan aniqlang. `Character.toUpperCase(c)` mos katta harfni qaytaradi. Massiv o‘zgarishi uchun natijani `a[i]` ga saqlang. Masalan, `a` → `A`, `z` → `Z`. `.` va `7` shartga tushmagani uchun o‘z joyida qoladi.",
+          "Mashqda kirish bitta joysiz yozuv bo‘lsa, `sc.next()` uni `String` sifatida o‘qiydi. `matn.toCharArray()` belgilarni yangi massivga ko‘chiradi. O‘zgartirilgan massivdan qayta matn olish uchun `new String(a)` ishlatiladi."
+        ]
+      },
+      {
+        title: "Ketma-ket harflar va alifbo chegarasi",
+        paragraphs: [
+          "`'f'` dan boshlab ketma-ket harflarni olish uchun joriy indeksni boshlang‘ich belgi kodiga qo‘shing. Java qo‘shish natijasini `int` qiladi, shuning uchun uni massivga yozishdan oldin `char`ga o‘giring. `f` dan boshlangan besh o‘rinda f, g, h, i, j turadi.",
+          "Alifbo bo‘ylab aylanadigan siljishda kodni avval 0–25 indeksiga o‘tkazing. Masalan `z` ning o‘rni 25. Birga siljitilganda 26 hosil bo‘ladi, `26 % 26` esa 0. 0-o‘rindagi harf `a`. Shartsiz kod qo‘shish bunday aylanib o‘tishni bajarmaydi."
+        ]
+      },
+    ],
+    examples: [
+      {
+        title: "Massivning ikkinchi elementini o‘qish va almashtirish",
+        code: "public class Main {\n    public static void main(String[] args) {\n        char[] yorliq = {'K', '7', '!'};\n        System.out.println(yorliq.length);\n        System.out.println(yorliq[1]);\n\n        yorliq[1] = '3';\n        System.out.println(new String(yorliq));\n    }\n}",
+        output: "3\n7\nK3!",
+        steps: [
+          "Kirish talab qilinmaydi. Dastur figurali qavsdagi uchta qiymatdan boshlaydi. `length` ularni sanaydi va birinchi qatorda `3` chiqadi.",
+          "Indekslar 0 dan boshlanadi. `yorliq[1]` ikkinchi belgini o‘qiydi, shuning uchun ikkinchi qatorda `7` chiqadi.",
+          "Ikkinchi belgiga `'3'` qiymati yoziladi. `new String(yorliq)` uchta elementni bir satrga yig‘adi va oxirgi qatorda `K3!` chiqadi."
+        ]
+      },
+      {
+        title: "Raqam belgisi, uning kodi va son qiymatini chiqarish",
+        input: "7",
+        code: "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        char belgi = sc.next().charAt(0);\n\n        if (belgi < '0' || belgi > '9') {\n            System.out.println(\"Raqam emas\");\n            return;\n        }\n\n        System.out.println(belgi);\n        System.out.println((int) belgi);\n        System.out.println(belgi - '0');\n    }\n}",
+        output: "7\n55\n7",
+        steps: [
+          "Bitta belgi kiriting. `next()` `\"7\"` satrini o‘qiydi, `charAt(0)` undan `'7'` belgisini oladi.",
+          "`||` ikki shartdan biri rost bo‘lsa ishlaydi. `'7'` raqam oralig‘idan tashqarida emas, shuning uchun dastur davom etadi. Masalan, `A` kiritilsa, faqat `Raqam emas` chiqadi.",
+          "Birinchi `println` belgini chiqaradi. Ikkinchisi `(int)` orqali `55` kodini chiqaradi. Uchinchisi `55 − 48` ni hisoblaydi va son qiymati `7` ni chiqaradi."
+        ]
+      },
+      {
+        title: "Siklda har bir belgini tekshirish",
+        code: "public class Main {\n    public static void main(String[] args) {\n        char[] a = {'b', '0', '.', '9'};\n        int soni = 0;\n\n        for (int i = 0; i < a.length; i++) {\n            char c = a[i];\n            if (c >= '0' && c <= '9') {\n                soni++;\n            }\n            if (c >= 'a' && c <= 'z') {\n                a[i] = Character.toUpperCase(c);\n            }\n            System.out.println(i + \": \" + a[i] + \" \" + soni);\n        }\n    }\n}",
+        output: "0: B 0\n1: 0 1\n2: . 1\n3: 9 2",
+        steps: [
+          "Kirish talab qilinmaydi. Massivda `b`, `0`, `.`, `9` bor. Chiqishning har qatorida indeks, shu o‘rindagi belgi va shu paytgacha sanalgan raqamlar soni yoziladi.",
+          "`i = 0` da `b` kattalashib `B` bo‘ladi. Raqamlar soni 0. `i = 1` da `'0'` raqam sifatida sanaladi, hisoblagich 1 bo‘ladi.",
+          "`i = 2` da nuqta harf ham, raqam ham bo‘lmagani uchun o‘zgarish yo‘q. `i = 3` da `'9'` topiladi va hisoblagich 2 bo‘ladi. `i` 4 ga yetganda sikl tugaydi."
+        ]
+      }
+    ],
+    practice: [
+      {
+        level: "Boshlang‘ich",
+        title: "O‘rtadagi harf",
+        text: "Bir qatordagi uchta harfdan faqat o‘rtadagisini, kiritilgan registrda, bitta qatorda chiqaring.",
+        constraints: "Aniq 3 ta ASCII lotin harfi (`A`–`Z` yoki `a`–`z`). Bo‘sh joy yo‘q. Harflarni `char[]` da saqlang.",
+        samples: [
+          {
+            input: "KIT",
+            output: "I"
+          },
+          {
+            input: "xYz",
+            output: "Y"
+          }
+        ]
+      },
+      {
+        level: "O‘rta",
+        title: "Yorliqdagi raqamlar",
+        text: "Yorliqdagi raqam belgilarini sanang. Chiqishda faqat ularning soni yozilsin.",
+        constraints: "Bitta qatorda 1–50 ta belgi. Faqat `A`–`Z`, `a`–`z` va `0`–`9`, bo‘sh joysiz. `'0'` ham bitta raqam belgisi.",
+        samples: [
+          {
+            input: "A1B27",
+            output: "3"
+          },
+          {
+            input: "kitob",
+            output: "0"
+          },
+          {
+            input: "007",
+            output: "3"
+          }
+        ]
+      },
+      {
+        level: "Murakkab",
+        title: "Yorliqni tartibga keltirish",
+        text: "Har bir kichik lotin harfini katta harfga almashtiring. Nuqtalar va raqamlar o‘sha indekslarda qolsin. Chiqishda faqat o‘zgargan yorliq yozilsin.",
+        constraints: "Bitta qatorda 1–50 ta belgi. Faqat `a`–`z`, `0`–`9` va `.`; bo‘sh joy yo‘q. Natija uzunligi kirish uzunligiga teng.",
+        samples: [
+          {
+            input: "a.bz",
+            output: "A.BZ"
+          },
+          {
+            input: "..7z0a",
+            output: "..7Z0A"
+          },
+          {
+            input: "0.",
+            output: "0."
+          }
+        ]
+      }
+    ],
+    recap: "`'A'` belgi, `\"A\"` satr. `(int) '7'` kodi 55, `'7' - '0'` son qiymati 7. Massivni 0 dan `length - 1` gacha o‘qing. Sikl ichida raqam va kichik harfni alohida shartlar bilan tekshiring.",
+    questions: [
+      "`char c = \"A\";` nega xato? Bu yozuvni ikki xil usulda qanday tuzatish mumkin?",
+      "`'7'`, `55` va `7` uchalasi qaysi turdagi ma’lumotni ifodalaydi?",
+      "To‘rt elementli massivda birinchi va oxirgi indeks nechaga teng?",
+      "Nega sikl sharti `i < a.length` bo‘ladi?",
+      "`a0.z9` ketma-ketligida raqam hisoblagichi qaysi qadamlarda o‘zgaradi?"
+    ],
+    readiness: "Uchta belgi berilganda indeks jadvalini mustaqil yozing. Kod qiymati, raqam qiymati va raqamlar soni so‘ralganini ajrating. Siklni qog‘ozda kuzating va odatiy holatdan tashqari raqamsiz hamda bitta elementli kirishni tekshira oling."
+  },
   module_index: 1,
   module_title: '1-modul: Belgilar va Satrlar',
   title: 'Belgili o‘zgaruvchilar. Belgili massivlar',
@@ -24,7 +175,7 @@ const lesson1 = {
   intro: {
     hookTitle: 'Telefoningizdagi SMS va klaviatura siri',
     story:
-      'Telefoningizda do‘stingizga "Salom!" deb SMS yozganingizda, siz ekranda chiroyli harflarni ko‘rasiz. Lekin kompyuter va telefon xotirasi (RAM) ichida harflar, chizmalar yoki smayliklar degan narsa umuman yo‘q — u yerda faqat 0 va 1 lardan tuzilgan SONLAR bor! Har safar klaviaturada "A" tugmasini bosganingizda, kompyuter xotirasiga 65 soni yoziladi, ekranga chiqarishda esa kompyuter "65 — bu A harfi" deb uni harfga aylantirib ko‘rsatadi.',
+      "Klaviaturada A harfini yozsangiz, dastur uni belgi sifatida o‘qishi mumkin. Java’da `'A'` kod birligining son qiymati 65. Shu yerda ekranda ko‘rinadigan harf va uning kodini ajratib o‘rganamiz.",
     whyNeeded:
       'Dasturlashda parollar tekshirish (katta harf bormi, raqam bormi?), matnlarni shifrlash (Sezar shifri), so‘zlarni tahlil qilish va matn muharrirlarini yaratish uchun aynan belgilar (char) va ularning yashirin raqamli kodlarini bilish shart!',
   },
@@ -41,7 +192,7 @@ const lesson1 = {
           type: 'box',
           variant: 'def',
           title: '📘 Ta’rif',
-          text: '<b>char</b> (inglizcha <i>character</i> — belgi) — faqat <b>bitta belgini</b> (harf, raqam, tinish belgisi, bo‘sh joy yoki maxsus belgi) saqlovchi ma’lumot turi. Java’da `char` qiymatlari doim <b>yagona qo‘shtirnoq</b> (`\' \'`) ichida yoziladi va kompyuter xotirasida (RAM) aniq <b>2 bayt (16 bit)</b> joy egallaydi.',
+          text: "<b>char</b> — Java’da bitta 16 bitli UTF-16 kod birligini saqlovchi tur. Oddiy lotin harflari va ASCII raqamlari uchun bir dona `char` yetadi. Ayrim belgilar, masalan ko‘plab emoji, ikkita kod birligi bilan ifodalanadi. Belgi literali bitta tirnoq ichida yoziladi.",
         },
         {
           type: 'code',
@@ -51,7 +202,7 @@ const lesson1 = {
           type: 'box',
           variant: 'warn',
           title: '⚠️ \' va " ni chalkashtirmang!',
-          text: '`char c = "A";` — XATO! Qo‘sh tirnoq (`" "`) `String` (satr) uchun ishlatiladi. `char c = \'A\';` — TO‘G‘RI (yagona tirnoq). Shuningdek, `char c = \'AB\';` ham XATO, chunki `char` ichiga faqat 1 ta belgi sig‘adi.',
+          text: "`char c = \"A\";` xato, chunki qo‘shtirnoq `String` qiymatini bildiradi. `char c = 'A';` to‘g‘ri. `'AB'` ham xato, chunki bu ikki kod birligini o‘z ichiga oladi.",
         },
       ],
     },
@@ -67,7 +218,7 @@ const lesson1 = {
           type: 'box',
           variant: 'ex',
           title: '🏛️ Unicode va ASCII jadvallari qanday ishlaydi?',
-          text: '1960-yillarda yaratilgan <b>ASCII</b> (American Standard Code for Information Interchange) jadvali 0 dan 127 gacha bo‘lgan kodlarni o‘z ichiga oladi: `\'0\'` — 48, `\'A\'` — 65, `\'Z\'` — 90, `\'a\'` — 97, `\'z\'` — 122. Lekin ASCII faqat ingliz harflarini sig‘dirar edi. Shuning uchun zamonaviy Java tili <b>Unicode</b> (UTF-16) standartidan foydalanadi: u 0 dan 65 535 gacha (va undan ham ko‘p) kodlarni saqlaydi hamda o‘zbek, kirill, arab, xitoy harflari va hatto emojilarni ham qamrab oladi. Muhimi — Unicode’ning birinchi 128 ta kodi ASCII bilan 100% bir xil!',
+          text: "<b>ASCII</b> 0–127 kodlarni, jumladan lotin harflari, raqamlar va boshqaruv belgilarini belgilaydi. <b>Unicode</b> ko‘proq belgilarga kod nuqtalari beradi; uning birinchi 128 kodi ASCII bilan mos. <b>UTF-16</b> bu kodlarni ifodalash usuli. Bitta Java `char`i bitta UTF-16 kod birligini saqlaydi.",
         },
         {
           type: 'table',
@@ -81,7 +232,7 @@ const lesson1 = {
         },
         {
           type: 'p',
-          text: '<b>Type-casting (turni o‘girish) mexanizmi:</b> `char` xotirada 2 baytli musbat son sifatida saqlangani uchun uni `int` ga (4 bayt) o‘tkazish <b>avtomatik</b> bajariladi (`int kod = \'A\';` → 65). Ammo kattaroq `int` idishidan kichikroq `char` idishiga quyishda ma’lumot sig‘may qolishi mumkinligi uchun Java bizdan <b>qo‘lda casting</b> `(char)` yozishni talab qiladi: `char c = (char) 65;` → `\'A\'`.',
+          text: "`char` dan `int` ga o‘tish avtomatik: `int kod = 'A';` natijasi 65. Hisoblangan butun sonni `char`ga qaytarishda `(char)` yoziladi, masalan `char keyingi = (char) (kod + 1);`. Avval qiymat tashqariga chiqmaganini tekshiring. `char c = 65;` kabi diapazonga sig‘adigan butun konstantani Java ayrim hollarda castsiz ham qabul qiladi.",
         },
         {
           type: 'p',
@@ -101,7 +252,7 @@ const lesson1 = {
           type: 'table',
           headers: ['Metod', 'Vazifasi', 'Misol va natija'],
           rows: [
-            ['`Character.isDigit(c)`', 'Belgi raqam (\'0\'-\'9\') ekanligini tekshiradi', '`Character.isDigit(\'7\')` → `true`'],
+            ['`Character.isDigit(c)`', "Belgi Unicode’da o‘nlik raqam ekanini tekshiradi. Faqat ASCII raqamlari kerak bo‘lsa, `'0'`–`'9'` oralig‘ini tekshiring.", '`Character.isDigit(\'7\')` → `true`'],
             ['`Character.isLetter(c)`', 'Belgi harf ekanligini tekshiradi', '`Character.isLetter(\'A\')` → `true`'],
             ['`Character.isUpperCase(c)`', 'Katta harf ekanligini tekshiradi', '`Character.isUpperCase(\'B\')` → `true`'],
             ['`Character.isLowerCase(c)`', 'Kichik harf ekanligini tekshiradi', '`Character.isLowerCase(\'b\')` → `true`'],
@@ -119,13 +270,13 @@ const lesson1 = {
           type: 'box',
           variant: 'def',
           title: '📘 Ta’rif',
-          text: '<b>char[]</b> — bir nechta belgini xotirada ketma-ket katakchalarda saqlovchi massiv. Massiv uzunligi `.length` orqali olinadi (qavssiz!).',
+          text: "<b>char[]</b> indeks orqali olinadigan kod birliklari massivi. Elementlar soni `.length` bilan olinadi.",
         },
         {
           type: 'box',
           variant: 'tip',
           title: '💡 Qiziq xususiyat',
-          text: '`System.out.println(char[] massiv)` chaqirilganda, Java massivning xotira manzilini emas, balki tarkibidagi harflarni ketma-ket birlashtirib chiqaradi — bu `int[]` dan farqli, o‘ziga xos qulaylik.',
+          text: "`System.out.println(massiv)` da `massiv` turi `char[]` bo‘lsa, uning elementlari matn kabi chiqariladi. `int[]` uchun elementlarni ko‘rsatishda `Arrays.toString` kerak.",
         },
         {
           type: 'p',
@@ -228,7 +379,7 @@ public class Main {
     }
 }`,
       output: `Asl so'z: salom
-Shifrlangan (Sezar +3): vdorр`,
+Shifrlangan (Sezar +3): vdorp`,
       lineByLine: [
         '5-qator: `{\'s\', \'a\', \'l\', \'o\', \'m\'}` belgilar massivi yaratildi.',
         '7-qator: `System.out.println(soz)` massivni to‘g‘ridan-to‘g‘ri matn kabi chiqaradi.',
@@ -253,7 +404,7 @@ Shifrlangan (Sezar +3): vdorр`,
   ],
   originalExtras: {
     terms: [
-      { term: 'char', def: 'Bitta belgini saqlovchi Java ma’lumot turi.' },
+      { term: 'char', def: "Bitta 16 bitli UTF-16 kod birligini saqlovchi Java turi." },
       { term: 'ASCII', def: 'Lotin harflari va belgilarga raqamli kod beruvchi eski standart.' },
       { term: 'Unicode', def: 'Dunyodagi deyarli barcha tillar belgilarini qamrab oluvchi keng standart.' },
       { term: 'char[]', def: 'Belgilar ketma-ketligini saqlovchi massiv.' },
@@ -273,8 +424,8 @@ Shifrlangan (Sezar +3): vdorр`,
     {
       id: 1,
       level: 'Boshlang‘ich',
-      title: 'Ismingiz harflari va ASCII kodlari',
-      description: 'Scanner orqali bitta belgi (masalan `A`) kiriting va uning ASCII kodini hamda undan keyingi keladigan belgini chiqaring.',
+      title: "Bitta belgining kodi va keyingi belgi",
+      description: "'A'–'Y' yoki 'a'–'y' oralig‘idan bitta ASCII lotin harfi beriladi. Birinchi qatorda `Kod: <son>`, ikkinchisida `Keyingi: <harf>` yozing. Masala alifbo oxiridan boshiga qaytishni talab qilmaydi.",
       samples: [
         { input: 'A', output: 'Kod: 65\nKeyingi: B' },
         { input: 'x', output: 'Kod: 120\nKeyingi: y' },
@@ -298,7 +449,7 @@ public class Main {
       id: 2,
       level: 'O‘rta',
       title: 'Kichik harfni katta harfga aylantirish',
-      description: 'Berilgan kichik lotin harfini ASCII arifmetikasi (`- 32`) yordamida katta harfga aylantirib chiqaring. Agar kiritilgan belgi allaqachon katta harf bo‘lsa, o‘zini chiqaring.',
+      description: "Bitta ASCII lotin harfi beriladi. Kichik harfni ASCII arifmetikasi bilan katta harfga aylantiring. Katta harfni o‘z holicha chiqaring.",
       samples: [
         { input: 'm', output: 'M' },
         { input: 'K', output: 'K' },
@@ -324,10 +475,16 @@ public class Main {
       id: 3,
       level: 'Amaliy',
       title: 'Keyingi 5 ta harf massivi',
-      description: 'Sizga bitta kichik harf beriladi (masalan, `f`). Shu harfdan boshlab, alifbodagi ketma-ket 5 ta harfni `char[]` massivida hosil qiling va chiqaring.',
+      description: 'Sizga `a` dan `v` gacha bitta kichik lotin harfi beriladi (masalan, `f`). Shu harfdan boshlab, alifbodagi ketma-ket 5 ta harfni `char[]` massivida hosil qiling va chiqaring.',
       samples: [
-        { input: 'f', output: 'fghij' },
-        { input: 'a', output: 'abcde' },
+        {
+          input: "f",
+          output: "fghij"
+        },
+        {
+          input: "v",
+          output: "vwxyz"
+        }
       ],
       hint: '`char[] m = new char[5];` yarating va `for (int i = 0; i < 5; i++) m[i] = (char)(bosh + i);` deb to‘ldiring.',
       solutionCode: `import java.util.*;
@@ -379,7 +536,7 @@ public class Main {
       id: 5,
       level: 'Olimpiada/Bonus',
       title: 'To‘liq Sezar shifri (aylanib o‘tish bilan)',
-      description: 'Kichik lotin harflaridan iborat so‘z (Scanner orqali) va siljish soni `k` beriladi. Har bir harfni `k` ta o‘ringa siljitib chiqaring (`\'z\'` dan keyin `\'a\'` ga aylansin).',
+      description: "Birinchi qatorda 1–50 ta kichik ASCII lotin harfidan iborat so‘z, ikkinchi qatorda 0–25 oralig‘ida k beriladi. Har harfni k o‘rin oldinga siljiting. z dan keyin a keladi.",
       samples: [
         { input: 'xyz\n3', output: 'abc' },
         { input: 'salom\n1', output: 'tbmpn' },

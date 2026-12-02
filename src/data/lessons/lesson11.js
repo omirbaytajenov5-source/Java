@@ -1,5 +1,119 @@
 const lesson11 = {
   id: 11,
+  supplement: {
+    goal: "Masalaga mos stek yoki navbatni tanlash va chiqish tartibini tushuntirish.",
+    outcomes: [
+      "Bir xil kirishda stek va navbat natijalarini bashorat qiladi",
+      "bo‘sh navbat holatini tekshiradi"
+    ],
+    sections: [
+      {
+        title: "Stek va navbat nima qiladi?",
+        paragraphs: [
+          "Ma’lumotlar tuzilmasi elementlarni ma’lum tartibda saqlaydi. Stek ustma-ust kitoblar kabi ishlaydi: oxirgi qo‘yilgan birinchi olinadi (LIFO). Navbatga kelgan ilk buyurtma birinchi olinadi (FIFO)."
+        ]
+      },
+      {
+        title: "Amallar va bo‘sh holat",
+        paragraphs: [
+          "`Deque<String> stek = new ArrayDeque<>();` satrlarni stekka joylashga imkon beradi. `push` qo‘shadi, `pop` olib tashlaydi, `peek` faqat ko‘rsatadi. `Queue<String>` uchun `offer` oxiriga qo‘shadi, `poll` boshidagini oladi, `peek` boshidagini olmasdan ko‘rsatadi.",
+          "`pop()` bo‘sh stekda xato beradi; `isEmpty()` bilan tekshiring. `poll()` va `peek()` bo‘sh navbatda `null` beradi. Bo‘shlikni ism yoki oddiy yozuv deb talqin qilmang."
+        ]
+      },
+      {
+        title: "Buyruqni amalga aylantirish",
+        paragraphs: [
+          "`+Ali` kabi buyruqda birinchi belgi amalni bildiradi, qolgan qismi ism. `?` dan so‘ng navbat o‘zgarmaydi, `-` boshini olib tashlaydi. Qog‘ozda har buyruqdan keyin navbatni yozing: qo‘shish, ko‘rish va olishni adashtirmaysiz."
+        ]
+      },
+      {
+        title: "Teskari chiqish va o‘rtacha qiymat",
+        paragraphs: [
+          "Stack ga qiymatlarni birinchi kelganidan boshlab qo‘ysangiz, `pop()` oxirgisidan boshlaydi. Har qiymat oralig‘iga ajratgich qo‘yish uchun `StringJoiner(\" \")` ishlatish mumkin. U oxiriga ortiqcha bo‘sh joy qo‘shmaydi.",
+          "Eng katta qiymatni topishda birinchi mavjud elementdan boshlang. Yig‘indini alohida saqlang. O‘rtachaning butun qismi kerak bo‘lganda yig‘indini dastlabki elementlar soniga bo‘ling; stek bo‘shab qolganidan keyingi hajmga bo‘lmang."
+        ]
+      },
+    ],
+    examples: [
+      {
+        title: "Bir xil yozuvlarda LIFO va FIFO",
+        code: "public class Main {\n    public static void main(String[] args) {\n        java.util.Deque<String> stek = new java.util.ArrayDeque<>();\n        stek.push(\"A\");\n        stek.push(\"B\");\n        java.util.Queue<String> navbat = new java.util.ArrayDeque<>();\n        navbat.offer(\"A\");\n        navbat.offer(\"B\");\n        System.out.println(stek.pop());\n        System.out.println(navbat.poll());\n    }\n}",
+        output: "B\nA",
+        steps: [
+          "Dastur avval A, keyin B ni har ikkala tuzilmaga joylaydi.",
+          "Stekda B tepada turgani uchun `pop()` B ni chiqaradi.",
+          "Navbatda A oldinda. `poll()` A ni chiqaradi, natijadagi tartib B va A."
+        ]
+      },
+      {
+        title: "Printer navbati",
+        input: "Ali Lola",
+        code: "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        java.util.Queue<String> navbat = new java.util.ArrayDeque<>();\n        navbat.offer(sc.next());\n        navbat.offer(sc.next());\n        System.out.println(navbat.peek());\n        System.out.println(navbat.poll());\n        System.out.println(navbat.poll());\n        if (navbat.isEmpty()) System.out.println(\"Navbat bo'sh\");\n    }\n}",
+        output: "Ali\nAli\nLola\nNavbat bo'sh",
+        steps: [
+          "Kirishdagi Ali va Lola shu tartibda navbat oxiriga qo‘yiladi.",
+          "`peek()` Ali ni ko‘rsatadi. U o‘chmaganligi uchun birinchi `poll()` yana Ali ni qaytaradi.",
+          "Ikkinchi `poll()` Lola ni oladi va navbat bo‘shaydi. So‘ng bo‘shlik haqidagi xabar chiqadi."
+        ]
+      }
+    ],
+    practice: [
+      {
+        level: "Boshlang‘ich",
+        title: "Kelish tartibi",
+        text: "Uchta ism navbatga kiritilgan. Xizmat tartibini bitta qatorda bo‘sh joy bilan yozing.",
+        constraints: "Bitta qatorda aniq 3 ta ism, har biri 1–15 ta ASCII lotin harfi. Chiqishda bo‘sh joyli bitta qator.",
+        samples: [
+          {
+            input: "Ali Lola Zebo",
+            output: "Ali Lola Zebo"
+          },
+          {
+            input: "Zebo Ali Lola",
+            output: "Zebo Ali Lola"
+          }
+        ]
+      },
+      {
+        level: "O‘rta",
+        title: "Amallarni bekor qilish",
+        text: "Uchta amal birin-ketin stekka qo‘shilgan. Bekor qilish tartibini bitta qatorda yozing.",
+        constraints: "Bitta qatorda aniq 3 ta amal nomi, har biri 1–15 ta kichik ASCII lotin harfi. Oxirgi amal birinchi chiqadi.",
+        samples: [
+          {
+            input: "och yoz saqla",
+            output: "saqla yoz och"
+          },
+          {
+            input: "boshlash tahrir tugatish",
+            output: "tugatish tahrir boshlash"
+          }
+        ]
+      },
+      {
+        level: "Murakkab",
+        title: "Navbat buyruqlari",
+        text: "Buyruqlar ketma-ketligi: +ism qo‘shadi, ? boshini ko‘rsatadi, - boshini oladi. Har ? va - uchun ism yoki Bo‘sh yozing.",
+        constraints: "1–30 ta bo‘sh joyli buyruq. `+ism` da ism 1–15 ta ASCII lotin harfi. `?` va `-` uchun bir qator chiqsin; bo‘sh holatda aynan `Bo‘sh`. Kamida bitta `?` yoki `-` bor.",
+        samples: [
+          {
+            input: "+Ali ? - -",
+            output: "Ali\nAli\nBo‘sh"
+          },
+          {
+            input: "? +Lola +Ali - ?",
+            output: "Bo‘sh\nLola\nAli"
+          }
+        ]
+      }
+    ],
+    recap: "Stek oxiridan, navbat boshidan oladi. Ko‘rish va olib tashlashni ajrating.",
+    questions: [
+      "peek va poll qanday farq qiladi?",
+      "Bo‘sh navbatda poll nima qaytaradi?"
+    ],
+    readiness: "LIFO va FIFO tartibini tanlash, `peek` bilan olib tashlashni farqlash va bo‘sh holatni tekshirish."
+  },
   module_index: 4,
   module_title: '4-modul: Ma’lumotlar Tuzilmalari',
   title: 'Ma’lumotlar tuzilmasi tushunchasi. Stack, Queue',
@@ -80,7 +194,7 @@ const lesson11 = {
           type: 'box',
           variant: 'def',
           title: '📘 FIFO — Birinchi kirgan, birinchi chiqadi',
-          text: '<b>Queue (navbat)</b> — «birinchi kirgan, birinchi chiqadi» (FIFO) tamoyili bo‘yicha ishlaydigan tuzilma. Java’da `Queue<T> q = new LinkedList<>();` interfeysi orqali ishlatiladi:\n• `offer(x)` (yoki `add(x)`) — navbat oxiriga qo‘shish\n• `poll()` — navbat boshidan olish (bo‘sh bo‘lsa `null` qaytaradi)\n• `peek()` — navbat boshidagi elementga qarash.',
+          text: "Ko‘rsatilgan FIFO navbat uchun `Queue<String> q = new LinkedList<>();` yozish mumkin. `offer(x)` oxiriga qo‘shadi, `poll()` boshidan oladi, `peek()` boshini olib tashlamasdan ko‘rsatadi. Bo‘sh navbatda `poll()` va `peek()` `null` qaytaradi. Navbat turlari turlicha: masalan, ustuvor navbat kelish tartibidan foydalanmasligi mumkin.",
         },
       ],
     },
@@ -92,7 +206,7 @@ const lesson11 = {
           type: 'table',
           headers: ['Vaziyat', 'Tuzilma', 'Nima uchun'],
           rows: [
-            ['Brauzerdagi «Orqaga» tugmasi', 'Stack (LIFO)', 'oxirgi tashrif buyurilgan sahifa birinchi ko‘rsatiladi'],
+            ['Brauzerdagi «Orqaga» tugmasi', 'Stack (LIFO)', "joriy sahifadan oldingi tashrifga qaytiladi"],
             ['Bosib chiqarish navbati (printer)', 'Queue (FIFO)', 'birinchi yuborilgan hujjat birinchi bosiladi'],
             ['«Bekor qilish» (Undo / Ctrl+Z)', 'Stack (LIFO)', 'oxirgi amal birinchi bekor qilinadi'],
             ['Mijozlar xizmat navbati', 'Queue (FIFO)', 'adolatli, kelish tartibiga asoslangan xizmat'],
@@ -215,7 +329,7 @@ Orqaga qaytgach: wikipedia.org`,
       id: 1,
       level: 'Boshlang‘ich',
       title: 'Stack bilan sonlarni teskari chiqarish',
-      description: '`n` ta son kiritiladi. Ularni `Stack<Integer>` ga `push` qiling va `pop` yordamida teskari tartibda chiqaring.',
+      description: "1 ≤ n ≤ 100; keyin n ta butun son. Ularni stekka joylang va olish tartibida bo‘sh joy bilan ajratib chiqaring.",
       samples: [{ input: '4\n10 20 30 40', output: '40 30 20 10' }],
       hint: 'Avval siklda `stek.push(sc.nextInt())`, keyin `while (!stek.isEmpty()) System.out.print(stek.pop() + " ");`.',
       solutionCode: `import java.util.*;
@@ -226,7 +340,9 @@ public class Main {
         int n = sc.nextInt();
         Stack<Integer> s = new Stack<>();
         for (int i = 0; i < n; i++) s.push(sc.nextInt());
-        while (!s.isEmpty()) System.out.print(s.pop() + " ");
+        StringJoiner natija = new StringJoiner(" ");
+        while (!s.isEmpty()) natija.add(Integer.toString(s.pop()));
+        System.out.println(natija);
     }
 }`,
       solutionExplanation: 'LIFO tamoyili tufayli elementlar kiritilganining teskari tartibida chiqadi.',
@@ -237,7 +353,7 @@ public class Main {
       id: 2,
       level: 'O‘rta',
       title: 'Printer navbati (Queue)',
-      description: '`n` ta hujjat nomi kiritiladi. Ularni `Queue<String>` ga `offer()` qiling va navbat tartibida `"Chop etildi: <nomi>"` deb chiqaring.',
+      description: "0 ≤ n ≤ 30. Keyingi n qatorning har birida hujjat nomi beriladi. Nom ichida bo‘sh joy bo‘lishi mumkin. Hujjatlarni kelish tartibida `Chop etildi: <nomi>` shaklida alohida qatorlarda yozing.",
       samples: [{ input: '3\nHisobot\nRasm\nTest', output: 'Chop etildi: Hisobot\nChop etildi: Rasm\nChop etildi: Test' }],
       hint: '`Queue<String> q = new LinkedList<>();`',
       solutionCode: `import java.util.*;
@@ -261,8 +377,17 @@ public class Main {
       id: 3,
       level: 'Amaliy',
       title: 'Matn muharririda Undo (Ctrl+Z)',
-      description: 'Foydalanuvchi `n` ta buyruq kiritadi: `"Yoz <soz>"` (matn qo‘shadi) yoki `"Undo"` (oxirgi yozilgan so‘zni bekor qiladi). Oxirida qolgan so‘zlarni chiqaring.',
-      samples: [{ input: '4\nYoz Salom\nYoz Dunyo\nUndo\nYoz Java', output: 'Salom Java' }],
+      description: "0 ≤ n ≤ 50; keyin n qator. Har qator `Yoz <so‘z>` (1–20 ta ASCII lotin harfi) yoki `Undo`. Stek bo‘sh bo‘lsa `Undo` uni o‘zgartirmaydi. Qolgan so‘zlarni yozilish tartibida bitta qatorda, bo‘sh joy bilan ajrating.",
+      samples: [
+        {
+          input: "4\nYoz Salom\nYoz Dunyo\nUndo\nYoz Java",
+          output: "Salom Java"
+        },
+        {
+          input: "3\nUndo\nYoz Kitob\nYoz Daftar",
+          output: "Kitob Daftar"
+        }
+      ],
       hint: 'Stack dan foydalaning: `"Undo"` da `!s.isEmpty()` bo‘lsa `s.pop()` qiling.',
       solutionCode: `import java.util.*;
 
@@ -314,7 +439,7 @@ public class Main {
       id: 5,
       level: 'Olimpiada/Bonus',
       title: 'Stack’dagi eng katta element',
-      description: '`n` ta son `Stack` ga qo‘shiladi. Stack elementlarini ko‘rib chiqib, eng katta sonni va o‘rtacha qiymatni (butun qism) toping.',
+      description: "1 ≤ n ≤ 100, keyin −10000…10000 oralig‘idagi n ta butun son. Stekdagi eng katta qiymat va o‘rtachani namuna shaklida chiqaring. Butun bo‘lish kasr qismini nol tomonga tashlaydi.",
       samples: [{ input: '5\n10 50 20 40 30', output: 'Max: 50\nOrtacha: 30' }],
       hint: 'Stack ni `while (!s.isEmpty())` bilan bo‘shatib, `max` va `sum` ni hisoblang.',
       solutionCode: `import java.util.*;

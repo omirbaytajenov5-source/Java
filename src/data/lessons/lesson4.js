@@ -1,5 +1,125 @@
 const lesson4 = {
   id: 4,
+  supplement: {
+    goal: "Tartibsiz kiritilgan matnni tozalab, so‘zlarga ajratish.",
+    outcomes: [
+      "To‘liq qatorni tozalaydi, so‘zlarga ajratadi va tartibni saqlab taqqoslaydi"
+    ],
+    sections: [
+      {
+        title: "Butun qatorni o‘qish",
+        paragraphs: [
+          "`nextLine()` butun qatorni, ichidagi bo‘sh joylari bilan oladi. `trim()` bilan chetlarini tozalang. Tozalangan qator `isEmpty()` bo‘lsa, unda so‘z yo‘q.",
+          "`split(\"\\\\s+\")` bir yoki bir nechta ketma-ket bo‘sh belgini bitta chegara deb oladi. `  kitob   daftar  ` tozalangach ikkita so‘z beradi. `split(\" \")` takroriy joylar orasidan bo‘sh bo‘laklar chiqarishi mumkin."
+        ]
+      },
+      {
+        title: "Eng qisqa so‘zni topish",
+        paragraphs: [
+          "Vaqtincha javobga birinchi so‘zni yozing. Navbatdagi so‘zning `length()` qiymati javobnikidan kichik bo‘lsa, uni almashtiring. Teng uzunlikda `<` sharti yolg‘on bo‘ladi, demak avvalgi so‘z qoladi."
+        ]
+      },
+      {
+        title: "Takrorlangan so‘zni tanish",
+        paragraphs: [
+          "Har bir so‘zni shu paytgacha tanlangan so‘zlar bilan `equalsIgnoreCase()` orqali solishtirish mumkin. Mos so‘z uchramasa, yangi so‘zni asl yozilishida saqlang. Masalan `Non non Suv` dan `Non Suv` hosil bo‘ladi. So‘zlarni solishtirishda registrni chetlab o‘tish ularning asl yozilishini o‘zgartirishni talab qilmaydi."
+        ]
+      },
+      {
+        title: "Anagramma va yonma-yon takror",
+        paragraphs: [
+          "Anagrammada harflar soni ham bir xil bo‘lishi kerak. So‘zlarni bir registrga keltirib, belgilarini tartiblasangiz, tartiblangan massivlarni `Arrays.equals` bilan solishtirish mumkin. `aa` va `ab` bir xil uzunlikda, lekin anagramma emas.",
+          "Yonma-yon takrorlarni olib tashlashda joriy belgini oldingisi bilan solishtiring. `abbaa` da ikki b ketma-ket, oxiridagi ikki a ham ketma-ket. Boshlang‘ich a alohida guruh bo‘lgani uchun natija `aba`."
+        ]
+      },
+      {
+        title: "Ismning bosh harfi va uzunlik bo‘yicha tanlash",
+        paragraphs: [
+          "Bo‘sh joylari olib tashlangan ism kamida bitta harfli bo‘lsa, `substring(0, 1)` birinchi bo‘lak, `substring(1)` qolgan bo‘lak. Bitta harfli ismda ikkinchi bo‘lak bo‘sh satr bo‘ladi. Har bo‘lakning registrini alohida o‘zgartiring.",
+          "Eng uzun so‘z mashqida eng qisqa so‘zdagi usulning taqqoslash yo‘nalishini almashtiring. Teng uzunlikda birinchisini saqlash uchun faqat navbatdagi so‘z qat’iy uzunroq bo‘lsa tanlovni yangilang."
+        ]
+      },
+    ],
+    examples: [
+      {
+        title: "Notekis bo‘sh joylarni bitta ajratgichga keltirish",
+        code: "public class Main {\n    public static void main(String[] args) {\n        String matn = \"  Java   darsi  \".trim();\n        String[] sozlar = matn.isEmpty() ? new String[0] : matn.split(\"\\\\s+\");\n        System.out.println(sozlar.length);\n        System.out.println(String.join(\"-\", sozlar));\n    }\n}",
+        output: "2\nJava-darsi",
+        steps: [
+          "Dastur `  Java   darsi  ` satridan boshlaydi. `trim()` chetlardagi joylarni olib tashlaydi.",
+          "Qator bo‘sh qolmagan. `split` ichkaridagi uchta joyni bitta chegara deb oladi va ikki so‘z ajraladi.",
+          "Uzunlikdan `2` chiqadi. `String.join` so‘zlar orasiga defis yozib `Java-darsi` ni hosil qiladi."
+        ]
+      },
+      {
+        title: "Birinchi eng qisqa so‘z",
+        input: "kitob suv non",
+        code: "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String satr = sc.nextLine().trim();\n        if (satr.isEmpty()) {\n            System.out.println(\"So'z yo'q\");\n            return;\n        }\n        String[] sozlar = satr.split(\"\\\\s+\");\n        String qisqa = sozlar[0];\n        for (String soz : sozlar) {\n            if (soz.length() < qisqa.length()) qisqa = soz;\n        }\n        System.out.println(qisqa);\n    }\n}",
+        output: "suv",
+        steps: [
+          "`kitob suv non` qatori `nextLine()` bilan o‘qiladi va uchta so‘zga ajraladi.",
+          "Avval `kitob` tanlanadi. `suv` qisqaroq bo‘lgani uchun tanlov almashtiriladi.",
+          "`non` 3 belgili, `suv` ham 3 belgili. Shart faqat qat’iy qisqarishda ishlaydi, shuning uchun `suv` chiqadi."
+        ]
+      }
+    ],
+    practice: [
+      {
+        level: "Boshlang‘ich",
+        title: "So‘zlar soni",
+        text: "Bir qator berilgan. So‘zlar sonini chiqaring; bo‘sh qatorda 0 chiqsin.",
+        constraints: "0–100 ta belgi. Faqat ASCII lotin harflari va oddiy bo‘sh joylar. Faqat bo‘sh joy bo‘lsa ham 0 yozing.",
+        samples: [
+          {
+            input: "  Java   darsi  ",
+            output: "2"
+          },
+          {
+            input: "   ",
+            output: "0"
+          }
+        ]
+      },
+      {
+        level: "O‘rta",
+        title: "Birinchi eng qisqa so‘z",
+        text: "Bo‘sh bo‘lmagan qatorda eng qisqa so‘zni chiqaring. Tenglikda birinchisini tanlang.",
+        constraints: "1–100 ta belgi. Kamida bitta so‘z; so‘zlar ASCII lotin harflaridan, ajratgich bo‘sh joy. Kirish bir qator.",
+        samples: [
+          {
+            input: "olma suv non",
+            output: "suv"
+          },
+          {
+            input: "anor    uzum   olma",
+            output: "anor"
+          }
+        ]
+      },
+      {
+        level: "Murakkab",
+        title: "Takrorsiz so‘zlar",
+        text: "Takroriy so‘zlarni harf registridan qat’i nazar tashlab, birinchi uchrash tartibida bir bo‘sh joy bilan chiqaring.",
+        constraints: "1–100 ta belgi va kamida bitta ASCII lotin so‘zi. So‘zlarni bo‘sh joy ajratadi. Birinchi nusxaning registri saqlansin.",
+        samples: [
+          {
+            input: "Olma nok olma NOK anor",
+            output: "Olma nok anor"
+          },
+          {
+            input: "Suv SUV suv",
+            output: "Suv"
+          }
+        ]
+      }
+    ],
+    recap: "Qatorni o‘qing, chetlarni tozalang, bo‘sh holatni tekshiring, keyin so‘zlarga ajrating.",
+    questions: [
+      "Bo‘sh kirishni nega alohida tekshiramiz?",
+      "equalsIgnoreCase qayerda foydali?"
+    ],
+    readiness: "Bo‘sh qatorni tekshirish, so‘z chegarasini tanlash va tenglikda natija qoidasini saqlash."
+  },
   module_index: 1,
   module_title: '1-modul: Belgilar va Satrlar',
   title: 'Amaliy mashg‘ulot: satrlar bilan ishlash',
@@ -55,7 +175,7 @@ const lesson4 = {
         },
         {
           type: 'p',
-          text: '`gap.trim().split("\\\\s+")` — bir yoki bir nechta ketma-ket bo‘sh joylar bo‘lsa ham gapni toza so‘zlar massiviga (`String[]`) ajratib beradi.',
+          text: "Avval `trim()` bilan chetdagi bo‘sh joylarni olib tashlang. Natija bo‘sh bo‘lsa, unda so‘z yo‘q. Aks holda `satr.split(\"\\\\s+\")` so‘zlarni bir yoki undan ortiq ketma-ket bo‘sh belgi bo‘yicha ajratadi.",
         },
       ],
     },
@@ -167,8 +287,17 @@ Eng uzun so'z: dasturlash`,
       id: 1,
       level: 'Boshlang‘ich',
       title: 'Gapdagi so‘zlar soni',
-      description: 'Scanner orqali kiritilgan gapdagi so‘zlar sonini `split()` yordamida hisoblang.',
-      samples: [{ input: 'Men maktabga bordim', output: '3' }],
+      description: "Bitta qatorda 0–100 ta ASCII lotin harfi va oddiy bo‘sh joy beriladi. So‘zlar bir yoki bir nechta bo‘sh joy bilan ajraladi. `split()` yordamida so‘zlar sonini chiqaring; so‘z bo‘lmasa `0` chiqsin.",
+      samples: [
+        {
+          input: "Men maktabga bordim",
+          output: "3"
+        },
+        {
+          input: "   ",
+          output: "0"
+        }
+      ],
       hint: '`String s = sc.nextLine().trim();` agar bo‘sh bo‘lmasa `s.split("\\\\s+").length` chiqaring.',
       solutionCode: `import java.util.*;
 
@@ -187,7 +316,7 @@ public class Main {
       id: 2,
       level: 'O‘rta',
       title: 'Ismni chiroyli formatlash',
-      description: 'Kiritilgan ismning faqat birinchi harfini katta, qolgan barcha harflarini kichik qilib chiqaring (`"aLI"` → `"Ali"`).',
+      description: "Chetlaridagi bo‘sh joylar olib tashlangandan keyin qoladigan ism kamida bitta ASCII lotin harfidan iborat. Faqat birinchi harfni katta, qolganlarini kichik qilib chiqaring.",
       samples: [{ input: 'mADINA', output: 'Madina' }],
       hint: '`s.substring(0, 1).toUpperCase() + s.substring(1).toLowerCase()`',
       solutionCode: `import java.util.*;
@@ -196,7 +325,7 @@ public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         String s = sc.nextLine().trim();
-        String natija = s.substring(0, 1).toUpperCase() + s.substring(1).toLowerCase();
+        String natija = s.substring(0, 1).toUpperCase(Locale.ROOT) + s.substring(1).toLowerCase(Locale.ROOT);
         System.out.println(natija);
     }
 }`,
@@ -208,7 +337,7 @@ public class Main {
       id: 3,
       level: 'Amaliy',
       title: 'Gapdagi eng uzun so‘z',
-      description: 'Berilgan gapdagi eng uzun so‘zni topib chiqaring.',
+      description: "Bitta qatorda kamida bitta ASCII lotin so‘zi beriladi. Eng uzun so‘zni chiqaring. Tenglikda birinchi uchragan so‘zni tanlang.",
       samples: [{ input: 'Bugun havo juda ajoyib', output: 'ajoyib' }],
       hint: '`split("\\\\s+")` qilib, har bir element uzunligini `engUzun.length()` bilan solishtiring.',
       solutionCode: `import java.util.*;
@@ -232,7 +361,7 @@ public class Main {
       id: 4,
       level: 'Mantiqiy',
       title: 'Ikki so‘z anagrammami?',
-      description: 'Ikki so‘z beriladi (masalan, `"tola"` va `"lota"`). Agar ular bir xil harflardan tuzilgan bo‘lsa `"Ha"`, aks holda `"Yo\'q"` chiqaring.',
+      description: "Ikki bo‘sh joysiz ASCII lotin so‘zi beriladi. Harf registrini hisobga olmang. Har bir harf ikkala so‘zda ham bir xil marta uchrasa `Ha`, aks holda `Yo'q` chiqaring.",
       samples: [
         { input: 'tola\nlota', output: 'Ha' },
         { input: 'salom\nkalom', output: "Yo'q" },
@@ -243,8 +372,8 @@ public class Main {
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        char[] a = sc.next().toLowerCase().toCharArray();
-        char[] b = sc.next().toLowerCase().toCharArray();
+        char[] a = sc.next().toLowerCase(Locale.ROOT).toCharArray();
+        char[] b = sc.next().toLowerCase(Locale.ROOT).toCharArray();
         Arrays.sort(a);
         Arrays.sort(b);
         System.out.println(Arrays.equals(a, b) ? "Ha" : "Yo'q");
@@ -258,7 +387,7 @@ public class Main {
       id: 5,
       level: 'Olimpiada/Bonus',
       title: 'Ketma-ket takrorlangan harflarni siqish',
-      description: 'Berilgan satrda yonma-yon takrorlangan bir xil harflarni bittaga keltiring (`"aaabbc"` → `"abc"`).',
+      description: "Bitta qatorda 1–100 ta ASCII lotin harfi beriladi. Yonma-yon kelgan bir xil harflar guruhidan bittasini qoldiring. Katta va kichik harflar farqli hisoblanadi.",
       samples: [{ input: 'aaabbcca', output: 'abca' }],
       hint: '`StringBuilder` ochib, birinchi harfni qo‘shing, keyin `i = 1` dan boshlab `s.charAt(i) != s.charAt(i - 1)` bo‘lsa qo‘shing.',
       solutionCode: `import java.util.*;

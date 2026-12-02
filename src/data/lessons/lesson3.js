@@ -1,5 +1,120 @@
 const lesson3 = {
   id: 3,
+  supplement: {
+    goal: "String metodlari yordamida satrning uzunligini, belgisini va bo‘lagini topish.",
+    outcomes: [
+      "Satrning uzunligi va bo‘lagini topadi",
+      "metod natijasini yangi qiymatga saqlaydi"
+    ],
+    sections: [
+      {
+        title: "String, uzunlik va indeks",
+        paragraphs: [
+          "`String s = \"FAN-08\";` yozuvida `s` satr o‘zgaruvchisidir. `s.length()` bu misolda 6, so‘nggi indeks 5. `s.charAt(5)` oxirgi `'8'` belgisini beradi.",
+          "`charAt(s.length())` yozilsa 6-indeks so‘raladi va dastur to‘xtaydi. Bu darsdagi shifrlarda har bir belgi bitta UTF-16 kod birligidan iborat."
+        ]
+      },
+      {
+        title: "Ajratgich va satr bo‘lagi",
+        paragraphs: [
+          "`s.indexOf('-')` birinchi defisning indeksini, defis yo‘q bo‘lsa −1 ni beradi. `substring(a, b)` a dan boshlaydi, b ning o‘zini olmaydi. `substring(a)` a dan satr oxirigacha oladi.",
+          "`FAN-08` da defis 3-indeksda. `substring(0, 3)` → FAN, `substring(4)` → 08. Defis talab qilinmagan vazifada −1 ni tekshirmay `substring` ga uzatmang."
+        ]
+      },
+      {
+        title: "Natijani saqlash va birlashtirish",
+        paragraphs: [
+          "`String` o‘zgarmas. `s.toUpperCase()` natijasini o‘zgaruvchiga yozish kerak. Bo‘lim nomlarini yig‘ishda `StringBuilder` ichiga `append` bilan matn qo‘shing. Ajratgichni birinchi bo‘limdan keyingi bo‘limlar oldidan yozsangiz, oxirida ortiqcha vergul qolmaydi."
+        ]
+      },
+      {
+        title: "Oxirini tekshirish va satrni teskari yozish",
+        paragraphs: [
+          "`.endsWith(\".uz\")` satr oxiri aynan shu ko‘rinishda tugaganini tekshiradi. `contains(\"@\")` satr ichida `@` mavjudligini tekshiradi. Talablar birga bajarilishi kerak bo‘lsa, ifodalarni `&&` bilan bog‘lang. Ikki ruxsat etilgan tugashdan kamida bittasi kerak bo‘lsa, ularni qavs ichida `||` bilan bog‘lang.",
+          "`replace(\" \", \"\")` oddiy bo‘sh joylarni olib tashlagan yangi satr qaytaradi. `StringBuilder`ga shu natijani berib, `reverse()` bilan ketma-ketlikni aylantirib ko‘ring. Masalan `A B C` yozuvi avval `ABC`, so‘ng `CBA` bo‘ladi."
+        ]
+      },
+    ],
+    examples: [
+      {
+        title: "Kutubxona shifrini o‘qish",
+        code: "public class Main {\n    public static void main(String[] args) {\n        String shifr = \"KIT-27\";\n        System.out.println(shifr.length());\n        System.out.println(shifr.charAt(4));\n        System.out.println(shifr.substring(0, 3));\n    }\n}",
+        output: "6\n2\nKIT",
+        steps: [
+          "Dastur `KIT-27` satridan boshlaydi. Satr 6 ta belgidan iborat, birinchi chiqish 6.",
+          "Indekslar 0 dan boshlanadi. 4-indeksdagi `2` ikkinchi qatorda chiqadi.",
+          "`substring(0, 3)` K, I va T ni oladi. Oxirgi chiqish `KIT`."
+        ]
+      },
+      {
+        title: "Defisdan bo‘lak olish",
+        input: "FAN-08",
+        code: "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        int chegara = s.indexOf('-');\n        System.out.println(s.substring(0, chegara));\n        System.out.println(s.substring(chegara + 1));\n    }\n}",
+        output: "FAN\n08",
+        steps: [
+          "`next()` `FAN-08` yozuvini o‘qiydi. `indexOf('-')` 3 ni topadi.",
+          "Birinchi bo‘lak 0 dan defisgacha boradi va `FAN` chiqadi.",
+          "`chegara + 1` qiymati 4, ikkinchi bo‘lak `08`. U satr bo‘lib qolgani uchun boshidagi nol saqlanadi."
+        ]
+      }
+    ],
+    practice: [
+      {
+        level: "Boshlang‘ich",
+        title: "Uzunlik va oxirgi belgi",
+        text: "Bo‘sh bo‘lmagan shifrning uzunligi va oxirgi belgisini ikki qatorda chiqaring.",
+        constraints: "1–30 ta ASCII lotin harfi, raqam yoki defis. Bo‘sh joy yo‘q.",
+        samples: [
+          {
+            input: "FAN-08",
+            output: "6\n8"
+          },
+          {
+            input: "A",
+            output: "1\nA"
+          }
+        ]
+      },
+      {
+        level: "O‘rta",
+        title: "Shifrni ikki qismga ajratish",
+        text: "Bitta defisli shifrni defisdan oldin va keyin ikkita qatorga ajrating.",
+        constraints: "Bitta defis va uning har ikki tomonida 1–12 ta ASCII lotin harfi yoki raqam. Bo‘sh joy yo‘q.",
+        samples: [
+          {
+            input: "BIO-31",
+            output: "BIO\n31"
+          },
+          {
+            input: "A-001",
+            output: "A\n001"
+          }
+        ]
+      },
+      {
+        level: "Murakkab",
+        title: "Bo‘limlar ro‘yxati",
+        text: "Uchta shifr berilgan. Faqat defisgacha bo‘lgan bo‘limlarni vergul bilan ulang.",
+        constraints: "Bitta qatorda bo‘sh joy bilan ajratilgan 3 ta shifr. Har bir qism 1–12 ta ASCII lotin harfi yoki raqam; har shifrda bitta defis. Chiqishda vergul yonida bo‘sh joy yo‘q.",
+        samples: [
+          {
+            input: "FAN-08 BIO-31 KIT-27",
+            output: "FAN,BIO,KIT"
+          },
+          {
+            input: "A-1 B-2 A-3",
+            output: "A,B,A"
+          }
+        ]
+      }
+    ],
+    recap: "`length()` o‘lchamni, `charAt(i)` elementni beradi. `substring` ning yuqori chegarasi olinmaydi.",
+    questions: [
+      "charAt(length()) nimaga xato?",
+      "toUpperCase natijasi saqlanmasa, eski satr o‘zgaradimi?"
+    ],
+    readiness: "Indeks va uzunlikni farqlash, bo‘lak chegarasini aniqlash va o‘zgarmas satr bilan ishlash."
+  },
   module_index: 1,
   module_title: '1-modul: Belgilar va Satrlar',
   title: 'Satrlar bilan ishlash (String, length, charAt, toCharArray)',
@@ -47,11 +162,11 @@ const lesson3 = {
           type: 'box',
           variant: 'ex',
           title: '🧠 Xotirada (RAM) String Pool qanday ishlaydi?',
-          text: 'Java xotirani tejash uchun <b>String Pool</b> (satrlar hovuzi) deb nomlangan maxsus hudud yaratadi. Agar siz `String a = "Salom";` va `String b = "Salom";` deb yozsangiz, Java xotirada bitta `"Salom"` yaratadi va `a` ham, `b` ham o‘sha bitta manzilga ishora qiladi. Ammo `String c = new String("Salom");` desangiz, u Pool tashqarisida <b>yangi manzil</b> ochadi! Shu sababli `==` faqat manzilni solishtiradi, `equals()` esa ichidagi harflarni (qiymatni) solishtiradi.',
+          text: "Bir xil satr literallari bitta internlangan obyektni bildiradi. Masalan, `String a = \"Salom\";` va `String b = \"Salom\";`. `new String(\"Salom\")` yangi obyekt yaratadi. `==` obyektning aynan bir xil ekanini, `equals()` matnlarning tengligini tekshiradi. Matnni solishtirish uchun `equals()` ishlating.",
         },
         {
           type: 'p',
-          text: '<b>Nima uchun Immutability (o‘zgarmaslik) kerak?</b> 1) String Pool xavfsiz ishlashi uchun (`a` ni o‘zgartirsangiz `b` buzilib qolmasligi uchun); 2) Parollar va fayl yo‘llari kabi muhim ma’lumotlar kutilmaganda o‘zgarib ketmasligi uchun.',
+          text: "O‘zgarmaslik sababli ikkita o‘zgaruvchi bir `String` obyektiga qarasa ham, ulardan biriga yangi qiymat berish boshqa o‘zgaruvchining satrini o‘zgartirmaydi.",
         },
       ],
     },
@@ -63,7 +178,7 @@ const lesson3 = {
           type: 'table',
           headers: ['Metod', 'Vazifasi', 'Misol va natija'],
           rows: [
-            ['`length()`', 'satr uzunligini qaytaradi', '`"Java".length()` → `4`'],
+            ['`length()`', "`char` kod birliklari sonini qaytaradi; bu darsdagi ASCII misollarda u belgilar soniga teng", '`"Java".length()` → `4`'],
             ['`charAt(i)`', 'i-o‘rindagi belgini qaytaradi', '`"Java".charAt(0)` → `\'J\'`'],
             ['`substring(a, b)`', 'a dan b gacha (b kirmaydi) qismini qaytaradi', '`"Salom".substring(1, 3)` → `"al"`'],
             ['`indexOf(str)`', 'qism-satr birinchi uchragan indeksni qaytaradi (-1 topilmasa)', '`"salom".indexOf("lo")` → `2`'],
@@ -92,7 +207,7 @@ const lesson3 = {
       blocks: [
         {
           type: 'p',
-          text: 'Agar sikl ichida `s += "a"` deb 10 000 marta matn qo‘shsangiz, String o‘zgarmas bo‘lgani uchun xotirada 10 000 ta keraksiz nusxa yaratiladi! Buning o‘rniga Java’da o‘zgaruvchan `StringBuilder` sinfi bor: `append()` (qo‘shish), `insert()` (o‘rtaga qo‘yish), `delete()` (o‘chirish), `reverse()` (teskari qilish) metodlari bilan bir zumda ishlaydi.',
+          text: "Sikl ichida `s += \"a\"` o‘sgan satrni qayta-qayta birlashtiradi va katta matnda ortiqcha ishlashga sabab bo‘lishi mumkin. `StringBuilder` tarkibini `append()`, `insert()`, `delete()` yoki `reverse()` orqali o‘zgartiradi. Yakuniy `String`ni `toString()` bilan oling.",
         },
       ],
     },
@@ -185,7 +300,7 @@ Teskari: !oynuD ,molaS`,
     {
       title: '2. Satrlarni == bilan solishtirish',
       wrongCode: `if (parol == "12345") { ... }`,
-      rightCode: `if (parol.equals("12345")) { ... }`,
+      rightCode: "if (\"12345\".equals(parol)) {\n    // Satrlar mazmunan teng bo‘lgandagi amal.\n}",
       explanation: '`==` xotiradagi manzilni, `equals()` esa satr ichidagi harflarni solishtiradi.',
     },
   ],
@@ -210,7 +325,7 @@ Teskari: !oynuD ,molaS`,
       id: 1,
       level: 'Boshlang‘ich',
       title: 'Uzunlik, birinchi va oxirgi harf',
-      description: 'Kiritilgan so‘zning uzunligini, birinchi va oxirgi harfini chiqaring.',
+      description: "Kamida bitta ASCII lotin harfidan iborat so‘z beriladi. Uzunligini, birinchi va oxirgi harfini namuna shaklida chiqaring.",
       samples: [{ input: 'Toshkent', output: 'Uzunlik: 8\nBirinchi: T\nOxirgi: t' }],
       hint: '`soz.charAt(0)` va `soz.charAt(soz.length() - 1)` ishlating.',
       solutionCode: `import java.util.*;
@@ -232,7 +347,7 @@ public class Main {
       id: 2,
       level: 'O‘rta',
       title: 'Email manzilini tekshirish',
-      description: 'Kiritilgan emailda `"@"` belgisi borligini va `".uz"` yoki `".com"` bilan tugashini tekshiring (`To\'g\'ri` / `Noto\'g\'ri`).',
+      description: "Bitta yozuvda `@` borligini va yozuv `.uz` yoki `.com` bilan tugashini tekshiring. Ikkala shart bajarilsa `To'g'ri`, aks holda `Noto'g'ri` chiqaring. Bu soddalashtirilgan tekshiruv email haqiqiyligini tasdiqlamaydi.",
       samples: [
         { input: 'ali@mail.uz', output: "To'g'ri" },
         { input: 'alimail.ru', output: "Noto'g'ri" },
@@ -259,7 +374,7 @@ public class Main {
       id: 3,
       level: 'Amaliy',
       title: 'Ism va familiyani ajratish',
-      description: 'To‘liq ism beriladi (masalan, `"Ali Valiyev"`). `indexOf(" ")` va `substring()` yordamida Ism va Familiyani alohida qatorlarda chiqaring.',
+      description: "Bitta qatorda aynan ikki ASCII lotin so‘zi, ism va familiya, bitta bo‘sh joy bilan ajratilgan. `indexOf(\" \")` va `substring()` yordamida ularni namuna shaklida alohida qatorlarda chiqaring.",
       samples: [{ input: 'Ali Valiyev', output: 'Ism: Ali\nFamiliya: Valiyev' }],
       hint: '`int idx = s.indexOf(" ");` toping, so‘ng `s.substring(0, idx)` va `s.substring(idx + 1)` oling.',
       solutionCode: `import java.util.*;
@@ -281,8 +396,17 @@ public class Main {
       id: 4,
       level: 'Mantiqiy',
       title: 'Satrning ikki yarmini almashtirish',
-      description: 'Berilgan satrni o‘rtasidan ikkiga bo‘lib, ikkinchi yarmini birinchi yarmi oldiga qo‘ying (`"salomdunyo"` → `"dunyosalom"`).',
-      samples: [{ input: 'salomdunyo', output: 'dunyosalom' }],
+      description: "Bitta ASCII satr beriladi. Uni `length() / 2` indeksidan ikkiga bo‘ling va ikkinchi bo‘lakni birinchisidan oldin yozing. Toq uzunlikda o‘rtadagi belgi ikkinchi bo‘lakka kiradi.",
+      samples: [
+        {
+          input: "salomdunyo",
+          output: "dunyosalom"
+        },
+        {
+          input: "ABCDE",
+          output: "CDEAB"
+        }
+      ],
       hint: '`int mid = s.length() / 2; s.substring(mid) + s.substring(0, mid)`.',
       solutionCode: `import java.util.*;
 
@@ -302,8 +426,17 @@ public class Main {
       id: 5,
       level: 'Olimpiada/Bonus',
       title: 'StringBuilder bilan satrni tahrirlash',
-      description: 'Gap kiritiladi. Barcha bo‘sh joylarni olib tashlab, har bir so‘z o‘rniga teskari tartibda (butun satrni emas, `StringBuilder` yordamida) emas, balki bo‘sh joysiz teskari ko‘rinishini chiqaring.',
-      samples: [{ input: 'Java zo r', output: 'rozavaJ' }],
+      description: "Bitta qatorda ASCII lotin harflari va oddiy bo‘sh joylardan iborat gap beriladi. Barcha bo‘sh joylarni olib tashlang. Qolgan satrni to‘liq teskari tartibda chiqaring; harflar registrini saqlang.",
+      samples: [
+        {
+          input: "Java zo r",
+          output: "rozavaJ"
+        },
+        {
+          input: "A B C",
+          output: "CBA"
+        }
+      ],
       hint: '`s.replace(" ", "")` qilib, `new StringBuilder(...).reverse()` chaqiring.',
       solutionCode: `import java.util.*;
 

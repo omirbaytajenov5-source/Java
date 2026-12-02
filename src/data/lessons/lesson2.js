@@ -1,5 +1,119 @@
 const lesson2 = {
   id: 2,
+  supplement: {
+    goal: "Belgilar orasidan raqamlarni ajratish va ularning qiymatini hisoblash.",
+    outcomes: [
+      "Belgi qiymatlarini sanaydi va ikki indeks yordamida palindromni tekshiradi"
+    ],
+    sections: [
+      {
+        title: "Belgini turiga qarab ajratish",
+        paragraphs: [
+          "`char[]` massivini yorliqdagi belgilar qatori deb tasavvur qiling. `for (char c : a)` har qadamda keyingi belgini `c` ga beradi. Raqam kodi bilan hisoblashdan oldin `c >= '0' && c <= '9'` shartini tekshiring.",
+          "`A4B0` da A va B o‘tib ketadi. `'4' - '0'` qiymati 4, `'0' - '0'` qiymati 0. Hisoblagich 2, yig‘uvchi 4 bo‘ladi. `jami += c` yozilsa, qiymatlar o‘rniga 52 va 48 kodlari qo‘shiladi."
+        ]
+      },
+      {
+        title: "Harf registrini bir xil qilish",
+        paragraphs: [
+          "`Character.toLowerCase(c)` katta lotin harfini mos kichik harfga aylantiradi. Natijani alohida o‘zgaruvchiga saqlab, `a`, `e`, `i`, `o`, `u` bilan solishtiring. `MaktAb` da ikkala A bir xil ko‘rinishga kelib sanaladi."
+        ]
+      },
+      {
+        title: "So‘zni ikki chetdan solishtirish",
+        paragraphs: [
+          "Palindrom chapdan va o‘ngdan bir xil o‘qiladi. `chap = 0`, `ong = a.length - 1` deb boshlang. Teng juftlikdan so‘ng chap indeksni oshiring, o‘ng indeksni kamaytiring.",
+          "`kiyik` da k/k va i/i tekshiriladi. O‘rtadagi y o‘ziga mos. Birinchi nomos juftlik javobni belgilaydi. `ong = a.length` mavjud bo‘lmagan indeksdan boshlaydi."
+        ]
+      },
+      {
+        title: "Belgini qidirish va shartlarni alohida eslab qolish",
+        paragraphs: [
+          "Tanlangan harf necha marta borligini topishda har bir belgini `==` bilan shu harfga solishtiring. `A` bilan `a` ASCII’da turli belgilar. Ikki harf kodining masofasi kerak bo‘lsa, kichikdan kattani yoki kattadan kichikni ayirganingizdan qat’i nazar `Math.abs` ayirma modulini beradi. Teng harflarda masofa 0.",
+          "Bitta satr bir necha talabga javob berishini tekshirishda katta harf uchradimi, kichik harf uchradimi va raqam uchradimi degan uchta belgi saqlang. Biror talab bajarilganini bilsangiz, keyingi belgida o‘sha xotirani tozalab yubormang."
+        ]
+      },
+    ],
+    examples: [
+      {
+        title: "Yorliqdagi raqamlar soni va yig‘indisi",
+        code: "public class Main {\n    public static void main(String[] args) {\n        int soni = 0, jami = 0;\n        for (char c : \"A3B5\".toCharArray()) {\n            if (c >= '0' && c <= '9') {\n                soni++;\n                jami += c - '0';\n            }\n        }\n        System.out.println(soni + \" \" + jami);\n    }\n}",
+        output: "2 8",
+        steps: [
+          "Massiv `A3B5` yozuvidan tuziladi. Boshlang‘ich hisoblagich va yig‘indi 0.",
+          "A va B raqam shartiga mos kelmaydi. 3 ni ko‘rganda soni 1, jami 3, 5 ni ko‘rganda soni 2, jami 8 bo‘ladi.",
+          "Natijada bir qatorda `2 8` chiqadi."
+        ]
+      },
+      {
+        title: "Ikki tomondan tekshirish",
+        input: "kiyik",
+        code: "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        char[] a = sc.next().toCharArray();\n        int chap = 0, ong = a.length - 1;\n        while (chap < ong && a[chap] == a[ong]) {\n            chap++;\n            ong--;\n        }\n        System.out.println(chap >= ong ? \"Ha\" : \"Yo'q\");\n    }\n}",
+        output: "Ha",
+        steps: [
+          "Kirishdagi `kiyik` so‘zi belgilar massiviga aylanadi. Chegaralar 0 va 4.",
+          "Chap va o‘ng belgilar teng bo‘lgan ikki qadamdan keyin indekslar 2 da uchrashadi.",
+          "`chap >= ong` rost bo‘lgani uchun `Ha` chiqadi."
+        ]
+      }
+    ],
+    practice: [
+      {
+        level: "Boshlang‘ich",
+        title: "Raqamlar soni va yig‘indisi",
+        text: "Bitta yorliqdagi ASCII raqamlarini sanang, so‘ng qiymatlari yig‘indisini yozing.",
+        constraints: "1–50 ta ASCII lotin harfi yoki raqam, bo‘sh joysiz. Ikki sonni bitta bo‘sh joy bilan ajrating.",
+        samples: [
+          {
+            input: "B0C4",
+            output: "2 4"
+          },
+          {
+            input: "abc",
+            output: "0 0"
+          }
+        ]
+      },
+      {
+        level: "O‘rta",
+        title: "Unlilarni topish",
+        text: "Lotin harflari berilgan. Registrni hisobga olmasdan a, e, i, o, u harflarini sanang.",
+        constraints: "1–50 ta ASCII lotin harfi. Faqat a, e, i, o, u va ularning katta shakllari sanaladi.",
+        samples: [
+          {
+            input: "MaktAb",
+            output: "2"
+          },
+          {
+            input: "BCDf",
+            output: "0"
+          }
+        ]
+      },
+      {
+        level: "Murakkab",
+        title: "Palindromni aniqlash",
+        text: "Kichik lotin harflaridan tuzilgan so‘z palindrom bo‘lsa Ha, aks holda Yo'q chiqaring.",
+        constraints: "1–50 ta kichik ASCII lotin harfi. Chiqish aynan `Ha` yoki `Yo'q`.",
+        samples: [
+          {
+            input: "kitob",
+            output: "Yo'q"
+          },
+          {
+            input: "alla",
+            output: "Ha"
+          }
+        ]
+      }
+    ],
+    recap: "Raqamni avval tekshiring, keyin `'0'` ni ayiring. Palindrom ikki chetdan tekshiriladi.",
+    questions: [
+      "Nega raqam oralig‘ini oldin tekshiramiz?",
+      "Ikki indeks qachon uchrashadi?"
+    ],
+    readiness: "Hisoblagichni yig‘indidan farqlash, belgini tekshirib o‘girish va ikki indeksni uchrashtirish."
+  },
   module_index: 1,
   module_title: '1-modul: Belgilar va Satrlar',
   title: 'Amaliy mashg‘ulot: char, char[]',
@@ -59,7 +173,7 @@ const lesson2 = {
           type: 'box',
           variant: 'tip',
           title: '💡 Bu nima uchun ishlaydi?',
-          text: 'ASCII jadvalida `\'0\'`-`\'9\'` raqamlari <b>ketma-ket</b> kodlarga ega (`\'0\'=48`, `\'1\'=49`, ..., `\'5\'=53`, ..., `\'9\'=57`). Shu sababli har qanday raqam belgisidan `\'0\'` ning kodini ayirsak, aynan shu raqamning o‘zini olamiz: `\'5\' - \'0\' = 53 - 48 = 5`.',
+          text: "ASCII raqamlarining kodlari ketma-ket: `'0'` 48, `'5'` 53. Faqat `'0'`–`'9'` oralig‘i tekshirilgandan keyin `c - '0'` raqam qiymatini beradi. `Character.isDigit(c)` boshqa Unicode raqamlarini ham tanishi mumkin; ularga bu ayirishni umumlashtirmang.",
         },
       ],
     },
@@ -69,7 +183,7 @@ const lesson2 = {
       blocks: [
         {
           type: 'p',
-          text: '"alla", "kiyik", "aziza" kabi so‘zlar chapdan ham, o‘ngdan ham bir xil o‘qiladi — bular <b>palindrom</b> deyiladi. `char[]` massivida buni tekshirishning eng tez usuli: chapdan `i = 0` va o‘ngdan `j = m.length - 1` ko‘rsatkichlarini bir-biriga qarab yurgizib, `m[i] != m[j]` bo‘lsa darhol `false` deyishdir.',
+          text: "Palindrom ikki chetdan bir xil o‘qiladi, masalan `alla` yoki `kiyik`. Qo‘shimcha nusxa yaratmasdan indekslarni 0 va `length - 1` dan bir-biriga yaqinlashtiring. Birinchi nomos juftlikda tekshiruvni tugating.",
         },
       ],
     },
@@ -195,7 +309,7 @@ public class Main {
       id: 1,
       level: 'Boshlang‘ich',
       title: 'Katta harflarni kichikka aylantirish',
-      description: 'Kiritilgan satrning barcha katta harflarini arifmetika (`+ 32`) yordamida kichik harfga aylantirib chiqaring (tayyor `toLowerCase()` ishlatmasdan!).',
+      description: "Bitta satr beriladi. Faqat ASCII `A`–`Z` harflarini arifmetika (`+ 32`) bilan kichik harfga aylantiring. Qolgan belgilarni o‘zgartirmang.",
       samples: [{ input: 'SaLoM', output: 'salom' }],
       hint: '`char[] m = sc.nextLine().toCharArray();` qilib oling. Agar `m[i] >= \'A\' && m[i] <= \'Z\'` bo‘lsa, `m[i] = (char)(m[i] + 32);`.',
       solutionCode: `import java.util.*;
@@ -220,7 +334,7 @@ public class Main {
       id: 2,
       level: 'O‘rta',
       title: 'Belgi nechta marta uchrashgan?',
-      description: '1-qatorda so‘z, 2-qatorda bitta harf beriladi. So‘zda o‘sha harf nechta marta uchrashganini sanang.',
+      description: "Birinchi qatorda 1–50 ta ASCII lotin harfidan iborat so‘z, ikkinchi qatorda bitta ASCII lotin harfi beriladi. Katta-kichik harf farqlanadi. Mos kelgan belgilar sonini chiqaring.",
       samples: [{ input: 'informatika\ni', output: '2' }],
       hint: '`char[]` bo‘ylab `for` sikli bilan yurib, `c == qidirilgan` bo‘lsa `soni++` qiling.',
       solutionCode: `import java.util.*;
@@ -274,8 +388,17 @@ public class Main {
       id: 4,
       level: 'Mantiqiy',
       title: 'Ikkita harf orasidagi ASCII farqi',
-      description: 'Foydalanuvchi ikkita harf kiritadi. Ularning ASCII kodlari orasidagi musbat farqni (modulini) chiqaring.',
-      samples: [{ input: 'a d', output: '3' }],
+      description: "Bo‘sh joy bilan ajratilgan ikkita ASCII lotin harfi beriladi. Kodlar ayirmasining modulini chiqaring. Bir xil harflarda javob 0.",
+      samples: [
+        {
+          input: "a d",
+          output: "3"
+        },
+        {
+          input: "A A",
+          output: "0"
+        }
+      ],
       hint: '`Math.abs(c1 - c2)` ishlating.',
       solutionCode: `import java.util.*;
 
@@ -294,8 +417,8 @@ public class Main {
     {
       id: 5,
       level: 'Olimpiada/Bonus',
-      title: 'Parol kuchliligini tekshirish',
-      description: 'Kiritilgan parol (char[]) kamida 8 ta belgidan iborat, kamida 1 ta katta harf, 1 ta kichik harf va 1 ta raqam saqlasa `"Kuchli"`, aks holda `"Kuchsiz"` chiqaring.',
+      title: "Parol uchun to‘rtta shartni tekshirish",
+      description: "Bitta ASCII satr beriladi. Kamida 8 ta belgi, bitta katta harf, bitta kichik harf va bitta raqam bo‘lsa `Kuchli`, aks holda `Kuchsiz` chiqaring. Bu mashq faqat to‘rtta shartni tekshiradi; u haqiqiy hisob uchun parol xavfsizligini baholamaydi.",
       samples: [
         { input: 'Salom2025', output: 'Kuchli' },
         { input: 'salom123', output: 'Kuchsiz' },

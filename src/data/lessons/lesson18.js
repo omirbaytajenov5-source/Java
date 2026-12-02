@@ -1,5 +1,125 @@
 const lesson18 = {
   id: 18,
+  supplement: {
+    goal: "Bir masalada tuzilmalar vazifasini ajratib, ish va xotira o‘sishini baholash.",
+    outcomes: [
+      "Massiv va stekka alohida vazifa beradi",
+      "vaqt va xotira o‘sishini misolda baholaydi"
+    ],
+    sections: [
+      {
+        title: "Massiv va stekka vazifa berish",
+        paragraphs: [
+          "Massiv barcha ballarni tartib bilan saqlaydi. `Deque<Integer>` ga ayrim ballarning indeksi qo‘yilishi mumkin. Qiymatni qayta olishda indeks bilan massivga murojaat qilinadi. Jurnalda ballning o‘zi va oxirgi o‘zgargan qator raqami turli ma’lumot."
+        ]
+      },
+      {
+        title: "Amallar soni qanday o‘sadi?",
+        paragraphs: [
+          "`n` bu elementlar soni. Har elementni bir marta ko‘rish n qadam, o‘sish tartibi O(n). Ikki ketma-ket n qadamli sikl 2n qadam qiladi, o‘sish baribir O(n). Ichma-ich siklda tashqi qadamlar ichki ishni takrorlaydi.",
+          "Faqat `i < j` bo‘lgan juftlarni olishda `i` dan keyingi indekslarni ko‘rasiz. Uchta elementda (0,1), (0,2), (1,2) juftlari bor. O‘sish O(n²), natija esa aniq juftlar soni."
+        ]
+      },
+      {
+        title: "Xotira va teskari tartib",
+        paragraphs: [
+          "Chegaraga mos indeksni `push` bilan stekka qo‘ysangiz, `pop` oxirgi topilganidan boshlaydi. Hammasi mos kelsa stek n ta o‘rin egallaydi. Bo‘sh stekdan `pop` qilmang. Indekslar sonini sanash bilan ularning qiymatini chiqarish ikki boshqa vazifa."
+        ]
+      },
+      {
+        title: "Ikki maksimum va ikki ro‘yxat kesishmasi",
+        paragraphs: [
+          "Eng katta ikkita elementni saqlash uchun yangi qiymat birinchi maksimumdan katta bo‘lsa, eski maksimum ikkinchiga o‘tadi. Qolgan qiymatlarni ikkinchi o‘rin bilan solishtiring. Masalan 9, 2, 9 da ikki o‘ringa ham 9 tushishi mumkin.",
+          "Ikki saralangan ro‘yxatda har birining joriy qiymatini solishtiring. Teng bo‘lsa umumiy qiymat topildi va ikkala indeks siljiydi. Farqli bo‘lsa kichik qiymat turgan indeks siljiydi. Har indeks faqat oldinga yurgani uchun jami vaqt O(n + m)."
+        ]
+      },
+      {
+        title: "Yarimga bo‘lishni sanash",
+        paragraphs: [
+          "Butun bo‘lishda 10 → 5 → 2 → 1 bo‘lishi uchun uch qadam kerak. Boshlang‘ich qiymat 1 bo‘lsa, birorta bo‘lish bajarilmaydi. Bu sinov oraliq hajmi qanday qisqarishini ko‘rsatadi; qidiruvdagi aniq qadamlar qaysi qiymat izlanishiga ham bog‘liq."
+        ]
+      },
+    ],
+    examples: [
+      {
+        title: "Ballarni tekshirish va indekslarni saqlash",
+        code: "public class Main {\n    public static void main(String[] args) {\n        int[] a = {5, 2, 8, 4};\n        java.util.Deque<Integer> indekslar = new java.util.ArrayDeque<>();\n        int qadam = 0;\n        for (int i = 0; i < a.length; i++) {\n            qadam++;\n            if (a[i] >= 5) indekslar.push(i);\n        }\n        System.out.println(qadam);\n        System.out.println(indekslar.pop());\n    }\n}",
+        output: "4\n2",
+        steps: [
+          "Dastur 5, 2, 8, 4 ballarini birma-bir tekshiradi. To‘rt qadam bo‘ladi.",
+          "5 va 8 chegaraga mos. Ularning 0 va 2 indekslari stekka tushadi.",
+          "Birinchi qatorda 4 chiqadi. `pop()` dan olingan oxirgi indeks 2 ikkinchi qatorga chiqadi."
+        ]
+      },
+      {
+        title: "Tanlangan ballarni teskari tartibda olish",
+        input: "5\n3 8 6 4 9\n7",
+        code: "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n        int chegara = sc.nextInt();\n        java.util.Deque<Integer> indekslar = new java.util.ArrayDeque<>();\n        for (int i = 0; i < n; i++) {\n            if (a[i] >= chegara) indekslar.push(i);\n        }\n        java.util.StringJoiner javob = new java.util.StringJoiner(\" \");\n        while (!indekslar.isEmpty()) {\n            javob.add(Integer.toString(a[indekslar.pop()]));\n        }\n        System.out.println(javob);\n        System.out.println(n);\n    }\n}",
+        output: "9 8\n5",
+        steps: [
+          "Beshta ball va 7 chegara o‘qiladi. 8 va 9 ga tegishli indekslar stekka qo‘yiladi.",
+          "Avval 9, keyin 8 ning indeksi chiqadi; indeks orqali qiymat olinadi. Birinchi qator `9 8`.",
+          "Ikkinchi qatorda tekshirilgan ballar soni 5. Bu chiqishda saralash amali yo‘q."
+        ]
+      }
+    ],
+    practice: [
+      {
+        level: "Boshlang‘ich",
+        title: "Bitta yurish qadamlari",
+        text: "n va n ta son berilgan. Har elementni bir marta tekshirgan algoritmning qadamlar sonini yozing.",
+        constraints: "0 ≤ n ≤ 100, keyin n ta butun son (−1000…1000). Har element bitta qadam.",
+        samples: [
+          {
+            input: "4 5 2 8 4",
+            output: "4"
+          },
+          {
+            input: "0",
+            output: "0"
+          }
+        ]
+      },
+      {
+        level: "O‘rta",
+        title: "Tanlangan qiymatlar teskari tartibda",
+        text: "n ta son va chegara berilgan. Chegaradan kam bo‘lmagan qiymatlarni teskari uchrashish tartibida chiqaring.",
+        constraints: "1 ≤ n ≤ 100, butun qiymatlar va chegara −1000…1000. Mos qiymatlarni bo‘sh joy bilan ajrating; mos kelmasa `-1` yozing.",
+        samples: [
+          {
+            input: "4 5 2 8 4 5",
+            output: "8 5"
+          },
+          {
+            input: "3 2 4 6 7",
+            output: "-1"
+          }
+        ]
+      },
+      {
+        level: "Murakkab",
+        title: "Indeks juftlarini sanash",
+        text: "n ta elementning i < j shartli indeks juftlarini ichma-ich siklda sanang.",
+        constraints: "Kirish faqat n (0–100). Har bir 0 ≤ i < j < n juftini bir marta hisoblang.",
+        samples: [
+          {
+            input: "4",
+            output: "6"
+          },
+          {
+            input: "1",
+            output: "0"
+          }
+        ]
+      }
+    ],
+    recap: "n ni belgilang. Ish uchun amallar, xotira uchun saqlanadigan elementlarni sanang.",
+    questions: [
+      "Ketma-ket ikkita n qadamli sikl qanday o‘sadi?",
+      "Stek eng yomon holatda nechta indeks saqlaydi?"
+    ],
+    readiness: "n ni aniqlash, tuzilmalarni vazifaga mos tanlash, bitta va ichma-ich siklning o‘sishini ajratish."
+  },
   module_index: 5,
   module_title: '5-modul: Qidirish, Saralash va Big O',
   title: 'Aralash ma’lumotlar tuzilmasi. Algoritm samaradorligi (Big O)',
@@ -47,17 +167,17 @@ const lesson18 = {
           type: 'box',
           variant: 'def',
           title: '📘 Ta’rif',
-          text: '<b>Big O yozuvi (Katta O)</b> — algoritmning ma’lumotlar hajmi (`n`) ortishi bilan ishlash vaqti (amallar soni) qanday o‘sishini ko‘rsatuvchi matematik yozuv.',
+          text: "<b>Big O</b> kirish hajmi oshganda ish miqdori qanday o‘sishini yuqoridan chegaralaydi. Bu yozuv sekund yoki aynan nechta amal bajarilishini bildirmaydi.",
         },
         {
           type: 'table',
           headers: ['Yozuv', 'Nomi', 'Misol algoritm', 'n = 1000 da taxminiy amallar'],
           rows: [
-            ['`O(1)`', 'Doimiy vaqt (eng tez)', 'Massiv elementiga indeks orqali murojaat (`m[3]`)', '1 qadam'],
+            ['`O(1)`', "Kirish hajmiga bog‘liq bo‘lmagan ish miqdori", 'Massiv elementiga indeks orqali murojaat (`m[3]`)', '1 qadam'],
             ['`O(log n)`', 'Logarifmik', 'Ikkilik qidiruv (Binary Search)', '~10 qadam'],
             ['`O(n)`', 'Chiziqli', 'Chiziqli qidiruv, bitta `for` sikli', '1 000 qadam'],
-            ['`O(n log n)`', 'Chiziqli-logarifmik', '`Arrays.sort()` (MergeSort / TimSort)', '~10 000 qadam'],
-            ['`O(n²)`', 'Kvadratik (sekin)', 'Bubble Sort, Insertion Sort, ichma-ich 2 ta sikl', '1 000 000 qadam'],
+            ['`O(n log n)`', 'Chiziqli-logarifmik', "Masalan, birlashtirish orqali saralash", "n=1000 uchun n × log₂(n) taxminan 10 000"],
+            ['`O(n²)`', "Kvadratik o‘sish", 'Bubble Sort, Insertion Sort, ichma-ich 2 ta sikl', '1 000 000 qadam'],
           ],
         },
         {
@@ -214,7 +334,7 @@ public class Main {
       id: 1,
       level: 'Boshlang‘ich',
       title: 'Amallar sonini hisoblash (O(n) vs O(n²))',
-      description: '`n` soni beriladi. Bitta sikl nechta amal (`n`) va ichma-ich ikki sikl nechta amal (`n * n`) bajarishini hisoblab chiqaring.',
+      description: "0 ≤ n ≤ 1000000000. Har yurishda bitta amal bajarilsa, n yurishli sikl va har biri n yurishli ichma-ich ikki sikl amallari sonini namuna shaklida chiqaring. Natijalarni `long` da saqlang.",
       samples: [{ input: '100', output: 'O(n): 100\nO(n^2): 10000' }],
       hint: 'Shunchaki `n` va `n * n` ni sikl yoki formula bilan hisoblang.',
       solutionCode: `import java.util.*;
@@ -235,7 +355,7 @@ public class Main {
       id: 2,
       level: 'O‘rta',
       title: 'Logarifmik qadamlar sonini topish',
-      description: '`n` soni beriladi (masalan, 10 000 000). Binary Search da `n` ni 1 gacha necha marta 2 ga bo‘lish kerakligini (`while (n > 1)`) hisoblang.',
+      description: "1 ≤ n ≤ 1000000000. Butun bo‘lish bilan n ni 2 ga bo‘lib boring va 1 ga yetguncha nechta bo‘lish bajarilganini chiqaring. Bu oraliq qisqarishini modellashtiradi; ikkilik qidiruvning aniq tekshiruvlari qidirilayotgan qiymatga ham bog‘liq.",
       samples: [{ input: '10000000', output: '23' }],
       hint: '`int steps = 0; while (n > 1) { n /= 2; steps++; }`',
       solutionCode: `import java.util.*;
@@ -257,8 +377,17 @@ public class Main {
       id: 3,
       level: 'Amaliy',
       title: 'Aralash tuzilma: Massiv + Stack bilan juft sonlarni teskari chiqarish',
-      description: '`n` ta son massivga kiritiladi. Faqat juft sonlarni `Stack` ga qo‘shib, teskari tartibda chiqaring.',
-      samples: [{ input: '6\n1 2 3 4 5 6', output: '6 4 2' }],
+      description: "0 ≤ n ≤ 100; keyin n ta butun son. Faqat juft sonlarni stekka qo‘yib, ular uchragan tartibga teskari chiqaring. Juft son bo‘lmasa, bo‘sh qator yozing.",
+      samples: [
+        {
+          input: "6\n1 2 3 4 5 6",
+          output: "6 4 2"
+        },
+        {
+          input: "3\n1 -3 5",
+          output: ""
+        }
+      ],
       hint: '`if (x % 2 == 0) st.push(x);`',
       solutionCode: `import java.util.*;
 
@@ -271,7 +400,9 @@ public class Main {
             int x = sc.nextInt();
             if (x % 2 == 0) st.push(x);
         }
-        while (!st.isEmpty()) System.out.print(st.pop() + " ");
+        StringJoiner javob = new StringJoiner(" ");
+        while (!st.isEmpty()) javob.add(Integer.toString(st.pop()));
+        System.out.println(javob);
     }
 }`,
       solutionExplanation: 'Vaqt murakkabligi O(n), xotira murakkabligi O(n).',
@@ -282,8 +413,17 @@ public class Main {
       id: 4,
       level: 'Mantiqiy',
       title: 'O(n) tezlikda ikkita eng katta sonni topish',
-      description: '`n` (`n >= 2`) ta son beriladi. Massivni saralamasdan (`O(n log n)` qilmasdan), bitta `for` sikli (`O(n)`) yordamida eng katta ikkita sonni toping.',
-      samples: [{ input: '5\n10 45 23 89 67', output: '1-katta: 89\n2-katta: 67' }],
+      description: "2 ≤ n ≤ 100; keyin n ta butun son. Saralamasdan eng katta ikkita elementni chiqaring. Ular teng bo‘lishi mumkin, agar qiymat ikki marta uchragan bo‘lsa.",
+      samples: [
+        {
+          input: "5\n10 45 23 89 67",
+          output: "1-katta: 89\n2-katta: 67"
+        },
+        {
+          input: "3\n9 2 9",
+          output: "1-katta: 9\n2-katta: 9"
+        }
+      ],
       hint: '`max1` va `max2` o‘zgaruvchilarini `Integer.MIN_VALUE` qilib oling.',
       solutionCode: `import java.util.*;
 
@@ -308,8 +448,8 @@ public class Main {
     {
       id: 5,
       level: 'Olimpiada/Bonus',
-      title: 'Ikki massiv kesishmasini O(n) da topish (2 ko‘rsatkich)',
-      description: 'Ikkita saralangan massiv (`n` va `m` ta element) beriladi. Ularning ikkalasida ham bor umumiy sonlarni `O(n + m)` tezlikda (ichma-ich siklsiz!) chiqaring.',
+      title: "Ikki massiv kesishmasi (ikki indeks, O(n + m))",
+      description: "0 ≤ n, m ≤ 100. Avval n va qat’iy o‘suvchi n ta son, so‘ng m va qat’iy o‘suvchi m ta son beriladi. Ikkala massivda ham bor qiymatlarni bo‘sh joy bilan ajratib yozing. Mos qiymat yo‘q bo‘lsa, bo‘sh natija. Ikki indeksdan foydalaning.",
       samples: [{ input: '4\n1 3 5 7\n4\n2 3 5 8', output: '3 5' }],
       hint: '`i = 0, j = 0` ko‘rsatkichlaridan foydalaning: `if (a[i] == b[j])` chop etib ikkalasini oshiring; `a[i] < b[j]` bo‘lsa `i++`, aks holda `j++`.',
       solutionCode: `import java.util.*;
@@ -338,7 +478,7 @@ public class Main {
   ],
   quiz: [
     {
-      question: 'Quyidagi Big O darajalaridan qaysi biri eng tez ishlaydi?',
+      question: "Quyidagi Big O darajalaridan qaysi biri kirish hajmiga bog‘liq holda o‘smaydi?",
       options: ['O(n²)', 'O(n)', 'O(log n)', 'O(1)'],
       correctIndex: 3,
       explanation: 'O(1) — doimiy vaqt, hajmga bog‘liq emas.',
