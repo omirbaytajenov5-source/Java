@@ -214,3 +214,93 @@ export function LessonTheory({ lesson }) {
     </section>
   );
 }
+
+const codeStyle = 'min-w-0 overflow-x-auto rounded-xl bg-slate-950 p-3 text-sm text-slate-100';
+const cardStyle = 'min-w-0 space-y-3 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5';
+
+export function LessonReference({ lesson }) {
+  return (
+    <>
+      <section aria-labelledby="reference-examples" className="space-y-3">
+        <h2 id="reference-examples" className="text-xl font-bold">To‘liq Java kodlari va qatorma-qator tahlil</h2>
+        {lesson.codeExamples.map(({ title, code, output, lineByLine }) => (
+          <div key={title} className={cardStyle}>
+            <h3 className="font-bold">{title}</h3>
+            <pre className={codeStyle}><code>{code}</code></pre>
+            {output !== undefined && (
+              <div>
+                <h4 className="text-sm font-bold">Konsol natijasi</h4>
+                <pre className="mt-1 whitespace-pre-wrap break-words rounded-lg bg-slate-100 p-3 text-sm">
+                  {output === '' ? '(bo‘sh qator)' : output}
+                </pre>
+              </div>
+            )}
+            {lineByLine?.length > 0 && (
+              <div className="space-y-2">
+                <h4 className="text-sm font-bold">Kod qanday ishlaydi?</h4>
+                <ul className="list-disc space-y-1 pl-5 text-sm">
+                  {lineByLine.map((line, index) => <li key={index}><RichText text={line} /></li>)}
+                </ul>
+              </div>
+            )}
+          </div>
+        ))}
+      </section>
+
+      <section aria-labelledby="reference-mistakes" className="space-y-3">
+        <h2 id="reference-mistakes" className="text-xl font-bold">Ko‘p uchraydigan xatolar</h2>
+        {lesson.commonMistakes.map(({ title, wrongCode, rightCode, explanation }) => (
+          <div key={title} className={cardStyle}>
+            <h3 className="font-bold">{title}</h3>
+            <div className="grid min-w-0 gap-3 md:grid-cols-2">
+              <div className="min-w-0">
+                <h4 className="mb-1 text-sm font-bold text-rose-800">Xato kod</h4>
+                <pre className={codeStyle}><code>{wrongCode}</code></pre>
+              </div>
+              <div className="min-w-0">
+                <h4 className="mb-1 text-sm font-bold text-emerald-800">To‘g‘ri kod</h4>
+                <pre className={codeStyle}><code>{rightCode}</code></pre>
+              </div>
+            </div>
+            <p className="text-sm"><RichText text={explanation} /></p>
+          </div>
+        ))}
+      </section>
+
+      <section aria-labelledby="reference-tasks" className="space-y-3">
+        <h2 id="reference-tasks" className="text-xl font-bold">5 pog‘onali amaliy dasturlash masalalari</h2>
+        {lesson.tasks.map((task) => (
+          <div key={task.id} className={cardStyle}>
+            <p className="text-sm font-semibold text-indigo-700">{task.id}-masala · {task.level} · Maksimal {task.maxScore} ball</p>
+            <h3 className="font-bold">{task.title}</h3>
+            <p className="whitespace-pre-line break-words text-sm"><RichText text={task.description} /></p>
+            {task.debugNote && (
+              <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-950">
+                <strong>Ataylab xato berilgan mashq.</strong> {task.debugNote}
+              </p>
+            )}
+            {task.samples?.map(({ input, output }, index) => (
+              <div key={index}>
+                <h4 className="mb-1 text-sm font-semibold">{index + 1}-namuna</h4>
+                <StudySample input={input?.trim() ? input : input ? '(faqat bo‘sh joy)' : '(bo‘sh)'}
+                  output={output === '' ? '(bo‘sh qator)' : output} outputLabel="Chiqish namunasi" />
+              </div>
+            ))}
+            {task.starterCode && (
+              <div>
+                <h4 className="mb-1 text-sm font-bold">Boshlang‘ich Java kodi</h4>
+                <pre className={codeStyle}><code>{task.starterCode}</code></pre>
+              </div>
+            )}
+            {task.hint && (
+              <details className="rounded-lg bg-indigo-50 p-3 text-sm">
+                <summary className="cursor-pointer font-semibold">Maslahat</summary>
+                <p className="mt-2"><RichText text={task.hint} /></p>
+              </details>
+            )}
+          </div>
+        ))}
+      </section>
+    </>
+  );
+}

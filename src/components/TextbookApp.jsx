@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import TextbookLogin from './TextbookLogin';
-import { LessonSupplement, LessonTheory, RichText } from './LessonReading';
+import { LessonReference, LessonSupplement, LessonTheory, RichText } from './LessonReading';
 import { LESSONS_META } from '../data/lessonsMeta';
 import { textbookConfigured, logoutUser, restoreSession } from '../lib/textbookAuth';
 
@@ -68,7 +68,7 @@ export default function TextbookApp() {
       {!isStudent ? (
         <p className="mx-auto max-w-7xl p-4">Darslikni ochish uchun o‘quvchi hisobi bilan kiring.</p>
       ) : (
-        <main className="mx-auto grid max-w-7xl gap-6 p-4 lg:grid-cols-[16rem_minmax(0,1fr)]">
+        <main className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-6 p-4 lg:grid-cols-[16rem_minmax(0,1fr)]">
           <nav aria-label="Dars mavzulari" className="self-start rounded-2xl border bg-white p-3">
             {topics.map((topic) => (
               <button key={topic.id} onClick={() => { setId(topic.id); setFailedId(null); }}
@@ -94,6 +94,7 @@ export default function TextbookApp() {
                 )}
                 {lesson.supplement && <LessonSupplement material={lesson.supplement} />}
                 <LessonTheory lesson={lesson} />
+                <LessonReference lesson={lesson} />
               </>
             ) : failedId === id ? <p role="alert">Mavzu yuklanmadi. Sahifani yangilab ko‘ring.</p>
               : <p role="status">Mavzu yuklanmoqda…</p>}
