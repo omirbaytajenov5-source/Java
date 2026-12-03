@@ -35,6 +35,8 @@ export function createTeacherHandler({ createClient, getConfig }) {
     const reviewOnly = getConfig('TEXTBOOK_REVIEW_ONLY') === 'true';
     const fixtureLoginPrefix = reviewOnly ? 'preview-review-' : fixturePrefix;
     const managedAccounts = getConfig('TEXTBOOK_TEACHER_MODE') === 'managed';
+    const fixtureWrites = managedAccounts && getConfig('TEXTBOOK_MANAGED_FIXTURE_WRITES') === 'true';
+    const restrictWrites = !managedAccounts || fixtureWrites;
     const deletionDisabled = getConfig('TEXTBOOK_DISABLE_DELETION') === 'true';
     const guardedDeletion = managedAccounts && !deletionDisabled && getConfig('TEXTBOOK_GUARDED_DELETION') === 'enabled';
     const expectedId = getConfig(managedAccounts ? 'TEXTBOOK_MANAGED_TEACHER_AUTH_ID' : 'TEXTBOOK_TEACHER_AUTH_ID') ?? '';
@@ -66,7 +68,7 @@ export function createTeacherHandler({ createClient, getConfig }) {
           caller.from('users').select(rowFields).eq('role','student').order('full_name'),
         ]);
         if (classes.error || students.error) return fail('Ro‘yxatni yuklab bo‘lmadi.', 502);
-        return json({ classes: classes.data, students: reviewOnly ? students.data.filter(student => student.username.startsWith(fixtureLoginPrefix)) : students.data, managedAccounts, deletionDisabled, reviewOnly });
+        return json({ classes: classes.data, students: reviewOnly ? students.data.filter(student => student.username.startsWith(fixtureLoginPrefix)) : students.data, managedAccounts, deletionDisabled, reviewOnly, fixtureWrites });
       }
       if (!['create','rename','password','delete_preview','delete'].includes(action)) {
         return fail('Noma’lum amal.', 400);
@@ -78,7 +80,7 @@ export function createTeacherHandler({ createClient, getConfig }) {
         const name = idOf(body.full_name);
         const login = idOf(body.username).toLowerCase();
         const classId = idOf(body.class_id);
-        if (!name || name.length > 160 || (!loginPattern.test(login) || !login.startsWith(fixtureLoginPrefix)) || !uuidPattern.test(classId) || !validPassword(body.password)) {
+        if (!name || name.length > 160 || (!loginPattern.test(login) || (restrictWrites && !login.startsWith(fixtureLoginPrefix))) || !uuidPattern.test(classId) || !validPassword(body.password)) {
           return fail('Ism, sinf, preview- bilan boshlanadigan login va 8–72 belgili parol kiriting.', 400);
         }
         const { data: klass, error: classError } = await caller.from('classes').select('id').eq('id',classId).maybeSingle();
@@ -123,10 +125,10 @@ export function createTeacherHandler({ createClient, getConfig }) {
       }
       if (!target) return fail('O‘quvchi profili topilmadi.', 404);
 
-      if (!target.auth_id || (!managedAccounts && !target.username.startsWith(fixtureLoginPrefix))) return fail('Preview faqat sinov hisoblarini o‘zgartiradi.',403);
+      if (!target.auth_id || (restrictWrites && !target.username.startsWith(fixtureLoginPrefix))) return fail('Preview faqat sinov hisoblarini o‘zgartiradi.',403);
       const { data: prior, error: priorError } = await admin.auth.admin.getUserById(target.auth_id);
       if (priorError || prior.user?.email?.toLowerCase() !== emailFor(target.username).toLowerCase() ||
-          (!managedAccounts && prior.user.app_metadata?.textbook_teacher_fixture !== true)) {
+          (restrictWrites && prior.user.app_metadata?.textbook_teacher_fixture !== true)) {
         return fail('Preview faqat panel yaratgan sinov hisoblarini o‘zgartiradi.',403);
       }
 
@@ -137,7 +139,7 @@ export function createTeacherHandler({ createClient, getConfig }) {
       }
       if (action === 'rename') {
         const login = idOf(body.username).toLowerCase();
-        if (!loginPattern.test(login) || (!managedAccounts && !login.startsWith(fixtureLoginPrefix))) return fail('Yangi login yaroqsiz.', 400);
+        if (!loginPattern.test(login) || (restrictWrites && !login.startsWith(fixtureLoginPrefix))) return fail('Yangi login yaroqsiz.', 400);
         if (login === target.username) return json({ok:true});
         const { data: duplicate, error: duplicateError } = await caller.from('users').select('id').eq('username',login).maybeSingle();
         if (duplicateError) return fail('Loginni tekshirib bo‘lmadi.', 502);

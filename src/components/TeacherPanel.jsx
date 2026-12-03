@@ -21,7 +21,7 @@ export default function TeacherPanel() {
   const selected = data?.students.find(row => row.id === selectedId);
 
   async function invoke(action, payload = {}) {
-    const { data: result, error } = await supabase.functions.invoke(import.meta.env.VITE_TEXTBOOK_ISOLATED_PANEL === 'true' ? 'textbook-teacher-review' : 'textbook-teacher', { body:{action,...payload} });
+    const { data: result, error } = await supabase.functions.invoke(import.meta.env.VITE_TEXTBOOK_MANAGED_PANEL === 'true' ? 'textbook-teacher-managed' : 'textbook-teacher-review', { body:{action,...payload} });
     if (error) {
       const details = await error.context?.json?.().catch(() => null);
       throw new Error(details?.error || 'O‘qituvchi xizmatidan javob olinmadi.');
@@ -58,6 +58,7 @@ export default function TeacherPanel() {
     <main className="mx-auto max-w-5xl space-y-4 p-4">
       <h1 className="text-2xl font-bold">O‘qituvchi paneli</h1>
       {!data?.managedAccounts && <p className="text-sm text-slate-700">Preview’da yozish amallari faqat panel yaratgan <code>preview-</code> hisoblarida ishlaydi.</p>}
+      {data?.fixtureWrites && <p role="status">Sinov rejimi. Faqat maxsus sinov hisoblarida o‘zgartirish mumkin.</p>}
       {message && <p role="status" className="rounded-lg bg-indigo-50 p-3">{message}</p>}
       {!data ? (!message && <p role="status">Ro‘yxat yuklanmoqda…</p>) : (
         <div className="grid min-w-0 gap-4 md:grid-cols-2">
@@ -68,7 +69,7 @@ export default function TeacherPanel() {
                 <summary className="cursor-pointer font-semibold">{c.name} · {data.students.filter(s=>s.class_id===c.id).length}</summary>
                 <ul className="mt-2 space-y-1">
                   {data.students.filter(s=>s.class_id===c.id).map(s=>(
-                    <li key={s.id}><button type="button" disabled={busy || (!data.managedAccounts && !s.username.startsWith('preview-'))} className="w-full rounded p-2 text-left hover:bg-indigo-50 disabled:text-slate-600"
+                    <li key={s.id}><button type="button" disabled={busy || ((!data.managedAccounts || data.fixtureWrites) && !s.username.startsWith('preview-'))} className="w-full rounded p-2 text-left hover:bg-indigo-50 disabled:text-slate-600"
                       onClick={()=>{setSelectedId(s.id);setLogin(s.username);setPassword('');setImpact(null);setConfirmLogin('');}}>
                       {s.full_name} <span className="text-slate-500">· {s.username}</span>
                     </button></li>

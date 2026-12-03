@@ -9,20 +9,22 @@ export default defineConfig({
       apply: 'build',
       config(config, { mode }) {
         const target = process.env.VERCEL_ENV;
-        if (target !== 'preview' ||
-            process.env.VERCEL_GIT_COMMIT_REF !== 'codex/teacher-preview') {
-          throw new Error('Dedicated teacher Preview branch required.');
+        const production = target === 'production';
+        const preview = target === 'preview' &&
+          process.env.VERCEL_GIT_COMMIT_REF === 'codex/teacher-preview';
+        if (!preview && !(production && process.env.TEXTBOOK_RELEASE_MANAGED_PANEL === 'true')) {
+          throw new Error('Teacher Preview or explicitly enabled Production build required.');
         }
         const env = { ...loadEnv(mode, config.root ?? process.cwd(), 'VITE_'), ...process.env };
-        const flag = env.VITE_TEXTBOOK_READ_ONLY;
+        const flag = production ? env.TEXTBOOK_RELEASE_READ_ONLY : env.VITE_TEXTBOOK_READ_ONLY;
         if (flag !== 'true') throw new Error('Read-only mode required.');
         const testRef = 'pkkjjxrxboainjxejaxa';
         const expectedUrl = 'https://' + testRef + '.supabase.co';
-        const url = env.VITE_SUPABASE_URL?.trim();
+        const url = (production ? env.TEXTBOOK_RELEASE_SUPABASE_URL : env.VITE_SUPABASE_URL)?.trim();
         if (url !== expectedUrl && url !== expectedUrl + '/') {
           throw new Error('The verified informatika8-test URL is required.');
         }
-        const key = env.VITE_SUPABASE_ANON_KEY?.trim() ?? '';
+        const key = (production ? env.TEXTBOOK_RELEASE_SUPABASE_PUBLIC_KEY : env.VITE_SUPABASE_ANON_KEY)?.trim() ?? '';
         if (!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)) {
           let claims;
           try {
@@ -39,7 +41,8 @@ export default defineConfig({
         return {
           define: {
             'import.meta.env.VITE_TEXTBOOK_READ_ONLY': JSON.stringify('true'),
-            'import.meta.env.VITE_TEXTBOOK_ISOLATED_PANEL': JSON.stringify('true'),
+            'import.meta.env.VITE_TEXTBOOK_MANAGED_PANEL': JSON.stringify(production || process.env.VITE_TEXTBOOK_MANAGED_PANEL === 'true' ? 'true' : 'false'),
+            'import.meta.env.VITE_TEXTBOOK_ISOLATED_PANEL': JSON.stringify(preview ? 'true' : 'false'),
             'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(expectedUrl),
             'import.meta.env.VITE_SUPABASE_ANON_KEY': JSON.stringify(key),
           },
