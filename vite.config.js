@@ -39,6 +39,7 @@ export default defineConfig({
         return {
           define: {
             'import.meta.env.VITE_TEXTBOOK_READ_ONLY': JSON.stringify('true'),
+            'import.meta.env.VITE_TEXTBOOK_ISOLATED_PANEL': JSON.stringify('true'),
             'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(expectedUrl),
             'import.meta.env.VITE_SUPABASE_ANON_KEY': JSON.stringify(key),
           },

@@ -3,7 +3,8 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 
 async function mount() {
-  const { default: App } = await (import.meta.env.VITE_TEXTBOOK_READ_ONLY === 'true'
+  const invite = import.meta.env.VITE_TEXTBOOK_ISOLATED_PANEL === 'true' && location.pathname === '/teacher-invite';
+  const { default: App } = await (invite ? import('./components/TeacherInvite.jsx') : import.meta.env.VITE_TEXTBOOK_READ_ONLY === 'true'
     ? import('./components/TextbookApp.jsx')
     : import('./App.jsx'));
 

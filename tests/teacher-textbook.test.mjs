@@ -52,7 +52,8 @@ test('deletion requires student role, exact typed login and empty related tables
   assert.ok(!deletionAllowed(target,'test-fixture',[{count:1},...empty.slice(1)]));
 });
 
-function fixture({ related=0, authId=student, fixtureAccount=true }={}) {
+function fixture({ related=0, authId=student, fixtureAccount=true, managed=false, duplicate=false, lostAuth=false, lostProfile=false, profileRejected=false, guarded=false, cleanupFails=false }={}) {
+  let currentEmail='preview-old@informatika8.local';
   const state = { target:{id:student,auth_id:authId,role:'student',username:'preview-old',full_name:'Fixture'}, calls:[] };
   const result = data => ({data,error:null});
   const call = (action, args) => state.calls.push([action,args]);
@@ -69,24 +70,28 @@ function fixture({ related=0, authId=student, fixtureAccount=true }={}) {
         order(){return Promise.resolve(result(table==='classes'?[{id:classId}]:[state.target]));},
         async single(){if(mode==='insert'){call('profile-insert',patch);return result(patch);} return result(null);},
         async maybeSingle(){
-          if(mode==='update'){call('profile-update',patch);return result({id:student});}
+          if(mode==='update'){call('profile-update',patch);if(profileRejected)return {error:{code:'23505'}};state.target.username=patch.username;if(lostProfile)throw Error('lost profile reply');return result({id:student});}
           if(mode==='delete'){call('profile-delete',null);return result({id:student});}
           if(table==='classes')return result({id:classId});
+          if(state.staged && fields.includes('auth_id'))return result(null);
           if(fields==='role')return result({role:'admin'});
-          if(fields==='id')return result(null);
+          if(fields==='id')return result(duplicate?{id:classId}:null);
           return result(state.target);
         },
       };
       return chain;
     },
   };
-  const admin={auth:{admin:{
+  const admin={
+    from(){const entry={select(){return entry;},eq(){return entry;},is(){return entry;},not(){return entry;},async maybeSingle(){return result({profile_id:student,auth_id:student,confirmation_login:'preview-old'});}};return entry;},
+    async rpc(){call('stage-delete',student);state.staged=true;return result(student);},
+    auth:{admin:{
     async createUser(value){call('auth-create',value.email);return result({user:{id:student}});},
-    async getUserById(){return result({user:{email:'preview-old@informatika8.local',app_metadata:{textbook_teacher_fixture:fixtureAccount}}});},
-    async updateUserById(id,patch){call(patch.password?'auth-password':'auth-rename',id);return result({});},
-    async deleteUser(id){call('auth-delete',id);return result({});},
+    async getUserById(){return result({user:{email:currentEmail,app_metadata:{textbook_teacher_fixture:fixtureAccount}}});},
+    async updateUserById(id,patch){call(patch.password?'auth-password':'auth-rename',id);if(patch.email){currentEmail=patch.email;if(lostAuth)throw Error('lost Auth reply');}return result({});},
+    async deleteUser(id){call('auth-delete',id);if(cleanupFails && state.calls.filter(([action])=>action==='auth-delete').length===1)return {error:{code:'temporary'}};return result({});},
   }}};
-  return {state,handler:createTeacherHandler({getConfig:k=>env[k],createClient:(_, key)=>key==='fixture'?caller:admin})};
+  return {state,handler:createTeacherHandler({getConfig:k=>managed ? ({...env,TEXTBOOK_TEACHER_MODE:'managed',TEXTBOOK_MANAGED_TEACHER_AUTH_ID:teacher,TEXTBOOK_GUARDED_DELETION:guarded?'enabled':''})[k] : env[k],createClient:(_, key)=>key==='fixture'?caller:admin})};
 }
 test('teacher can view, create, rename and reset mocked student accounts', async () => {
   const {state,handler}=fixture();
@@ -113,4 +118,49 @@ test('an existing unmarked account cannot be changed', async () => {
   const {handler,state}=fixture({fixtureAccount:false});
   assert.equal((await handler(req('password',{studentId:student,password:'fixture-example'}))).status,403);
   assert.deepEqual(state.calls,[]);
+});
+
+test('managed teacher may update a legacy fixture but may not delete it', async () => {
+  const {state,handler}=fixture({managed:true,fixtureAccount:false});
+  assert.equal((await handler(req('rename',{studentId:student,username:'legacy-renamed'}))).status,200);
+  assert.equal((await handler(req('password',{studentId:student,password:'fixture-example'}))).status,200);
+  assert.equal((await handler(req('delete_preview',{studentId:student}))).status,403);
+  assert.equal((await handler(req('delete',{studentId:student,confirmLogin:'preview-old'}))).status,403);
+  assert.deepEqual(state.calls.map(([action])=>action),['auth-rename','profile-update','auth-password']);
+});
+
+test('managed mode also blocks deletion of newly marked fixtures', async () => {
+  const {state,handler}=fixture({managed:true});
+  assert.equal((await handler(req('delete',{studentId:student,confirmLogin:'preview-old'}))).status,403);
+  assert.deepEqual(state.calls,[]);
+});
+
+test('conflicting login is rejected before any write', async () => {
+  const {state,handler}=fixture({managed:true,duplicate:true});
+  assert.equal((await handler(req('rename',{studentId:student,username:'taken-login'}))).status,409);
+  assert.deepEqual(state.calls,[]);
+});
+
+test('lost Auth and profile responses are recovered by reading stored state', async () => {
+  const {state,handler}=fixture({managed:true,lostAuth:true,lostProfile:true});
+  assert.equal((await handler(req('rename',{studentId:student,username:'recovered-login'}))).status,200);
+  assert.equal(state.target.username,'recovered-login');
+  assert.deepEqual(state.calls.map(([action])=>action),['auth-rename','profile-update']);
+});
+
+test('profile write rejection restores the prior Auth email', async () => {
+  const {state,handler}=fixture({managed:true,profileRejected:true});
+  assert.equal((await handler(req('rename',{studentId:student,username:'rejected-login'}))).status,409);
+  assert.equal(state.target.username,'preview-old');
+  assert.deepEqual(state.calls.map(([action])=>action),['auth-rename','profile-update','auth-rename']);
+  assert.equal((await handler(req('password',{studentId:student,password:'fixture-example'}))).status,200);
+});
+
+test('staged deletion retries Auth cleanup without deleting the profile twice', async () => {
+  const {state,handler}=fixture({managed:true,guarded:true,cleanupFails:true});
+  const remove=confirmLogin=>handler(req('delete',{studentId:student,confirmLogin}));
+  assert.equal((await remove('preview-old')).status,502);
+  assert.equal((await remove('wrong-login')).status,404);
+  assert.equal((await remove('preview-old')).status,200);
+  assert.deepEqual(state.calls.map(([action])=>action),['stage-delete','auth-delete','auth-delete']);
 });

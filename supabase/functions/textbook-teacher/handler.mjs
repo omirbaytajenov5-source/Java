@@ -14,6 +14,17 @@ const idOf = (value) => String(value ?? '').trim();
 const fixturePrefix = 'preview-';
 const rowFields = 'id, full_name, username, class_id, role';
 const tables = ['submissions', 'bsb_attempts', 'submission_history'];
+async function finishManagedDeletion(admin, profileId, authId) {
+  const removed = await admin.auth.admin.deleteUser(authId).catch(() => null);
+  if (!removed || removed.error) {
+    const observed = await admin.auth.admin.getUserById(authId).catch(() => null);
+    if (observed?.error?.code !== 'user_not_found') {
+      return fail('Profil o‘chirildi. Auth tozalashi navbatda, qayta tekshirish mumkin.', 502);
+    }
+  }
+  return json({ ok:true, profileId });
+}
+
 const validPassword = (password) => typeof password === 'string' && password.length >= 8 && password.length <= 72;
 
 export function createTeacherHandler({ createClient, getConfig }) {
@@ -21,7 +32,12 @@ export function createTeacherHandler({ createClient, getConfig }) {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
     if (request.method !== 'POST') return fail('Noto‘g‘ri HTTP usuli.', 405);
     const authorization = request.headers.get('Authorization') ?? '';
-    const expectedId = getConfig('TEXTBOOK_TEACHER_AUTH_ID') ?? '';
+    const reviewOnly = getConfig('TEXTBOOK_REVIEW_ONLY') === 'true';
+    const fixtureLoginPrefix = reviewOnly ? 'preview-review-' : fixturePrefix;
+    const managedAccounts = getConfig('TEXTBOOK_TEACHER_MODE') === 'managed';
+    const deletionDisabled = getConfig('TEXTBOOK_DISABLE_DELETION') === 'true';
+    const guardedDeletion = managedAccounts && !deletionDisabled && getConfig('TEXTBOOK_GUARDED_DELETION') === 'enabled';
+    const expectedId = getConfig(managedAccounts ? 'TEXTBOOK_MANAGED_TEACHER_AUTH_ID' : 'TEXTBOOK_TEACHER_AUTH_ID') ?? '';
     const anon = getConfig('SUPABASE_ANON_KEY') ?? '';
     const serviceKey = getConfig('SUPABASE_SERVICE_ROLE_KEY') ?? '';
     if (getConfig('SUPABASE_URL')?.replace(/\/$/, '') !== TEST_URL || !uuidPattern.test(expectedId) || !anon || !serviceKey) {
@@ -50,17 +66,19 @@ export function createTeacherHandler({ createClient, getConfig }) {
           caller.from('users').select(rowFields).eq('role','student').order('full_name'),
         ]);
         if (classes.error || students.error) return fail('Ro‘yxatni yuklab bo‘lmadi.', 502);
-        return json({ classes: classes.data, students: students.data });
+        return json({ classes: classes.data, students: reviewOnly ? students.data.filter(student => student.username.startsWith(fixtureLoginPrefix)) : students.data, managedAccounts, deletionDisabled, reviewOnly });
       }
       if (!['create','rename','password','delete_preview','delete'].includes(action)) {
         return fail('Noma’lum amal.', 400);
       }
+      const deletion = action === 'delete' || action === 'delete_preview';
+      if (deletion && (deletionDisabled || (managedAccounts && !guardedDeletion))) return fail('Ushbu rejimda hisobni o‘chirish bloklangan.', 403);
       const admin = createClient(TEST_URL, serviceKey, { auth: { persistSession:false, autoRefreshToken:false } });
       if (action === 'create') {
         const name = idOf(body.full_name);
         const login = idOf(body.username).toLowerCase();
         const classId = idOf(body.class_id);
-        if (!name || name.length > 160 || (!loginPattern.test(login) || !login.startsWith(fixturePrefix)) || !uuidPattern.test(classId) || !validPassword(body.password)) {
+        if (!name || name.length > 160 || (!loginPattern.test(login) || !login.startsWith(fixtureLoginPrefix)) || !uuidPattern.test(classId) || !validPassword(body.password)) {
           return fail('Ism, sinf, preview- bilan boshlanadigan login va 8–72 belgili parol kiriting.', 400);
         }
         const { data: klass, error: classError } = await caller.from('classes').select('id').eq('id',classId).maybeSingle();
@@ -79,6 +97,14 @@ export function createTeacherHandler({ createClient, getConfig }) {
           // The newly created Auth ID is retained for operator reconciliation if the profile write is uncertain.
           return fail('Auth yaratildi, profil tasdiqlanmadi. Qayta yaratishdan oldin administrator tekshiruvi kerak.', 502);
         }
+        if (guardedDeletion) {
+          const registered = await admin.from('textbook_managed_students').insert({
+            profile_id:saved.data.id, auth_id:auth.user.id,
+          });
+          if (registered.error) {
+            return fail('Hisob yaratildi. O‘chirish huquqi qayd qilinmadi va bloklangan.', 502);
+          }
+        }
         return json({ student:saved.data },201);
       }
       const studentId = idOf(body.studentId);
@@ -86,11 +112,21 @@ export function createTeacherHandler({ createClient, getConfig }) {
       const { data: target, error: targetError } = await caller.from('users')
         .select('id,auth_id,role,username,full_name').eq('id', studentId).eq('role','student').maybeSingle();
       if (targetError) return fail('Profilni tekshirib bo‘lmadi.', 502);
+      if (!target && guardedDeletion && action === 'delete') {
+        const pending = await admin.from('textbook_managed_students')
+          .select('auth_id,confirmation_login').eq('profile_id',studentId)
+          .not('deletion_requested_at','is',null).maybeSingle();
+        if (pending.error) return fail('Auth tozalash holatini tekshirib bo‘lmadi.', 502);
+        if (pending.data && pending.data.confirmation_login === body.confirmLogin) {
+          return finishManagedDeletion(admin, studentId, pending.data.auth_id);
+        }
+      }
       if (!target) return fail('O‘quvchi profili topilmadi.', 404);
 
-      if (!target.auth_id || !target.username.startsWith(fixturePrefix)) return fail('Preview faqat sinov hisoblarini o‘zgartiradi.',403);
+      if (!target.auth_id || (!managedAccounts && !target.username.startsWith(fixtureLoginPrefix))) return fail('Preview faqat sinov hisoblarini o‘zgartiradi.',403);
       const { data: prior, error: priorError } = await admin.auth.admin.getUserById(target.auth_id);
-      if (priorError || !prior.user?.email || prior.user.app_metadata?.textbook_teacher_fixture !== true) {
+      if (priorError || prior.user?.email?.toLowerCase() !== emailFor(target.username).toLowerCase() ||
+          (!managedAccounts && prior.user.app_metadata?.textbook_teacher_fixture !== true)) {
         return fail('Preview faqat panel yaratgan sinov hisoblarini o‘zgartiradi.',403);
       }
 
@@ -101,18 +137,25 @@ export function createTeacherHandler({ createClient, getConfig }) {
       }
       if (action === 'rename') {
         const login = idOf(body.username).toLowerCase();
-        if (!loginPattern.test(login) || !login.startsWith(fixturePrefix)) return fail('Yangi login yaroqsiz.', 400);
+        if (!loginPattern.test(login) || (!managedAccounts && !login.startsWith(fixtureLoginPrefix))) return fail('Yangi login yaroqsiz.', 400);
         if (login === target.username) return json({ok:true});
         const { data: duplicate, error: duplicateError } = await caller.from('users').select('id').eq('username',login).maybeSingle();
         if (duplicateError) return fail('Loginni tekshirib bo‘lmadi.', 502);
         if (duplicate) return fail('Bu login band.',409);
         // Authenticate via the new email only after the App and Auth logins agree.
-        const changed = await admin.auth.admin.updateUserById(target.auth_id,{ email:emailFor(login), email_confirm:true });
-        if (changed.error) return fail('Auth logini o‘zgarmadi.',409);
-        const saved = await caller.from('users').update({username:login})
-          .eq('id',target.id).eq('username',target.username).eq('role','student').select('id').maybeSingle();
-        if (!saved.error && saved.data) return json({ok:true});
-        const actual = await caller.from('users').select('username').eq('id',target.id).maybeSingle();
+        const newEmail = emailFor(login);
+        const changed = await admin.auth.admin.updateUserById(target.auth_id,{ email:newEmail, email_confirm:true }).catch(() => null);
+        if (!changed || changed.error) {
+          const observed = await admin.auth.admin.getUserById(target.auth_id).catch(() => null);
+          if (!observed || observed.error) return fail('Auth login holatini tekshirib bo‘lmadi.',502);
+          const observedEmail = observed.data?.user?.email;
+          if (observedEmail === prior.user.email) return fail('Auth logini o‘zgarmadi.',409);
+          if (observedEmail !== newEmail) return fail('Auth login holatini administrator tekshirishi kerak.',502);
+        }
+        const saved = await Promise.resolve(caller.from('users').update({username:login})
+          .eq('id',target.id).eq('auth_id',target.auth_id).eq('username',target.username).eq('role','student').select('id').maybeSingle()).catch(() => null);
+        if (saved && !saved.error && saved.data) return json({ok:true});
+        const actual = await caller.from('users').select('username').eq('id',target.id).eq('auth_id',target.auth_id).eq('role','student').maybeSingle();
         if (!actual.error && actual.data?.username === login) return json({ok:true});
         if (!actual.error && actual.data?.username === target.username) {
           const restored = await admin.auth.admin.updateUserById(target.auth_id,{email:prior.user.email,email_confirm:true});
@@ -120,7 +163,15 @@ export function createTeacherHandler({ createClient, getConfig }) {
         }
         return fail('Login holatini administrator tekshirishi kerak.',502);
       }
-      // Existing student work is never deleted by this panel.
+      if (guardedDeletion) {
+        const eligible = await admin.from('textbook_managed_students')
+          .select('profile_id').eq('profile_id',studentId).eq('auth_id',target.auth_id)
+          .is('deletion_requested_at',null).maybeSingle();
+        if (eligible.error) return fail('O‘chirish huquqini tekshirib bo‘lmadi.', 502);
+        if (!eligible.data) return fail('Mavjud o‘quvchi hisobini o‘chirish bloklangan.', 403);
+      }
+
+      // Preview fixtures may be removed after checking related work.
       const results = await Promise.all(tables.map(async (table) => {
         const result = await caller.from(table).select('id',{ count:'exact', head:true }).eq('student_id',target.id);
         return { table, count: result.count, error:result.error };
@@ -129,6 +180,17 @@ export function createTeacherHandler({ createClient, getConfig }) {
       const impact = results.map(({table,count}) => ({table,count}));
       if (action === 'delete_preview') return json({ username:target.username, full_name:target.full_name, hasAuth:Boolean(target.auth_id), impact });
       if (!deletionAllowed(target,body.confirmLogin,impact)) return fail('Tasdiq mos emas yoki o‘quvchining saqlangan ishlari bor.',409);
+      if (guardedDeletion) {
+        const staged = await Promise.resolve(admin.rpc('textbook_stage_student_deletion', {
+          profile:studentId, expected_login:body.confirmLogin,
+        })).catch(() => null);
+        if (staged?.error?.code === '23503') return fail('O‘quvchining saqlangan ishlari bor.', 409);
+        if (staged?.error || staged?.data !== target.auth_id) {
+          return fail('Profil o‘chirilganini tasdiqlab bo‘lmadi. Holatni qayta tekshiring.', 502);
+        }
+        return finishManagedDeletion(admin, studentId, staged.data);
+      }
+
       // Keep the profile for recovery unless the Auth deletion succeeds.
       if (target.auth_id) {
         const { error } = await admin.auth.admin.deleteUser(target.auth_id);
