@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import TextbookLogin from './TextbookLogin';
+import { LessonSubmission, SubmissionReview } from './TextbookSubmissions';
 import TeacherPanel from './TeacherPanel';
 import { LessonReference, LessonSupplement, LessonTheory, RichText } from './LessonReading';
 import { LESSONS_META } from '../data/lessonsMeta';
 import { textbookConfigured, logoutUser, restoreSession } from '../lib/textbookAuth';
+
+const submissionsEnabled = import.meta.env.VITE_TEXTBOOK_SUBMISSIONS === 'true';
 
 const modules = import.meta.glob([
   '../data/lessons/lesson[0-9]*.js',
@@ -66,7 +69,7 @@ export default function TextbookApp() {
         </div>
       </header>
       {signOutError && <p role="alert" className="mx-auto max-w-7xl p-4">Sessiyani yopib bo‘lmadi. Qayta urinib ko‘ring.</p>}
-      {session.user.role === 'admin' ? <TeacherPanel /> : !isStudent ? (
+      {session.user.role === 'admin' ? (submissionsEnabled ? <SubmissionReview /> : <TeacherPanel />) : !isStudent ? (
         <p className="mx-auto max-w-7xl p-4">Darslikni ochish uchun o‘quvchi hisobi bilan kiring.</p>
       ) : (
         <main className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-6 p-4 lg:grid-cols-[16rem_minmax(0,1fr)]">
@@ -96,6 +99,7 @@ export default function TextbookApp() {
                 {lesson.supplement && <LessonSupplement material={lesson.supplement} />}
                 <LessonTheory lesson={lesson} />
                 <LessonReference lesson={lesson} />
+                {submissionsEnabled && <LessonSubmission key={session.user.id + ':' + id} lesson={lesson} userId={session.user.id} />}
               </>
             ) : failedId === id ? <p role="alert">Mavzu yuklanmadi. Sahifani yangilab ko‘ring.</p>
               : <p role="status">Mavzu yuklanmoqda…</p>}

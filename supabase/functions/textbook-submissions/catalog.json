@@ -1,0 +1,1560 @@
+{
+  "1": {
+    "title": "Belgili o‘zgaruvchilar. Belgili massivlar",
+    "questions": [
+      {
+        "question": "Java’da char qiymati qanday tirnoq ichida yoziladi?",
+        "options": [
+          "Qo‘sh tirnoq (\"A\")",
+          "Yagona tirnoq ('A')",
+          "Qavssiz (A)",
+          "Backtick (`A`)"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "ASCII jadvalida katta va kichik lotin harflari orasidagi kod farqi nechaga teng?",
+        "options": [
+          "16",
+          "26",
+          "32",
+          "64"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "question": "`System.out.println((char) 65);` ekranga nima chiqaradi?",
+        "options": [
+          "65",
+          "a",
+          "A",
+          "Xato beradi"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "question": "`Character.isDigit('8')` metodi qanday qiymat qaytaradi?",
+        "options": [
+          "8",
+          "true",
+          "false",
+          "'8'"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "`char[] m = {'U', 'z'}; System.out.println(m);` natijasi nima?",
+        "options": [
+          "Xotira manzili",
+          "Uz",
+          "U z",
+          "Kompilyatsiya xatosi"
+        ],
+        "correctIndex": 1
+      }
+    ],
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Bitta belgining kodi va keyingi belgi",
+        "maxScore": 15
+      },
+      {
+        "id": 2,
+        "title": "Kichik harfni katta harfga aylantirish",
+        "maxScore": 20
+      },
+      {
+        "id": 3,
+        "title": "Keyingi 5 ta harf massivi",
+        "maxScore": 20
+      },
+      {
+        "id": 4,
+        "title": "10 ta harfdan iborat avtomatik massiv",
+        "maxScore": 20
+      },
+      {
+        "id": 5,
+        "title": "To‘liq Sezar shifri (aylanib o‘tish bilan)",
+        "maxScore": 25
+      }
+    ]
+  },
+  "2": {
+    "title": "Amaliy mashg‘ulot: char, char[]",
+    "questions": [
+      {
+        "question": "`'7' - '0'` ifodasining natijasi nechaga teng?",
+        "options": [
+          "48",
+          "55",
+          "7",
+          "0"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "question": "`char[] m = {'5', '2', '8'};` elementlarining `c - '0'` yig‘indisi nechaga teng?",
+        "options": [
+          "528",
+          "15",
+          "159",
+          "Xato"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Katta harfni kichikka aylantirish uchun ASCII kodiga necha qo‘shiladi?",
+        "options": [
+          "16",
+          "26",
+          "32",
+          "64"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "question": "Quyidagilardan qaysi biri palindrom so‘z?",
+        "options": [
+          "kitob",
+          "maktab",
+          "kiyik",
+          "daftar"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "question": "5 ta elementli `char[]` massivning oxirgi elementi indeksi nechaga teng?",
+        "options": [
+          "5",
+          "4",
+          "1",
+          "0"
+        ],
+        "correctIndex": 1
+      }
+    ],
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Katta harflarni kichikka aylantirish",
+        "maxScore": 15
+      },
+      {
+        "id": 2,
+        "title": "Belgi nechta marta uchrashgan?",
+        "maxScore": 20
+      },
+      {
+        "id": 3,
+        "title": "Raqam belgilar yig‘indisi",
+        "maxScore": 20
+      },
+      {
+        "id": 4,
+        "title": "Ikkita harf orasidagi ASCII farqi",
+        "maxScore": 20
+      },
+      {
+        "id": 5,
+        "title": "Parol uchun to‘rtta shartni tekshirish",
+        "maxScore": 25
+      }
+    ]
+  },
+  "3": {
+    "title": "Satrlar bilan ishlash (String, length, charAt, toCharArray)",
+    "questions": [
+      {
+        "question": "`String` obyektlarining \"immutable\" bo‘lishi nimani anglatadi?",
+        "options": [
+          "Ularni o‘chirib bo‘lmaydi",
+          "Yaratilgandan keyin tarkibini o‘zgartirib bo‘lmaydi",
+          "Faqat raqamlarni saqlaydi",
+          "Uzunligi cheksiz"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Satrlarning mazmunini solishtirish uchun qaysi metod ishlatiladi?",
+        "options": [
+          "==",
+          "equals()",
+          "compare()",
+          "length()"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "`\"Salom\".substring(1, 3)` natijasi nima?",
+        "options": [
+          "\"Sal\"",
+          "\"al\"",
+          "\"alo\"",
+          "\"lo\""
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Massiv va String uzunligini olishdagi farq qaysi?",
+        "options": [
+          "Ikkalasi ham length()",
+          "Massivda length, String’da length()",
+          "Massivda length(), String’da length",
+          "Massivda size()"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Matn boshidagi va oxiridagi bo‘sh joylarni qaysi metod olib tashlaydi?",
+        "options": [
+          "split()",
+          "replace()",
+          "trim()",
+          "charAt()"
+        ],
+        "correctIndex": 2
+      }
+    ],
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Uzunlik, birinchi va oxirgi harf",
+        "maxScore": 15
+      },
+      {
+        "id": 2,
+        "title": "Email manzilini tekshirish",
+        "maxScore": 20
+      },
+      {
+        "id": 3,
+        "title": "Ism va familiyani ajratish",
+        "maxScore": 20
+      },
+      {
+        "id": 4,
+        "title": "Satrning ikki yarmini almashtirish",
+        "maxScore": 20
+      },
+      {
+        "id": 5,
+        "title": "StringBuilder bilan satrni tahrirlash",
+        "maxScore": 25
+      }
+    ]
+  },
+  "4": {
+    "title": "Amaliy mashg‘ulot: satrlar bilan ishlash",
+    "questions": [
+      {
+        "question": "`\"Java\".equalsIgnoreCase(\"JAVA\")` natijasi nima?",
+        "options": [
+          "false",
+          "true",
+          "Xato",
+          "null"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Sikl ichida ko‘p marta matn qo‘shishda qaysi sinf eng samarali?",
+        "options": [
+          "String",
+          "Scanner",
+          "StringBuilder",
+          "Character"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "question": "`\"bir ikki uch\".split(\" \").length` nechaga teng?",
+        "options": [
+          "12",
+          "3",
+          "2",
+          "4"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "StringBuilder’da satrni teskari aylantiruvchi metod qaysi?",
+        "options": [
+          "flip()",
+          "invert()",
+          "reverse()",
+          "back()"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "question": "Anagramma so‘zlarni tekshirishning eng oson usuli qaysi?",
+        "options": [
+          "Uzunligini qo‘shish",
+          "Ikkalasini char[] ga o‘tkazib saralash va solishtirish",
+          "Faqat birinchi harfini tekshirish",
+          "toUpperCase() qilish"
+        ],
+        "correctIndex": 1
+      }
+    ],
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Gapdagi so‘zlar soni",
+        "maxScore": 15
+      },
+      {
+        "id": 2,
+        "title": "Ismni chiroyli formatlash",
+        "maxScore": 20
+      },
+      {
+        "id": 3,
+        "title": "Gapdagi eng uzun so‘z",
+        "maxScore": 20
+      },
+      {
+        "id": 4,
+        "title": "Ikki so‘z anagrammami?",
+        "maxScore": 20
+      },
+      {
+        "id": 5,
+        "title": "Ketma-ket takrorlangan harflarni siqish",
+        "maxScore": 25
+      }
+    ]
+  },
+  "5": {
+    "title": "Funksiyalar. Bir nechta funksiyalardan foydalanish",
+    "questions": [
+      {
+        "question": "Funksiya chaqirilganda qavs ichida uzatiladigan haqiqiy qiymat nima deyiladi?",
+        "options": [
+          "Parametr",
+          "Argument",
+          "Scope",
+          "Return"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Method Overloading nima?",
+        "options": [
+          "Funksiyani o‘chirish",
+          "Bir xil nomli, lekin har xil parametrli funksiyalar yaratish",
+          "Funksiyani siklga qo‘yish",
+          "void funksiyada return yozish"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Java’da oddiy `int` o‘zgaruvchisi funksiyaga qanday uzatiladi?",
+        "options": [
+          "Manzili uzatiladi",
+          "Qiymatining nusxasi (Pass-by-value)",
+          "O‘chirib yuboriladi",
+          "Global bo‘ladi"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Funksiya ichida `return` bajarilgandan keyingi qatorlar nima bo‘ladi?",
+        "options": [
+          "Baribir ishlaydi",
+          "Ishlamaydi, funksiya darhol tugaydi",
+          "Xato beradi",
+          "Ikki marta ishlaydi"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Scope nima?",
+        "options": [
+          "O‘zgaruvchining ko‘rinish doirasi",
+          "Funksiya tezligi",
+          "Massiv uzunligi",
+          "Xotira xatosi"
+        ],
+        "correctIndex": 0
+      }
+    ],
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Ko‘paytirish funksiyasi",
+        "maxScore": 15
+      },
+      {
+        "id": 2,
+        "title": "Juft yoki toqlikni tekshirish",
+        "maxScore": 20
+      },
+      {
+        "id": 3,
+        "title": "Kvadrat funksiyasi yordamida 4-daraja",
+        "maxScore": 20
+      },
+      {
+        "id": 4,
+        "title": "Doira yuzasi va perimetri",
+        "maxScore": 20
+      },
+      {
+        "id": 5,
+        "title": "Method Overloading: 2 va 3 ta sondan kattasi",
+        "maxScore": 25
+      }
+    ]
+  },
+  "6": {
+    "title": "Amaliy mashg‘ulot: funksiyalar",
+    "questions": [
+      {
+        "question": "Tub sonni tekshirishda sikl qaysi qiymatgacha borishi yetarli?",
+        "options": [
+          "son / 2",
+          "Math.sqrt(son)",
+          "son - 1",
+          "10"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "1 soni tub sonmi?",
+        "options": [
+          "Ha",
+          "Yo‘q",
+          "Faqat juft bo‘lsa",
+          "Ba’zan"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "EKUK(a, b) formulasi qaysi?",
+        "options": [
+          "a + b",
+          "(a * b) / ekub(a, b)",
+          "a % b",
+          "ekub(a, b) * 2"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "153 soni nima uchun Armstrong soni deyiladi?",
+        "options": [
+          "3 ga bo‘linadi",
+          "1³ + 5³ + 3³ = 153",
+          "Toq son",
+          "Palindrom"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Funksiyaning qaytish turi `boolean` bo‘lsa, u nima qaytarishi shart?",
+        "options": [
+          "Butun son",
+          "true yoki false",
+          "Matn",
+          "Hech narsa"
+        ],
+        "correctIndex": 1
+      }
+    ],
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Faktorial funksiyasi",
+        "maxScore": 15
+      },
+      {
+        "id": 2,
+        "title": "EKUB va EKUK",
+        "maxScore": 20
+      },
+      {
+        "id": 3,
+        "title": "Massivdagi eng katta element",
+        "maxScore": 20
+      },
+      {
+        "id": 4,
+        "title": "Gapdagi unli harflar soni",
+        "maxScore": 20
+      },
+      {
+        "id": 5,
+        "title": "Armstrong sonlarini topish",
+        "maxScore": 25
+      }
+    ]
+  },
+  "7": {
+    "title": "Rekursiya",
+    "questions": [
+      {
+        "question": "Rekursiv funksiyaning ikkita majburiy qismi qaysilar?",
+        "options": [
+          "for va while",
+          "Bazaviy holat va rekursiv chaqiruv",
+          "String va char",
+          "Scanner va System.out"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Bazaviy holat bo‘lmasa qanday xato yuz beradi?",
+        "options": [
+          "NullPointerException",
+          "StackOverflowError",
+          "ArrayIndexOutOfBoundsException",
+          "Xato chiqmaydi"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "`faktorial(4)` nechaga teng?",
+        "options": [
+          "10",
+          "16",
+          "24",
+          "120"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "question": "`fibonachchi(5)` ni oddiy rekursiya bilan hisoblashda funksiya jami necha marta chaqiriladi?",
+        "options": [
+          "5 marta",
+          "8 marta",
+          "15 marta",
+          "25 marta"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "question": "Rekursiya va oddiy siklning xotira sarfi bo‘yicha farqi qanday?",
+        "options": [
+          "Rekursiya kamroq xotira sarflaydi",
+          "Rekursiya ko‘proq xotira sarflaydi (Call Stack)",
+          "Bir xil",
+          "Sikl xotira ishlatmaydi"
+        ],
+        "correctIndex": 1
+      }
+    ],
+    "tasks": [
+      {
+        "id": 1,
+        "title": "1 dan n gacha yig‘indi (Rekursiya)",
+        "maxScore": 15
+      },
+      {
+        "id": 2,
+        "title": "n dan 1 gacha kamayish tartibida chiqarish",
+        "maxScore": 20
+      },
+      {
+        "id": 3,
+        "title": "Raqamlar sonini topish",
+        "maxScore": 20
+      },
+      {
+        "id": 4,
+        "title": "Qo‘shish orqali ko‘paytirish",
+        "maxScore": 20
+      },
+      {
+        "id": 5,
+        "title": "n-chi Fibonachchi soni",
+        "maxScore": 25
+      }
+    ]
+  },
+  "8": {
+    "title": "Amaliy mashg‘ulot: rekursiya",
+    "questions": [
+      {
+        "question": "Evklid algoritmida bazaviy holat qachon yuzaga keladi?",
+        "options": [
+          "a == 1 bo‘lganda",
+          "b == 0 bo‘lganda",
+          "a == b bo‘lganda",
+          "a % b == 1 bo‘lganda"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Hanoy minoralarida 3 ta disk uchun minimal necha marta ko‘chirish kerak?",
+        "options": [
+          "3 marta",
+          "6 marta",
+          "7 marta",
+          "9 marta"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "question": "4 ta diskli Hanoy minorasi uchun nechta qadam kerak?",
+        "options": [
+          "8",
+          "15",
+          "16",
+          "31"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "`ekub(48, 18)` ning birinchi rekursiv chaqiruvi qanday bo‘ladi?",
+        "options": [
+          "ekub(48, 12)",
+          "ekub(18, 12)",
+          "ekub(18, 6)",
+          "ekub(12, 6)"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Ikkilik sanoqqa o‘tkazishda `System.out.print(n % 2)` qayerda turishi kerak?",
+        "options": [
+          "Rekursiv chaqiruvdan oldin",
+          "Rekursiv chaqiruvdan keyin",
+          "main() ichida",
+          "Farqi yo‘q"
+        ],
+        "correctIndex": 1
+      }
+    ],
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Rekursiv Evklid (EKUB)",
+        "maxScore": 15
+      },
+      {
+        "id": 2,
+        "title": "Sonni ikkilik (binar) sanoq tizimiga o‘tkazish",
+        "maxScore": 20
+      },
+      {
+        "id": 3,
+        "title": "Raqamlar yig‘indisi (Rekursiya)",
+        "maxScore": 20
+      },
+      {
+        "id": 4,
+        "title": "Rekursiya bilan darajani hisoblash",
+        "maxScore": 20
+      },
+      {
+        "id": 5,
+        "title": "Hanoy minoralari qadamlarini chiqarish",
+        "maxScore": 25
+      }
+    ]
+  },
+  "10": {
+    "title": "Xatolar ustida ishlash",
+    "questions": [
+      {
+        "question": "Nuqtali vergul (;) unutib qoldirilsa, bu qaysi turdagi xato hisoblanadi?",
+        "options": [
+          "Runtime xato",
+          "Sintaksis / Kompilyatsiya xatosi",
+          "Mantiqiy xato",
+          "Xato emas"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "`\"Salom\".substring(2, 20)` qanday xato keltirib chiqaradi?",
+        "options": [
+          "NullPointerException",
+          "StringIndexOutOfBoundsException",
+          "StackOverflowError",
+          "Sintaksis xatosi"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Quyidagilardan qaysi biri Mantiqiy xatoga misol?",
+        "options": [
+          "Qavs yopilmagan",
+          "String’larni == bilan solishtirish",
+          "int o‘rniga boolean qaytarish",
+          "Massivning 100-indeksiga murojaat"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Bir funksiya ichidagi o‘zgaruvchini boshqa funksiyada chaqirsak nima bo‘ladi?",
+        "options": [
+          "0 chiqadi",
+          "Kompilyatsiya xatosi (Scope tashqarisi)",
+          "Avtomatik ko‘chiriladi",
+          "Runtime xato"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Rekursiv funksiya `f(n)` ichida `f(n)` chaqirilsa (`n-1` o‘rniga) nima bo‘ladi?",
+        "options": [
+          "Tez ishlaydi",
+          "StackOverflowError",
+          "0 qaytaradi",
+          "Kompilyatsiya xatosi"
+        ],
+        "correctIndex": 1
+      }
+    ],
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Xatoni tuzat: String taqqoslash",
+        "maxScore": 15
+      },
+      {
+        "id": 2,
+        "title": "Xatoni tuzat: Rekursiyada bazaviy holat",
+        "maxScore": 20
+      },
+      {
+        "id": 3,
+        "title": "Xatoni tuzat: Barcha yo‘llarda return",
+        "maxScore": 20
+      },
+      {
+        "id": 4,
+        "title": "Xavfsiz substring funksiyasi",
+        "maxScore": 20
+      },
+      {
+        "id": 5,
+        "title": "Oxirgi ikki harfni chiqarishdagi xatolar",
+        "maxScore": 25
+      }
+    ]
+  },
+  "11": {
+    "title": "Ma’lumotlar tuzilmasi tushunchasi. Stack, Queue",
+    "questions": [
+      {
+        "question": "LIFO qisqartmasi nimani anglatadi?",
+        "options": [
+          "Birinchi kirgan birinchi chiqadi",
+          "Oxiri kirgan birinchi chiqadi",
+          "Tasodifiy chiqadi",
+          "Hech qachon chiqmaydi"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Stack’da eng tepadagi elementni O‘CHIRMASDAN ko‘rish metodi qaysi?",
+        "options": [
+          "push()",
+          "pop()",
+          "peek()",
+          "poll()"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "question": "Printer hujjatlarni chop etishda qaysi tuzilmadan foydalanadi?",
+        "options": [
+          "Stack (LIFO)",
+          "Queue (FIFO)",
+          "Tree",
+          "Graph"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Bo‘sh Stack ustida `pop()` chaqirilsa qanday xato chiqadi?",
+        "options": [
+          "NullPointerException",
+          "EmptyStackException",
+          "StackOverflowError",
+          "Xato chiqmaydi"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Queue interfeysi Java’da odatda qaysi sinf orqali yaratiladi?",
+        "options": [
+          "new Stack<>()",
+          "new LinkedList<>()",
+          "new String()",
+          "new Scanner()"
+        ],
+        "correctIndex": 1
+      }
+    ],
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Stack bilan sonlarni teskari chiqarish",
+        "maxScore": 15
+      },
+      {
+        "id": 2,
+        "title": "Printer navbati (Queue)",
+        "maxScore": 20
+      },
+      {
+        "id": 3,
+        "title": "Matn muharririda Undo (Ctrl+Z)",
+        "maxScore": 20
+      },
+      {
+        "id": 4,
+        "title": "Satrni Stack bilan teskari qilish",
+        "maxScore": 20
+      },
+      {
+        "id": 5,
+        "title": "Stack’dagi eng katta element",
+        "maxScore": 25
+      }
+    ]
+  },
+  "12": {
+    "title": "Amaliy mashg‘ulot: Stack, Queue tuzilmalari",
+    "questions": [
+      {
+        "question": "`\"([)]\"` qavslar ketma-ketligi to‘g‘rimi?",
+        "options": [
+          "Ha, to‘g‘ri",
+          "Yo‘q, noto‘g‘ri",
+          "Faqat Java’da to‘g‘ri",
+          "Bilmayman"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "LinkedList’dan Queue sifatida foydalanish uchun qaysi metod juftligi ishlatiladi?",
+        "options": [
+          "addFirst / removeFirst",
+          "addLast / removeFirst",
+          "addLast / removeLast",
+          "push / pop"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "10 sonini binar sanoqqa o‘tkazishda Stack’ga qoldiqlar qaysi tartibda tushadi?",
+        "options": [
+          "1, 0, 1, 0",
+          "0, 1, 0, 1",
+          "1, 1, 0, 0",
+          "0, 0, 1, 1"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Qavslar tekshiruvida `)` uchrasa-yu Stack bo‘sh bo‘lsa, bu nimani bildiradi?",
+        "options": [
+          "Hammasi to‘g‘ri",
+          "Ortiqcha yopilgan qavs bor",
+          "Ochiq qavs qolib ketgan",
+          "Hech narsa"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Stack yordamida `\"Salom\"` satrini pop() qilsak birinchi qaysi harf chiqadi?",
+        "options": [
+          "S",
+          "a",
+          "m",
+          "o"
+        ],
+        "correctIndex": 2
+      }
+    ],
+    "tasks": [
+      {
+        "id": 1,
+        "title": "5 ta sonni teskari chiqarish",
+        "maxScore": 15
+      },
+      {
+        "id": 2,
+        "title": "Oddiy qavslarni () tekshirish",
+        "maxScore": 20
+      },
+      {
+        "id": 3,
+        "title": "Binar (ikkilik) sanoq tizimiga o‘tkazish",
+        "maxScore": 20
+      },
+      {
+        "id": 4,
+        "title": "Restoran navbati simulyatori",
+        "maxScore": 20
+      },
+      {
+        "id": 5,
+        "title": "Barcha turdagi qavslarni (), [], {} tekshirish",
+        "maxScore": 25
+      }
+    ]
+  },
+  "13": {
+    "title": "Bog‘langan ro‘yxat (LinkedList) metodlari",
+    "questions": [
+      {
+        "question": "LinkedList’ning bitta tuguni (Node) nimalardan iborat?",
+        "options": [
+          "Faqat indeks va qiymat",
+          "Ma’lumot (data) va keyingi/oldingi tugunga havola (next/prev)",
+          "Faqat massiv",
+          "Faqat String"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "LinkedList’ning oxirgi tugunining `next` havolasi nimaga teng bo‘ladi?",
+        "options": [
+          "0",
+          "Birinchi tugunga",
+          "null",
+          "-1"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "question": "Indeks orqali tezkor o‘qish (`get(i)`) uchun qaysi biri tezroq?",
+        "options": [
+          "LinkedList",
+          "ArrayList",
+          "Ikkalasi bir xil",
+          "Stack"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Ro‘yxatning boshiga element qo‘shishda qaysi biri tezroq?",
+        "options": [
+          "ArrayList",
+          "LinkedList",
+          "Ikkalasi sekin",
+          "Ikkalasi O(n)"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "`indexOf(x)` elementni topa olmasa nima qaytaradi?",
+        "options": [
+          "0",
+          "null",
+          "-1",
+          "false"
+        ],
+        "correctIndex": 2
+      }
+    ],
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Boshiga va oxiriga qo‘shish",
+        "maxScore": 15
+      },
+      {
+        "id": 2,
+        "title": "8 ta son yig‘indisi",
+        "maxScore": 20
+      },
+      {
+        "id": 3,
+        "title": "Kechikkan o‘quvchini o‘rtaga qo‘yish",
+        "maxScore": 20
+      },
+      {
+        "id": 4,
+        "title": "Qiymatni topib o‘chirish",
+        "maxScore": 20
+      },
+      {
+        "id": 5,
+        "title": "LinkedList ni teskari aylantirish (qo‘shimcha ro‘yxatsiz)",
+        "maxScore": 25
+      }
+    ]
+  },
+  "14": {
+    "title": "Amaliy mashg‘ulot: LinkedList",
+    "questions": [
+      {
+        "question": "`LinkedList` ni Stack (LIFO) sifatida ishlatish uchun qaysi juftlik mos?",
+        "options": [
+          "addLast / removeLast",
+          "addFirst / removeFirst",
+          "addLast / removeFirst",
+          "get / set"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "`m = [1, 2]`, `m.addFirst(0)`, `m.removeLast()` bajarilgach `m` qanday bo‘ladi?",
+        "options": [
+          "[0, 1, 2]",
+          "[0, 1]",
+          "[1, 2]",
+          "[0, 2]"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Navbat o‘rtasidagi 3-o‘rindagi (2-indeks) elementni o‘chirish metodi qaysi?",
+        "options": [
+          "removeFirst()",
+          "removeLast()",
+          "remove(2)",
+          "poll()"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "question": "Bo‘sh ro‘yxatda `removeFirst()` chaqirishdan oldin nimani tekshirish kerak?",
+        "options": [
+          "!list.isEmpty()",
+          "list.size() == 0",
+          "list == null",
+          "list.clear()"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "question": "`LinkedList` da `addLast` va `removeFirst` qaysi tuzilmani hosil qiladi?",
+        "options": [
+          "Stack",
+          "Queue",
+          "Binary Tree",
+          "Array"
+        ],
+        "correctIndex": 1
+      }
+    ],
+    "tasks": [
+      {
+        "id": 1,
+        "title": "LinkedList Stack (Undo) modeli",
+        "maxScore": 15
+      },
+      {
+        "id": 2,
+        "title": "Kutubxona katalogidan qidirish",
+        "maxScore": 20
+      },
+      {
+        "id": 3,
+        "title": "VIP va Oddiy mijozlar navbati",
+        "maxScore": 20
+      },
+      {
+        "id": 4,
+        "title": "O‘rtadagi mijoz navbatdan chiqib ketishi",
+        "maxScore": 20
+      },
+      {
+        "id": 5,
+        "title": "Ikki tomonlama navbat (Deque) palindromi",
+        "maxScore": 25
+      }
+    ]
+  },
+  "15": {
+    "title": "Qidirish algoritmlari (chiziqli, ikkilik)",
+    "questions": [
+      {
+        "question": "Binary Search ishlashi uchun asosiy shart nima?",
+        "options": [
+          "Massiv faqat musbat sonlardan iborat bo‘lishi",
+          "Massiv saralangan bo‘lishi",
+          "Massiv uzunligi juft bo‘lishi",
+          "Hech qanday shart yo‘q"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "1 000 000 elementli saralangan massivda Binary Search eng ko‘pi bilan taxminan necha qadamda topadi?",
+        "options": [
+          "1 000 000",
+          "500 000",
+          "20",
+          "100"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "question": "`chap + (ong - chap) / 2` formulasi nima uchun ishlatiladi?",
+        "options": [
+          "Tezroq hisoblash uchun",
+          "chap + ong int chegarasidan oshib ketishining (overflow) oldini olish uchun",
+          "Faqat juft sonlar uchun",
+          "Xato chiqarish uchun"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Element massivda topilmasa, biz yozgan `binarySearch` odatda nima qaytaradi?",
+        "options": [
+          "0",
+          "null",
+          "-1",
+          "m.length"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "question": "Chiziqli qidiruvning eng yomon holatdagi tekshiruvlar soni nechta?",
+        "options": [
+          "1",
+          "log₂(n)",
+          "n",
+          "n²"
+        ],
+        "correctIndex": 2
+      }
+    ],
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Binary Search bilan indeksni topish",
+        "maxScore": 15
+      },
+      {
+        "id": 2,
+        "title": "Qadamlar sonini ham chiqarish",
+        "maxScore": 20
+      },
+      {
+        "id": 3,
+        "title": "Chiziqli va Ikkilik qidiruvni taqqoslash",
+        "maxScore": 20
+      },
+      {
+        "id": 4,
+        "title": "Kamayish tartibidagi massivda Binary Search",
+        "maxScore": 20
+      },
+      {
+        "id": 5,
+        "title": "Takrorlangan elementning BIRINCHI uchrashgan indeksini topish",
+        "maxScore": 25
+      }
+    ]
+  },
+  "16": {
+    "title": "Saralash algoritmlari (Insertion Sort)",
+    "questions": [
+      {
+        "question": "Insertion Sort da tashqi sikl `i` nechadan boshlanadi?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "m.length - 1"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Tartiblangan qismga navbatdagi elementni siljitib kiritadigan usul qaysi?",
+        "options": [
+          "Bubble Sort",
+          "Insertion Sort",
+          "Ikkalasi bir xil",
+          "Hech biri"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "`while (j >= 0 && m[j] > kalit)` da nima uchun `j >= 0` birinchi yoziladi?",
+        "options": [
+          "Chiroyli ko‘rinishi uchun",
+          "j = -1 bo‘lganda ArrayIndexOutOfBoundsException chiqmasligi uchun",
+          "Kompilyator talabi",
+          "Farqi yo‘q"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Teskari saralangan `{9, 7, 5, 3, 1}` massivni o‘sish tartibida saralash Insertion Sort uchun qanday holat?",
+        "options": [
+          "Eng yaxshi holat",
+          "Eng yomon holat",
+          "O‘rtacha holat",
+          "Ishlamaydi"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Java’da massivni tayyor saralash metodi qaysi?",
+        "options": [
+          "Arrays.order()",
+          "Arrays.sort()",
+          "Arrays.insert()",
+          "Arrays.binarySearch()"
+        ],
+        "correctIndex": 1
+      }
+    ],
+    "tasks": [
+      {
+        "id": 1,
+        "title": "7 ta sonni Insertion Sort bilan saralash",
+        "maxScore": 15
+      },
+      {
+        "id": 2,
+        "title": "Kamayish tartibida Insertion Sort",
+        "maxScore": 20
+      },
+      {
+        "id": 3,
+        "title": "Ismlarni Java satr tartibida saralash",
+        "maxScore": 20
+      },
+      {
+        "id": 4,
+        "title": "Siljitishlar sonini hisoblash",
+        "maxScore": 20
+      },
+      {
+        "id": 5,
+        "title": "Massiv medianasini topish",
+        "maxScore": 25
+      }
+    ]
+  },
+  "17": {
+    "title": "Amaliy mashg‘ulot: qidirish va saralash algoritmlari",
+    "questions": [
+      {
+        "question": "«Avval sarala, keyin tez qidir» yondashuvi qachon eng foydali?",
+        "options": [
+          "Massivda faqat 1 marta qidirilganda",
+          "Bir marta saralab, keyin ko‘p marta qidiruv qilinganda",
+          "Massiv 3 ta elementdan iborat bo‘lganda",
+          "Hech qachon foydali emas"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "`int[] m = {9, 3, 7, 1}` saralangandan keyin `m[0] + \" \" + m[3]` nima chiqaradi?",
+        "options": [
+          "9 1",
+          "1 9",
+          "3 7",
+          "1 3"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Parallel massivlarni (masalan, ismlar va baholar) saralaganda nima qilish shart?",
+        "options": [
+          "Faqat ismlarni saralash",
+          "Ism o‘rni almashganda unga mos bahoni ham birga almashtirish",
+          "Baholarni alohida saralash",
+          "Stack ishlatish"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Saralangan massivda takroriy elementlarni olib tashlash nima uchun oson?",
+        "options": [
+          "Bir xil elementlar yonma-yon joylashgani uchun",
+          "Elementlar teskari turgani uchun",
+          "Random ishlatilgani uchun",
+          "Oson emas"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "question": "Agar massivga har soniyada yangi element qo‘shilib tursa, har safar Insertion Sort + Binary Search ishlatish qanday ta’sir qiladi?",
+        "options": [
+          "Juda tezlashadi",
+          "Har qo‘shishda qayta saralash dasturni sekinlashtiradi",
+          "Farqi yo‘q",
+          "Xotira bo‘shatiladi"
+        ],
+        "correctIndex": 1
+      }
+    ],
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Saralash va Binary Search",
+        "maxScore": 15
+      },
+      {
+        "id": 2,
+        "title": "Ismlar massivini saralab qidirish",
+        "maxScore": 20
+      },
+      {
+        "id": 3,
+        "title": "Sinf jurnali (Ism va Baho)",
+        "maxScore": 20
+      },
+      {
+        "id": 4,
+        "title": "Byudjetga mos eng qimmat mahsulot",
+        "maxScore": 20
+      },
+      {
+        "id": 5,
+        "title": "Dublikatlarsiz saralangan ro‘yxat",
+        "maxScore": 25
+      }
+    ]
+  },
+  "18": {
+    "title": "Aralash ma’lumotlar tuzilmasi. Algoritm samaradorligi (Big O)",
+    "questions": [
+      {
+        "question": "Quyidagi Big O darajalaridan qaysi biri kirish hajmiga bog‘liq holda o‘smaydi?",
+        "options": [
+          "O(n²)",
+          "O(n)",
+          "O(log n)",
+          "O(1)"
+        ],
+        "correctIndex": 3
+      },
+      {
+        "question": "Bubble Sort va Insertion Sort ning eng yomon holatdagi Big O murakkabligi qanday?",
+        "options": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n²)"
+        ],
+        "correctIndex": 3
+      },
+      {
+        "question": "Massiv elementiga `m[3]` orqali murojaat qilishning Big O darajasi nima?",
+        "options": [
+          "O(1)",
+          "O(n)",
+          "O(log n)",
+          "O(n²)"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "question": "Ikkilik qidiruv (Binary Search) ning Big O darajasi nima?",
+        "options": [
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n²)"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Space Complexity nimani o‘lchaydi?",
+        "options": [
+          "Kod qatorlari sonini",
+          "Algoritm sarflaydigan qo‘shimcha RAM xotirani",
+          "Ekran o‘lchamini",
+          "Fayl hajmini"
+        ],
+        "correctIndex": 1
+      }
+    ],
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Amallar sonini hisoblash (O(n) vs O(n²))",
+        "maxScore": 15
+      },
+      {
+        "id": 2,
+        "title": "Logarifmik qadamlar sonini topish",
+        "maxScore": 20
+      },
+      {
+        "id": 3,
+        "title": "Aralash tuzilma: Massiv + Stack bilan juft sonlarni teskari chiqarish",
+        "maxScore": 20
+      },
+      {
+        "id": 4,
+        "title": "O(n) tezlikda ikkita eng katta sonni topish",
+        "maxScore": 20
+      },
+      {
+        "id": 5,
+        "title": "Ikki massiv kesishmasi (ikki indeks, O(n + m))",
+        "maxScore": 25
+      }
+    ]
+  },
+  "19": {
+    "title": "Amaliy mashg‘ulot: aralash tuzilma va algoritm samaradorligini tahlil qilish",
+    "questions": [
+      {
+        "question": "`System.nanoTime()` vaqtni qaysi birlikda qaytaradi?",
+        "options": [
+          "Soniya",
+          "Millisekund",
+          "Nanosekund",
+          "Daqiqa"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "question": "`for(i=0..n) for(j=i..n)` kodining Big O darajasi nima?",
+        "options": [
+          "O(n)",
+          "O(log n)",
+          "O(n²)",
+          "O(1)"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "question": "Qaysi tuzilmada boshiga bitta element qo‘shganda mavjud elementlarni siljitish shart emas?",
+        "options": [
+          "ArrayList",
+          "LinkedList",
+          "Bir xil",
+          "Hech biri"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Bir xil kichik massivda ikkita algoritmni bir marta o‘lchasak, natijadan qanday xulosa qilish mumkin?",
+        "options": [
+          "Vaqt farqi har doim 10 daqiqa bo‘ladi",
+          "O‘lchov shu urinish vaqtini ko‘rsatadi, umumiy o‘sish tartibini emas",
+          "Ikkala algoritm albatta xato beradi",
+          "Kvadratik algoritm kichik kirishda ishlamaydi"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Queue elementlarini teskari tartibga keltirish uchun qaysi tuzilma yordamga keladi?",
+        "options": [
+          "Yana bir Queue",
+          "Stack",
+          "int",
+          "String"
+        ],
+        "correctIndex": 1
+      }
+    ],
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Massivni Stack orqali teskari chiqarish",
+        "maxScore": 15
+      },
+      {
+        "id": 2,
+        "title": "Kalkulyator tarixi (Oxirgi 3 ta amal)",
+        "maxScore": 20
+      },
+      {
+        "id": 3,
+        "title": "LinkedList vs ArrayList boshiga qo‘shish vaqti",
+        "maxScore": 20
+      },
+      {
+        "id": 4,
+        "title": "Ichma-ich sikl amallarini sanash",
+        "maxScore": 20
+      },
+      {
+        "id": 5,
+        "title": "Queue va Stack bilan navbatni teskari qilish",
+        "maxScore": 25
+      }
+    ]
+  },
+  "21": {
+    "title": "Xatolar ustida ishlash (II bob yakuni)",
+    "questions": [
+      {
+        "question": "Qiymati `null` bo‘lgan o‘zgaruvchi ustida `.length()` chaqirilsa qaysi xato chiqadi?",
+        "options": [
+          "EmptyStackException",
+          "NullPointerException",
+          "StackOverflowError",
+          "Sintaksis xatosi"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "`for (int i = 0; i <= m.length; i++)` sikli har qadamda `m[i]` ni o‘qisa, qaysi xato yuz beradi?",
+        "options": [
+          "NullPointerException",
+          "ArrayIndexOutOfBoundsException",
+          "EmptyStackException",
+          "Xato bermaydi"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "`EmptyStackException` qachon yuz beradi?",
+        "options": [
+          "Stack ga ko‘p element qo‘shilganda",
+          "Bo‘sh Stack dan pop() yoki peek() qilinganda",
+          "String solishtirilganda",
+          "Massiv saralanganda"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "`char c = 'z'; char k = c + 1;` qaysi turdagi xato beradi?",
+        "options": [
+          "Runtime xato",
+          "Kompilyatsiya xatosi",
+          "Mantiqiy xato",
+          "Xato bermaydi"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "question": "Sinf, obyekt va meros tushunchalari qaysi dasturlash usuliga tegishli?",
+        "options": [
+          "HTML/CSS",
+          "Obyektga yo‘naltirilgan dasturlash (OOP)",
+          "Excel jadvallari",
+          "Grafik dizayn"
+        ],
+        "correctIndex": 1
+      }
+    ],
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Xatoni tuzat: Off-by-one massiv sikli",
+        "maxScore": 15
+      },
+      {
+        "id": 2,
+        "title": "Xavfsiz Stack pop() (EmptyStackException siz)",
+        "maxScore": 20
+      },
+      {
+        "id": 3,
+        "title": "NullPointerException dan himoyalangan Queue",
+        "maxScore": 20
+      },
+      {
+        "id": 4,
+        "title": "Xatoni tuzat: char + 1 casting",
+        "maxScore": 20
+      },
+      {
+        "id": 5,
+        "title": "II bob yakuniy mini-loyiha: Xavfsiz Saralash + Qidiruv",
+        "maxScore": 25
+      }
+    ]
+  }
+}
