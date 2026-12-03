@@ -9,21 +9,20 @@ export default defineConfig({
       apply: 'build',
       config(config, { mode }) {
         const target = process.env.VERCEL_ENV;
-        if ((target !== 'preview' && target !== 'production') ||
-            process.env.VERCEL_GIT_COMMIT_REF !== 'codex/textbook-preview') {
-          throw new Error('Dedicated textbook release branch required.');
+        if (target !== 'preview' ||
+            process.env.VERCEL_GIT_COMMIT_REF !== 'codex/teacher-preview') {
+          throw new Error('Dedicated teacher Preview branch required.');
         }
         const env = { ...loadEnv(mode, config.root ?? process.cwd(), 'VITE_'), ...process.env };
-        const production = target === 'production';
-        const flag = production ? env.TEXTBOOK_RELEASE_READ_ONLY : env.VITE_TEXTBOOK_READ_ONLY;
+        const flag = env.VITE_TEXTBOOK_READ_ONLY;
         if (flag !== 'true') throw new Error('Read-only mode required.');
         const testRef = 'pkkjjxrxboainjxejaxa';
         const expectedUrl = 'https://' + testRef + '.supabase.co';
-        const url = (production ? env.TEXTBOOK_RELEASE_SUPABASE_URL : env.VITE_SUPABASE_URL)?.trim();
+        const url = env.VITE_SUPABASE_URL?.trim();
         if (url !== expectedUrl && url !== expectedUrl + '/') {
           throw new Error('The verified informatika8-test URL is required.');
         }
-        const key = (production ? env.TEXTBOOK_RELEASE_SUPABASE_PUBLIC_KEY : env.VITE_SUPABASE_ANON_KEY)?.trim() ?? '';
+        const key = env.VITE_SUPABASE_ANON_KEY?.trim() ?? '';
         if (!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)) {
           let claims;
           try {

@@ -1,5 +1,6 @@
 import React from 'react';
 import { BookOpen } from 'lucide-react';
+import { LESSON_REVIEW } from '../data/lessonReview';
 
 export function RichText({ text }) {
   if (!text) return null;
@@ -219,11 +220,13 @@ const codeStyle = 'min-w-0 overflow-x-auto rounded-xl bg-slate-950 p-3 text-sm t
 const cardStyle = 'min-w-0 space-y-3 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5';
 
 export function LessonReference({ lesson }) {
+  const review = LESSON_REVIEW[lesson.id];
   return (
     <>
       <section aria-labelledby="reference-examples" className="space-y-3">
         <h2 id="reference-examples" className="text-xl font-bold">To‘liq Java kodlari va qatorma-qator tahlil</h2>
-        {lesson.codeExamples.map(({ title, code, output, lineByLine }) => (
+        <p className="text-sm"><RichText text={review.summary} /></p>
+        {lesson.codeExamples.map(({ title, code, output, lineByLine }, index) => (
           <div key={title} className={cardStyle}>
             <h3 className="font-bold">{title}</h3>
             <pre className={codeStyle}><code>{code}</code></pre>
@@ -300,6 +303,12 @@ export function LessonReference({ lesson }) {
             )}
           </div>
         ))}
+      </section>
+      <section aria-labelledby="lesson-self-check" className={cardStyle}>
+        <h2 id="lesson-self-check" className="text-xl font-bold">O‘zingizni tekshiring</h2>
+        <ol className="list-decimal space-y-2 pl-5 text-sm">
+          {review.questions.map((question) => <li key={question}><RichText text={question} /></li>)}
+        </ol>
       </section>
     </>
   );

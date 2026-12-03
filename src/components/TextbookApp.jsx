@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import TextbookLogin from './TextbookLogin';
+import TeacherPanel from './TeacherPanel';
 import { LessonReference, LessonSupplement, LessonTheory, RichText } from './LessonReading';
 import { LESSONS_META } from '../data/lessonsMeta';
 import { textbookConfigured, logoutUser, restoreSession } from '../lib/textbookAuth';
@@ -65,7 +66,7 @@ export default function TextbookApp() {
         </div>
       </header>
       {signOutError && <p role="alert" className="mx-auto max-w-7xl p-4">Sessiyani yopib bo‘lmadi. Qayta urinib ko‘ring.</p>}
-      {!isStudent ? (
+      {session.user.role === 'admin' ? <TeacherPanel /> : !isStudent ? (
         <p className="mx-auto max-w-7xl p-4">Darslikni ochish uchun o‘quvchi hisobi bilan kiring.</p>
       ) : (
         <main className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-6 p-4 lg:grid-cols-[16rem_minmax(0,1fr)]">

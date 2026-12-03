@@ -5,7 +5,7 @@ export const textbookConfigured = isSupabaseConfigured;
 async function getStudentProfile(authId) {
   const { data, error } = await supabase.from('users').select('id, role')
     .eq('auth_id', authId).maybeSingle();
-  if (error || data?.role !== 'student') throw new Error('O‘quvchi profili topilmadi.');
+  if (error || !['student', 'admin'].includes(data?.role)) throw new Error('Profil topilmadi.');
   return data;
 }
 
