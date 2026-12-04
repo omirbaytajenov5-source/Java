@@ -32,6 +32,7 @@ export function createTeacherHandler({ createClient, getConfig }) {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
     if (request.method !== 'POST') return fail('Noto‘g‘ri HTTP usuli.', 405);
     const authorization = request.headers.get('Authorization') ?? '';
+    const targetUrl = getConfig('TEXTBOOK_ACCOUNT_STAGING') === 'true' ? 'https://fntkaoqdbegddeezkodj.supabase.co' : TEST_URL;
     const reviewOnly = getConfig('TEXTBOOK_REVIEW_ONLY') === 'true';
     const fixtureLoginPrefix = reviewOnly ? 'preview-review-' : fixturePrefix;
     const managedAccounts = getConfig('TEXTBOOK_TEACHER_MODE') === 'managed';
@@ -42,11 +43,11 @@ export function createTeacherHandler({ createClient, getConfig }) {
     const expectedId = getConfig(managedAccounts ? 'TEXTBOOK_MANAGED_TEACHER_AUTH_ID' : 'TEXTBOOK_TEACHER_AUTH_ID') ?? '';
     const anon = getConfig('SUPABASE_ANON_KEY') ?? '';
     const serviceKey = getConfig('SUPABASE_SERVICE_ROLE_KEY') ?? '';
-    if (getConfig('SUPABASE_URL')?.replace(/\/$/, '') !== TEST_URL || !uuidPattern.test(expectedId) || !anon || !serviceKey) {
+    if (getConfig('SUPABASE_URL')?.replace(/\/$/, '') !== targetUrl || !uuidPattern.test(expectedId) || !anon || !serviceKey) {
       return fail('O‘qituvchi xizmati sozlanmagan.', 503);
     }
     if (!authorization.startsWith('Bearer ')) return fail('Kirish talab qilinadi.', 401);
-    const caller = createClient(TEST_URL, anon, {
+    const caller = createClient(targetUrl, anon, {
       global: { headers: { Authorization: authorization } },
       auth: { persistSession: false, autoRefreshToken: false },
     });
@@ -75,7 +76,7 @@ export function createTeacherHandler({ createClient, getConfig }) {
       }
       const deletion = action === 'delete' || action === 'delete_preview';
       if (deletion && (deletionDisabled || (managedAccounts && !guardedDeletion))) return fail('Ushbu rejimda hisobni o‘chirish bloklangan.', 403);
-      const admin = createClient(TEST_URL, serviceKey, { auth: { persistSession:false, autoRefreshToken:false } });
+      const admin = createClient(targetUrl, serviceKey, { auth: { persistSession:false, autoRefreshToken:false } });
       if (action === 'create') {
         const name = idOf(body.full_name);
         const login = idOf(body.username).toLowerCase();

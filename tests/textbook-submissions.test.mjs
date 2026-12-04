@@ -20,12 +20,14 @@ function fixture(){
   const handler=createSubmissionsHandler({catalog,adminId:'expected',identity:async token=>users[token],store:{
     find,
     async insertOnce(row){const key=row.student_id+':'+row.lesson_id;if(!rows.has(key))rows.set(key,row);return find(row.student_id,row.lesson_id)},
+    async grade(row,patch){const next={...row,...patch};rows.set(row.student_id+':'+row.lesson_id,next);return next},
     async teacherList(c,s){return [...rows.values()].filter(row=>row.class_id===c&&row.student_id===s)},
   }});
   return async (token,body)=>handler(new Request('https://local.invalid',{method:'POST',headers:{Authorization:token},body:JSON.stringify(body)}));
 }
 const lessonId=1;
-const answer={action:'submit',lessonId,requestId,studentId:id2,test_score:100,
+const version=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(catalog[lessonId].questions)))),b=>b.toString(16).padStart(2,'0')).join('');
+const answer={action:'submit',lessonId,requestId,version,studentId:id2,test_score:100,
   quiz:catalog[lessonId].questions.map(q=>q.correctIndex),
   tasks:Object.fromEntries(catalog[lessonId].tasks.map(t=>[t.id,'class Main {}'])),
 };
@@ -79,4 +81,32 @@ test('only the pinned teacher sees answers and one student cannot read another',
   assert.equal(rows[0].taskAnswers.length,catalog[lessonId].tasks.length);
   assert.equal(rows[0].quizAnswers.length,catalog[lessonId].questions.length);
   assert.equal(rows[0].quizAnswers[0].correctIndex,undefined);
+});
+
+test('version mismatch is rejected, and historical snapshots include no correct index',async()=>{
+  const call=fixture();
+  const before=await (await call('first',{action:'load',lessonId})).json();
+  assert.equal(before.version,version);
+  assert.equal((await call('first',{...answer,version:'old'})).status,412);
+  const {submission}=await (await call('first',answer)).json();
+  assert.equal(submission.quiz_version,version);
+  assert.deepEqual(submission.question_snapshot,before.questions);
+  assert.ok(submission.question_snapshot.every(q=>!Object.hasOwn(q,'correctIndex')));
+  assert.equal(submission.task_snapshot.length,catalog[lessonId].tasks.length);
+});
+
+test('manual grade requires the pinned admin and leaves the automatic test score intact',async()=>{
+  const call=fixture();
+  await call('first',answer);
+  const grade={action:'teacher_grade',classId:klass,studentId:id1,lessonId,score:42,feedback:'Yaxshi'};
+  assert.equal((await call('first',grade)).status,403);
+  assert.equal((await call('other',grade)).status,403);
+  assert.equal((await call('admin',{...grade,score:1000})).status,400);
+  assert.equal((await call('admin',grade)).status,200);
+  const {submission}=await (await call('first',{action:'load',lessonId})).json();
+  assert.equal(submission.teacher_score,42);
+  assert.equal(submission.teacher_feedback,'Yaxshi');
+  assert.equal(submission.test_score,35);
+  assert.equal(submission.status,'graded');
+  assert.equal((await call('first',answer)).status,201);
 });

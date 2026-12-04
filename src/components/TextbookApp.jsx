@@ -17,6 +17,7 @@ const topics = LESSONS_META.filter(({ id }) => modules[`../data/lessons/lesson${
 
 export default function TextbookApp() {
   const [session, setSession] = useState({ loading: true, user: null });
+  const [adminSection,setAdminSection]=useState('works');
   const [id, setId] = useState(topics[0].id);
   const [content, setContent] = useState(null);
   const [failedId, setFailedId] = useState(null);
@@ -69,7 +70,13 @@ export default function TextbookApp() {
         </div>
       </header>
       {signOutError && <p role="alert" className="mx-auto max-w-7xl p-4">Sessiyani yopib bo‘lmadi. Qayta urinib ko‘ring.</p>}
-      {session.user.role === 'admin' ? (submissionsEnabled ? <SubmissionReview /> : <TeacherPanel />) : !isStudent ? (
+      {session.user.role === 'admin' ? (submissionsEnabled ? <>
+        <nav aria-label="O‘qituvchi bo‘limlari" className="mx-auto flex max-w-5xl gap-4 p-4">
+          <button aria-pressed={adminSection==='works'} onClick={()=>setAdminSection('works')}>Yuborilgan ishlar</button>
+          <button aria-pressed={adminSection==='accounts'} onClick={()=>setAdminSection('accounts')}>Hisoblarni boshqarish</button>
+        </nav>
+        {adminSection==='works' ? <SubmissionReview /> : <TeacherPanel />}
+      </> : <TeacherPanel />) : !isStudent ? (
         <p className="mx-auto max-w-7xl p-4">Darslikni ochish uchun o‘quvchi hisobi bilan kiring.</p>
       ) : (
         <main className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-6 p-4 lg:grid-cols-[16rem_minmax(0,1fr)]">

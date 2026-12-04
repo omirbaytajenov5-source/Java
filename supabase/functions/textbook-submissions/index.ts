@@ -44,6 +44,11 @@ Deno.serve(createSubmissionsHandler({
       if(result.error?.code==='23505')return await find(row.student_id,row.lesson_id);
       return checked(result);
     },
+    async grade(row:any,patch:any){
+      let update=table().update(patch).eq('student_id',row.student_id).eq('lesson_id',row.lesson_id).eq('class_id',row.class_id);
+      update=row.graded_at?update.eq('graded_at',row.graded_at):update.is('graded_at',null);
+      return checked(await update.select('student_id').maybeSingle());
+    },
     async teacherList(classId:string,studentId:string){
       return checked(await table().select('*').eq('class_id',classId).eq('student_id',studentId).order('submitted_at',{ascending:false}));
     },

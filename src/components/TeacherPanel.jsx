@@ -21,7 +21,7 @@ export default function TeacherPanel() {
   const selected = data?.students.find(row => row.id === selectedId);
 
   async function invoke(action, payload = {}) {
-    const { data: result, error } = await supabase.functions.invoke(import.meta.env.VITE_TEXTBOOK_MANAGED_PANEL === 'true' ? 'textbook-teacher-managed' : 'textbook-teacher-review', { body:{action,...payload} });
+    const { data: result, error } = await supabase.functions.invoke(import.meta.env.VITE_TEXTBOOK_SUBMISSIONS === 'true' ? 'textbook-teacher-submissions-staging' : import.meta.env.VITE_TEXTBOOK_MANAGED_PANEL === 'true' ? 'textbook-teacher-managed' : 'textbook-teacher-review', { body:{action,...payload} });
     if (error) {
       const details = await error.context?.json?.().catch(() => null);
       throw new Error(details?.error || 'O‘qituvchi xizmatidan javob olinmadi.');
